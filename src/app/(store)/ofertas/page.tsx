@@ -3,7 +3,7 @@ import { CatalogTitle, CatalogView, type SP } from "@/components/store/catalog-v
 import { loadCategories } from "@/modules/categories/queries";
 
 export const metadata: Metadata = {
-  title: "Ofertas",
+  title: "Relámpagos: ofertas",
   description: "Productos de higiene, cuidado personal y aseo del hogar con precio rebajado.",
   alternates: { canonical: "/ofertas" },
 };
@@ -16,7 +16,7 @@ export default async function OffersPage({ searchParams }: { searchParams: Promi
       path="/ofertas"
       scope={{ categoryIds: visibleIds, onSale: true }}
       searchParams={await searchParams}
-      header={<CatalogTitle crumbs={[{ name: "Inicio", href: "/" }, { name: "Ofertas" }]} title="Ofertas" />}
+      header={<CatalogTitle crumbs={[{ name: "Inicio", href: "/" }, { name: "Relámpagos" }]} title="Relámpagos" description="Productos con precio rebajado, mientras dure el stock." />}
     />
   );
 }

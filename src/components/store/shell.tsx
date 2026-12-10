@@ -2,6 +2,7 @@ import Form from "next/form";
 import Link from "next/link";
 import { Icon } from "@/components/icons";
 import { ConsentLink } from "./analytics";
+import { LOGO_FULL_VIEWBOX, LOGO_SPARK, LOGO_TAG, LOGO_TAG_Y, LOGO_VIEWBOX, LOGO_WORD } from "./logo-paths";
 import { MobileMenu } from "./mobile-menu";
 import { formatPhone, mapsLink, socialLinks, storeAddressLine, type StoreSettings, whatsappUrl } from "@/lib/site";
 import type { CategoryNode } from "@/modules/categories/queries";
@@ -37,19 +38,37 @@ export function SearchBar({ id, placeholder = "Busca por producto, marca o códi
 /** Marca: gota menta sobre tinta (la misma del favicon, src/app/icon.svg). */
 export function BrandMark({ className = "size-10" }: { className?: string }) {
   return (
+    // El destello de Barak sobre tinta (igual a icon.svg y a Documents/Barak-diseno/logo/barak-icono.svg).
     <svg viewBox="0 0 40 40" aria-hidden className={`shrink-0 ${className}`}>
-      <rect width="40" height="40" rx="11" className="fill-ink" />
-      <path d="M20 7.5s9 9.6 9 16a9 9 0 0 1-18 0c0-6.4 9-16 9-16Z" className="fill-menta" />
-      <path d="M15.6 24.4a4.8 4.8 0 0 0 3.9 4.4" fill="none" stroke="white" strokeWidth="2" strokeLinecap="round" />
+      <rect width="40" height="40" rx="8.8" className="fill-ink" />
+      <path d="M20 6.8Q22.24 17.76 30.56 20Q22.24 22.24 20 33.2Q17.76 22.24 9.44 20Q17.76 17.76 20 6.8Z" className="fill-menta" />
     </svg>
   );
 }
 
+/** El destello de Barak (firma de la marca): estrella de 4 puntas en el color del texto (`currentColor`). */
+export function Destello({ className = "size-4" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 40 40" aria-hidden className={className}>
+      <path fill="currentColor" d="M20 0Q23.4 16.6 36 20Q23.4 23.4 20 40Q16.6 23.4 4 20Q16.6 16.6 20 0Z" />
+    </svg>
+  );
+}
+
+/**
+ * Logo de la cabecera: la palabra «Barak» en trazos vectoriales (no depende de la fuente cargada) con el destello,
+ * que gira y brilla al pasar el mouse. El nombre completo de la tienda queda como texto accesible.
+ */
 export function Logo({ name, className = "" }: { name: string; className?: string }) {
   return (
-    <Link href="/" className={`group flex items-center gap-2.5 ${className}`}>
-      <BrandMark className="size-10 shrink-0 transition-transform duration-500 ease-spring group-hover:-rotate-8" />
-      <span className="rotulo truncate text-[1.8rem] leading-none">{name}</span>
+    <Link href="/" aria-label={`${name}, inicio`} className={`group flex items-center ${className}`}>
+      <svg viewBox={LOGO_VIEWBOX} aria-hidden className="h-9 w-auto shrink-0 sm:h-10">
+        <path d={LOGO_WORD} className="fill-ink" />
+        <path
+          d={LOGO_SPARK}
+          className="fill-menta transition-transform duration-500 ease-spring [transform-box:fill-box] [transform-origin:center] group-hover:rotate-45 group-hover:scale-125"
+        />
+      </svg>
     </Link>
   );
 }
@@ -134,8 +153,10 @@ export function StoreHeader({
               <>
                 <span className="sr-only"> ({cartCount === 1 ? "1 producto" : `${cartCount} productos`})</span>
                 {/* key: al cambiar la cantidad el contador se vuelve a montar y repite el "pop". */}
-                <span key={cartCount} aria-hidden className="grid h-5 min-w-5 animate-pop place-items-center rounded-full bg-menta px-1 text-[0.7rem] font-bold text-ink">
+                <span key={cartCount} aria-hidden className="relative grid h-5 min-w-5 animate-pop place-items-center rounded-full bg-menta px-1 text-[0.7rem] font-bold text-ink">
                   {cartCount > 99 ? "99+" : cartCount}
+                  {/* Firma de la marca: un destello salta del contador cada vez que cambia. */}
+                  <Destello className="pointer-events-none absolute -right-2.5 -top-3 size-3.5 animate-destello-salto text-menta motion-reduce:hidden" />
                 </span>
               </>
             )}
@@ -180,8 +201,8 @@ export function StoreHeader({
           {onSale && (
             <li className="ml-auto">
               <Link href="/ofertas" className="flex items-center gap-1.5 py-3 pl-3 font-bold text-oferta hover:underline">
-                <Icon name="tag" className="size-4" />
-                Ofertas
+                <Destello className="size-4" />
+                Relámpagos
               </Link>
             </li>
           )}
@@ -224,9 +245,13 @@ export function StoreFooter({ roots, settings: st, consent = false }: { roots: C
 
         <div className="grid grid-cols-2 gap-x-6 gap-y-10 pt-12 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
           <div className="col-span-2 lg:col-span-1">
-            <p className="flex items-center gap-2.5">
-              <BrandMark />
-              <span className="rotulo text-[1.8rem] leading-none">{st.name}</span>
+            {/* Logo completo en negativo sobre la banda tinta. */}
+            <p>
+              <svg viewBox={LOGO_FULL_VIEWBOX} role="img" aria-label={st.name} className="h-16 w-auto">
+                <path d={LOGO_WORD} className="fill-white" />
+                <path d={LOGO_SPARK} className="fill-menta" />
+                <path d={LOGO_TAG} transform={`translate(0 ${LOGO_TAG_Y})`} className="fill-white/70" />
+              </svg>
             </p>
             <p className="mt-4 max-w-xs text-sm text-white/75">{st.description}</p>
             {socialLinks(st).length > 0 && (

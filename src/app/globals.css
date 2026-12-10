@@ -8,9 +8,13 @@
  */
 @theme {
   --color-ink: #102a33;
-  --color-leaf: #0e7c66;
-  --color-leaf-dark: #0a5e4d;
-  --color-leaf-soft: #dcf0e8;
+  /* Destello Barak: el color de marca pasó del eucalipto al agua (mismo contraste AA; los nombres se conservan). */
+  --color-leaf: #08718e;
+  --color-leaf-dark: #055a73;
+  --color-leaf-soft: #dcf4eb;
+  /* Agua de marca para franjas grandes (texto blanco: 4,9:1) y kraft para cajas, packs y venta por mayor. */
+  --color-barak: #097a99;
+  --color-kraft: #d9b98c;
   --color-menta: #4fe0a8;
   --color-menta-light: #7deec2;
   --color-mist: #e8f1ee;
@@ -43,6 +47,10 @@
   --animate-rise: rise 0.8s var(--ease-out) backwards;
   --animate-pop: pop 0.5s var(--ease-spring);
   --animate-drop-in: drop-in 0.3s var(--ease-out);
+  /* El destello de la marca: brilla y gira un poco, en bucle lento (decorativo). */
+  --animate-destello: destello 2.8s ease-in-out infinite;
+  /* Destello que salta una vez (al agregar al carrito). */
+  --animate-destello-salto: destello-salto 0.7s var(--ease-out) both;
 }
 
 @keyframes rise {
@@ -79,6 +87,31 @@
   to {
     opacity: 0;
     transform: translateY(calc(var(--mov-paso) / 2)) scale(0.97);
+  }
+}
+@keyframes destello {
+  0%,
+  100% {
+    transform: scale(0.7) rotate(0deg);
+    opacity: 0.55;
+  }
+  50% {
+    transform: scale(1.05) rotate(20deg);
+    opacity: 1;
+  }
+}
+@keyframes destello-salto {
+  0% {
+    transform: scale(0) rotate(-30deg);
+    opacity: 0;
+  }
+  45% {
+    transform: scale(1.15) rotate(15deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(0.6) rotate(45deg) translateY(-6px);
+    opacity: 0;
   }
 }
 @keyframes drop-in {
@@ -153,7 +186,7 @@
 
 /* Ondas de agua (anillos concéntricos) para el fondo del héroe y de los títulos. Capa decorativa aparte (aria-hidden). */
 @utility ondas {
-  background-image: repeating-radial-gradient(circle at var(--ondas-x, 80%) var(--ondas-y, 40%), transparent 0 2.9rem, rgb(14 124 102 / 0.11) 2.9rem calc(2.9rem + 1.5px));
+  background-image: repeating-radial-gradient(circle at var(--ondas-x, 80%) var(--ondas-y, 40%), transparent 0 2.9rem, var(--ondas-color, rgb(8 113 142 / 0.11)) 2.9rem calc(2.9rem + 1.5px));
   mask-image: radial-gradient(circle at var(--ondas-x, 80%) var(--ondas-y, 40%), #000 0 20%, transparent 65%);
   pointer-events: none;
 }
