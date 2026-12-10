@@ -34,6 +34,17 @@ export function unitPriceLabel(v: PricedVariant): string | null {
   return null;
 }
 
+const GOOGLE_UNIT: Partial<Record<Unit, string>> = { ML: "ml", L: "l", G: "g", KG: "kg", CM: "cm", M: "m" };
+
+/** Medida para Google Merchant (`unit_pricing_measure` / `unit_pricing_base_measure`), con la misma base del fleje. */
+export function unitPricing(v: Omit<PricedVariant, "price" | "compareAtPrice">): { measure: string; base: string } | null {
+  const unit = GOOGLE_UNIT[v.contentUnit];
+  const net = v.netContent == null ? 0 : Number(v.netContent);
+  if (unit && net > 0) return { measure: `${+(net * v.unitsPerPack).toFixed(3)} ${unit}`, base: `1 ${BASE[v.contentUnit]!.label.toLowerCase()}` };
+  if (v.unitsPerPack > 1) return { measure: `${v.unitsPerPack} ct`, base: "1 ct" };
+  return null;
+}
+
 const UNIT_LABEL: Record<Unit, string | null> = { UNIT: null, ML: "ml", L: "L", G: "g", KG: "kg", CM: "cm", M: "m" };
 
 /** Contenido para mostrar: "500 ml", "6 × 90 g", "12 unidades". null si no hay nada que decir. */

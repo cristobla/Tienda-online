@@ -9,6 +9,7 @@ import * as s from "@/db/schema";
 import { env } from "@/lib/env";
 import { loadCategories } from "@/modules/categories/queries";
 import { readSettings } from "@/modules/settings";
+import { unitPricing } from "./pricing";
 
 /** GTIN real (EAN-8, UPC-12, EAN-13, GTIN-14) con dígito verificador; los códigos internos (prefijo 2) no se informan. */
 export function validGtin(code: string | null): code is string {
@@ -39,6 +40,9 @@ export async function feedItems() {
       price: s.productVariants.price,
       compareAt: s.productVariants.compareAtPrice,
       barcode: s.productVariants.barcode,
+      netContent: s.productVariants.netContent,
+      contentUnit: s.productVariants.contentUnit,
+      unitsPerPack: s.productVariants.unitsPerPack,
       available: sql<number>`"product_variants"."stock_on_hand" - "product_variants"."stock_reserved"`,
       brand: s.brands.name,
       image,
@@ -54,6 +58,7 @@ export async function productFeedXml() {
   const items = (await feedItems()).map((p) => {
     const link = `${env.APP_URL}/producto/${p.slug}?variante=${encodeURIComponent(p.sku)}`;
     const onSale = p.compareAt !== null && p.compareAt > p.price;
+    const unit = unitPricing(p);
     const tags: [string, string | null | undefined][] = [
       ["g:id", p.sku],
       ["g:item_group_id", p.variants > 1 ? p.productId : null],
@@ -68,6 +73,9 @@ export async function productFeedXml() {
       ["g:gtin", validGtin(p.barcode) ? p.barcode : null],
       ["g:identifier_exists", validGtin(p.barcode) ? null : "no"],
       ["g:condition", "new"],
+      // Precio por litro/kilo/unidad en Google Shopping, igual que el fleje de la tienda.
+      ["g:unit_pricing_measure", unit?.measure],
+      ["g:unit_pricing_base_measure", unit?.base],
     ];
     return `<item>${tags.map(([k, v]) => (v ? `<${k}>${esc(v)}</${k}>` : "")).join("")}</item>`;
   });
