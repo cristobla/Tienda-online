@@ -131,7 +131,8 @@ function orderBy(sort: Sort, q?: string): SQL {
     case "nombre":
       return sql`f_unaccent(lower(p.name)) ASC`;
     default:
-      return sql`p.featured DESC, p.created_at DESC`;
+      // Con foto primero: el catálogo se ve como góndola real y no como una fila de envases dibujados.
+      return sql`p.featured DESC, EXISTS (SELECT 1 FROM product_images i WHERE i.product_id = p.id) DESC, p.created_at DESC`;
   }
 }
 
