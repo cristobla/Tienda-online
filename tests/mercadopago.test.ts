@@ -1,5 +1,6 @@
 import { createHmac } from "node:crypto";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { env } from "@/lib/env";
 import { ProviderTimeoutError } from "@/modules/payments/contract";
 import { collectorOf, mercadoPago, validSignature } from "@/modules/payments/mercadopago";
 
@@ -78,6 +79,16 @@ describe("Mercado Pago: configuración", () => {
     expect(collectorOf("APP_USR-123-456-abc-55555")).toBe("55555");
     expect(mp.implemented).toBe(true);
   });
+
+  it("sin clave de webhook: funciona en pruebas (confirma por retorno y revisión periódica), no en producción", async () => {
+    const noHook = mercadoPago(() => ({ accessToken: "APP_USR-1234567890123456-101818-0123456789abcdef0123456789abcdef-987654321", webhookSecret: null }));
+    expect(noHook.configure({}, "local")).toMatchObject({ ok: true });
+    expect(noHook.configure({}, "production")).toMatchObject({ ok: false, reason: expect.stringContaining("MERCADOPAGO_WEBHOOK_SECRET") });
+    // Una notificación nunca se acepta sin poder validar su firma, aunque venga "firmada".
+    const calls = api();
+    await expect(noHook.parseWebhook!(notification("1311772470", { signature: sign("1311772470", "req-1") }), ctx)).rejects.toThrow("MERCADOPAGO_WEBHOOK_SECRET");
+    expect(calls).toHaveLength(0);
+  });
 });
 
 describe("Mercado Pago: inicio (preferencia de Checkout Pro)", () => {
@@ -91,7 +102,7 @@ describe("Mercado Pago: inicio (preferencia de Checkout Pro)", () => {
     expect(c!.body).toMatchObject({
       items: [{ quantity: 1, unit_price: 15990, currency_id: "CLP" }],
       external_reference: "ORD-001234-1",
-      back_urls: { success: "http://localhost:3000/api/payments/mercadopago/return" },
+      back_urls: { success: new URL("/api/payments/mercadopago/return", env.APP_URL).toString() },
       binary_mode: true,
       payment_methods: { excluded_payment_types: [{ id: "ticket" }, { id: "atm" }] },
       expires: true,

@@ -18,7 +18,9 @@ const API = "https://api.mercadopago.com";
 const PREFERENCE_ID = /^\d+-[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const PAYMENT_ID = /^\d{1,20}$/;
 
-export type MercadoPagoCredentials = { accessToken: string; webhookSecret: string };
+/** Sin clave de webhook (solo fuera de producción) las notificaciones se rechazan: el pago se confirma al volver el
+ * comprador y con la revisión periódica de intentos abiertos (reconcilePayments). */
+export type MercadoPagoCredentials = { accessToken: string; webhookSecret: string | null };
 
 type Preference = { id: string; init_point?: string; sandbox_init_point?: string };
 type MpPayment = {
@@ -119,8 +121,10 @@ export function mercadoPago(credentials: () => MercadoPagoCredentials | null): P
 
     configure(_settings, appEnv) {
       const c = credentials();
-      if (!c) return { ok: false, reason: "Faltan MERCADOPAGO_ACCESS_TOKEN y MERCADOPAGO_WEBHOOK_SECRET en el entorno del servidor." };
+      if (!c) return { ok: false, reason: "Falta MERCADOPAGO_ACCESS_TOKEN en el entorno del servidor." };
       if (appEnv === "production" && c.accessToken.startsWith("TEST-")) return { ok: false, reason: "En producción no se usan credenciales de prueba de Mercado Pago." };
+      // En producción las notificaciones son obligatorias: un comprador que cierra la pestaña igual queda confirmado al instante.
+      if (appEnv === "production" && !c.webhookSecret) return { ok: false, reason: "Falta MERCADOPAGO_WEBHOOK_SECRET (Webhooks de la aplicación en Mercado Pago)." };
       return { ok: true, ctx: { environment: appEnv, account: collectorOf(c.accessToken), settings: {} } };
     },
 
@@ -186,7 +190,7 @@ export function mercadoPago(credentials: () => MercadoPagoCredentials | null): P
 
     async parseWebhook(req) {
       const c = credentials();
-      if (!c) throw new Error("Mercado Pago no está configurado.");
+      if (!c?.webhookSecret) throw new Error("Notificaciones de Mercado Pago sin configurar (falta MERCADOPAGO_WEBHOOK_SECRET).");
       const url = new URL(req.url);
       const dataIdInUrl = url.searchParams.get("data.id");
       if (!validSignature(c.webhookSecret, req.headers.get("x-signature"), req.headers.get("x-request-id"), dataIdInUrl)) throw new Error("Firma inválida.");
