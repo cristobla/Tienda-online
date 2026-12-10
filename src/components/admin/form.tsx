@@ -150,6 +150,12 @@ export function Select({
   );
 }
 
+/** Opción de un grupo de radios que, tras un error del servidor, vuelve marcada como se envió (no la por omisión). */
+export function Radio({ name, value, initial = false, ...rest }: Omit<React.ComponentProps<"input">, "type" | "defaultChecked"> & { name: string; value: string; initial?: boolean }) {
+  const s = use(Ctx);
+  return <input type="radio" name={name} value={value} defaultChecked={s.values ? s.values[name] === value : initial} {...rest} />;
+}
+
 export function Check({ name, label, hint, initial }: Common & { initial?: boolean }) {
   const s = use(Ctx);
   const checked = s.values ? name in s.values : !!initial;
