@@ -64,6 +64,7 @@ export default async function ProductPage({ params, searchParams }: Props) {
     sku: v.sku,
     price: v.price,
     priceCurrency: "CLP",
+    itemCondition: "https://schema.org/NewCondition",
     availability: `https://schema.org/${v.available > 0 ? "InStock" : "OutOfStock"}`,
     url: `${url}?variante=${encodeURIComponent(v.sku)}`,
   });

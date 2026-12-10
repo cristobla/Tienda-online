@@ -149,7 +149,7 @@ describe("feed de productos (Google Merchant / Meta)", () => {
     const v = await makeVariant(3);
     const [brand] = await db.insert(s.brands).values({ name: "Marca & Cía", slug: "marca-cia" }).returning();
     await db.update(s.products).set({ name: "Jabón <Avena> & Miel", brandId: brand!.id }).where(eq(s.products.id, v.productId));
-    await db.update(s.productVariants).set({ price: 1990, compareAtPrice: 2490, barcode: "7802800500208" }).where(eq(s.productVariants.id, v.id));
+    await db.update(s.productVariants).set({ price: 1990, compareAtPrice: 2490, barcode: "7802800500208", netContent: "750", contentUnit: "ML" }).where(eq(s.productVariants.id, v.id));
     await db.insert(s.productImages).values({ productId: v.productId, url: "/media/foto.jpg" });
     const noPhoto = await makeVariant(3);
     const draft = await makeVariant(3);
@@ -163,6 +163,7 @@ describe("feed de productos (Google Merchant / Meta)", () => {
     expect(xml).toContain("<g:price>2490 CLP</g:price><g:sale_price>1990 CLP</g:sale_price>");
     expect(xml).toContain("<g:brand>Marca &amp; Cía</g:brand><g:gtin>7802800500208</g:gtin>");
     expect(xml).toContain("<g:availability>in_stock</g:availability>");
+    expect(xml).toContain("<g:unit_pricing_measure>750 ml</g:unit_pricing_measure><g:unit_pricing_base_measure>1 l</g:unit_pricing_base_measure>");
     expect(xml).not.toContain(noPhoto.sku);
     expect(xml).not.toContain(draft.sku);
   });

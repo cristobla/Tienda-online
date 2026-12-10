@@ -22,7 +22,9 @@ La aplicación es un servidor Node.js de larga duración (`next start`) + Postgr
 | **A. VPS + Docker Compose** (recomendada para empezar) | Un servidor Linux (2 vCPU / 4 GB RAM alcanza para partir) con Docker: contenedor de la app + PostgreSQL + Caddy como proxy HTTPS. | Barato, control total, coincide con la arquitectura (§2 de ARQUITECTURA). | Tú administras actualizaciones, respaldos y monitoreo. |
 | **B. Plataforma administrada (PaaS)** | Railway, Render o Fly.io: servicio Node + PostgreSQL administrado + volumen persistente para `UPLOAD_DIR`. | Menos mantención, respaldos y HTTPS incluidos. | Más caro a medida que crece; revisar que el volumen sea persistente. |
 
-Elegir el servidor en una región cercana (São Paulo / Santiago si el proveedor la ofrece) para menor latencia en Chile.
+Elegir el servidor en una región cercana para menor latencia en Chile: Vultr tiene centro de datos en **Santiago** desde 2023 (plan de 2 GB ≈ US$10–12/mes según agregadores; confirmar en su página de precios con Santiago elegido). Con 2 GB, agregar swap: la imagen se compila en el mismo servidor y `next build` necesita memoria. Dominio `.cl` en NIC Chile (tarifa oficial 2023: ≈ US$11,50/año con IVA; revisar nic.cl).
+
+**Por qué no seguir con el PC + túnel:** el enlace cambia en cada corte, depende de que el PC esté encendido, Mercado Pago no puede avisar pagos a una dirección que cambia y Google no indexa una tienda que aparece y desaparece. Sirve solo para una demo corta.
 
 ## 3. Lo que ya está listo en el código
 
@@ -92,6 +94,21 @@ Archivos listos en el repositorio: `Dockerfile`, `docker-compose.prod.yml` (tien
 6. **Cargar el negocio desde el panel**: cuenta para transferencias, tarifas de despacho, categorías, marcas, productos con fotos y stock inicial (por el importador de Excel o a mano).
 7. **Prueba completa** con un pedido real de bajo monto: transferir, confirmar en `/admin/pagos`, ver el stock descontado, el correo recibido y emitir la boleta.
 8. **Abrir al público** y conectar buscadores y redes (§8).
+
+**Sitio de prueba privado (antes de abrir):** para mandar un enlace de prueba sin que Google lo indexe ni lo vea cualquiera, protege el sitio con usuario y clave en el `Caddyfile`, dejando libres las rutas de pago (Mercado Pago debe poder avisar). Generar la clave cifrada con `docker run --rm caddy caddy hash-password` y reemplazar el bloque por:
+
+```
+{$DOMAIN} {
+	encode zstd gzip
+	@privado not path /api/payments/*
+	basic_auth @privado {
+		prueba <clave-cifrada>
+	}
+	reverse_proxy app:3000
+}
+```
+
+Al abrir al público, volver al bloque original y reiniciar Caddy (`docker compose ... restart caddy`).
 
 ### B. Plataforma administrada (Railway, Render, Fly.io)
 

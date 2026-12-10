@@ -3,7 +3,7 @@ import { beforeAll, describe, expect, it } from "vitest";
 import { db } from "@/db";
 import * as s from "@/db/schema";
 import { parseCatalogParams } from "@/modules/catalog/params";
-import { contentLabel, discountPercent, unitPriceLabel } from "@/modules/catalog/pricing";
+import { contentLabel, discountPercent, unitPriceLabel, unitPricing } from "@/modules/catalog/pricing";
 import { type Filters, getFacets, getProductBySlug, listProducts, resolveFilters } from "@/modules/catalog/queries";
 import { slugify } from "@/lib/slug";
 import { getCategoryBySlug, loadCategories, subtreeIds } from "@/modules/categories/queries";
@@ -195,6 +195,12 @@ describe("precio por unidad de medida", () => {
     expect(unitPriceLabel({ ...v, netContent: "90", contentUnit: "G", unitsPerPack: 6 })).toBe("$9.241 por kg");
     expect(unitPriceLabel({ ...v, netContent: null, contentUnit: "UNIT", unitsPerPack: 4 })).toBe("$1.248 c/u");
     expect(unitPriceLabel({ ...v, netContent: null, contentUnit: "UNIT" })).toBeNull();
+  });
+  it("la misma medida va al feed de Google (unit_pricing_measure)", () => {
+    expect(unitPricing(v)).toEqual({ measure: "500 ml", base: "1 l" });
+    expect(unitPricing({ ...v, netContent: "90", contentUnit: "G", unitsPerPack: 6 })).toEqual({ measure: "540 g", base: "1 kg" });
+    expect(unitPricing({ ...v, netContent: null, contentUnit: "UNIT", unitsPerPack: 4 })).toEqual({ measure: "4 ct", base: "1 ct" });
+    expect(unitPricing({ ...v, netContent: null, contentUnit: "UNIT" })).toBeNull();
   });
   it("describe el contenido", () => {
     expect(contentLabel({ netContent: "1.500", contentUnit: "L", unitsPerPack: 1 })).toBe("1,5 L");
