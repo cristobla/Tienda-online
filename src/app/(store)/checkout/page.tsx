@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Form from "next/form";
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { AdminForm, Submit, Text, TextArea } from "@/components/admin/form";
+import { AdminForm, Radio, Submit, Text, TextArea } from "@/components/admin/form";
 import { Icon } from "@/components/icons";
 import { AutoSubmitForm } from "@/components/store/auto-submit-form";
 import { Breadcrumbs, type SP } from "@/components/store/catalog-view";
@@ -174,7 +174,8 @@ export default async function CheckoutPage({ searchParams }: { searchParams: Pro
                     <div className="grid gap-2">
                       {methods.map((m, i) => (
                         <label key={m.id} className="flex cursor-pointer items-start gap-3 rounded-2xl border-[1.5px] border-line p-4 transition-colors hover:border-ink/40 has-[:checked]:border-ink has-[:checked]:bg-leaf-soft">
-                          <input type="radio" name="paymentMethod" value={m.id} defaultChecked={i === 0} required className="mt-1 size-4 accent-leaf" />
+                          {/* Tras un error vuelve marcado el medio elegido (antes volvía al primero sin avisar). */}
+                          <Radio name="paymentMethod" value={m.id} initial={i === 0} required className="mt-1 size-4 accent-leaf" />
                           <span className="text-sm">
                             <span className="font-semibold">{m.label}</span>
                             {m.testOnly && <span className="ml-2 rounded-full bg-oferta px-2 py-0.5 text-xs font-bold text-white">PRUEBA</span>}
