@@ -196,7 +196,7 @@ export const PROVIDERS: Record<ProviderId, PaymentProvider> = {
   // Mercado Pago (Checkout Pro): preferencia → redirección → notificación firmada + consulta del pago real (./mercadopago.ts).
   // Sin credenciales en el entorno queda "sin configurar": no se ofrece ni responde a retornos o notificaciones.
   mercadopago: mercadoPago(() =>
-    env.MERCADOPAGO_ACCESS_TOKEN && env.MERCADOPAGO_WEBHOOK_SECRET ? { accessToken: env.MERCADOPAGO_ACCESS_TOKEN, webhookSecret: env.MERCADOPAGO_WEBHOOK_SECRET } : null,
+    env.MERCADOPAGO_ACCESS_TOKEN ? { accessToken: env.MERCADOPAGO_ACCESS_TOKEN, webhookSecret: env.MERCADOPAGO_WEBHOOK_SECRET ?? null } : null,
   ),
   // Khipu: cobro → redirección → notificación + consulta del pago.
   khipu: pending("khipu", "Khipu", "Transferencia simplificada desde el banco del cliente.", {

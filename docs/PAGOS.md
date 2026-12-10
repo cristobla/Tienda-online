@@ -149,7 +149,7 @@ Transiciones del intento (`ATTEMPT_TRANSITIONS`):
 | `RESERVATION_TTL_MINUTES` | 30 | 30 | 30 (por omisión) |
 | `TRANSFER_RESERVATION_MINUTES` | opcional | opcional | opcional (5 a 4320; por omisión, el plazo general) |
 | `MERCADOPAGO_ACCESS_TOKEN` | opcional (sandbox) | credencial de prueba | credencial de producción (`APP_USR-…`; se rechaza `TEST-…`) |
-| `MERCADOPAGO_WEBHOOK_SECRET` | con el token | clave del webhook de la app de prueba | clave del webhook de producción |
+| `MERCADOPAGO_WEBHOOK_SECRET` | opcional (sin ella las notificaciones se rechazan; el pago se confirma al volver el comprador y con la revisión de cada minuto) | clave de Webhooks de la aplicación | **obligatoria** (sin ella el método no se ofrece) |
 
 - La cuenta para transferencias se configura en `/admin/pagos/configuracion` y es **no secreta**.
 - En local y test, mientras no se complete, se muestran **datos de ejemplo rotulados**. En integración y producción el método no se ofrece hasta tener una cuenta válida.
@@ -213,38 +213,16 @@ No basta con pegar una API key. Pasos:
 
 **Reembolso.** `refund` busca el pago aprobado y pide `POST /v1/payments/{id}/refunds` con cuerpo vacío (total) y `X-Idempotency-Key`. Si el pago ya estaba devuelto, no lo pide de nuevo.
 
-**Probar en sandbox (local con una URL HTTPS pública).**
-1. En [Tus integraciones](https://www.mercadopago.cl/developers/panel/app), crea una aplicación de Checkout Pro y usuarios de prueba (vendedor y comprador). Copia el **Access Token de prueba** del vendedor.
-2. Expón la tienda con HTTPS. Elige uno de estos comandos y copia la URL `https://…` que imprime:
+**Probar con credenciales de prueba (procedimiento vigente, revisado en la documentación oficial el 2026-12-09).**
+1. En [Tus integraciones](https://www.mercadopago.cl/developers/panel/app) (con la sesión de la cuenta del negocio) crea una aplicación: **Pagos online → Checkout Pro**, desarrollo propio. Nombre: el de la tienda.
+2. En la aplicación, **Credenciales de prueba**: copia el **Access Token** a `MERCADOPAGO_ACCESS_TOKEN` del `.env` (quitando el `# ` del comienzo) y reinicia la tienda. En `/admin/pagos/configuracion` Mercado Pago debe quedar «Configurado: Sí» y «Se ofrece: Sí».
+3. En **Cuentas de prueba** crea una cuenta **comprador** (Chile). Anota su usuario y contraseña (si al ingresar pide un código, está en la misma sección).
+4. Abre una **ventana de incógnito**, entra a la tienda (`APP_URL`), compra eligiendo Mercado Pago y, en el checkout de Mercado Pago, ingresa con el **comprador de prueba**. Paga con una [tarjeta de prueba](https://www.mercadopago.cl/developers/es/docs/checkout-pro-preferences/integration-test/test-purchases) (vencimiento 11/30, CVV 123, documento «Otro» 123456789). El **nombre del titular** decide el resultado: `APRO` aprobado, `OTHE` rechazado, `CONT` pendiente (con `binary_mode` no queda pendiente).
+5. Con `APP_URL` http (local) no hay retorno automático: usa «Volver al sitio». Igual, sin volver, el servidor consulta los intentos abiertos cada minuto. Verifica en `/admin/pagos`: el pedido pagado con el stock descontado; un rechazo deja el intento rechazado y permite reintentar.
+6. **Notificaciones (webhook)** — requieren una URL HTTPS pública (la tienda publicada o un túnel). En la aplicación: **Webhooks → Configurar notificaciones**, URL de **modo pruebas** `https://<dominio>/api/payments/mercadopago/webhook` y evento **Pagos**; al guardar se genera la **clave secreta** → `MERCADOPAGO_WEBHOOK_SECRET`. La firma `x-signature` (`ts=…,v1=…`) se valida con HMAC-SHA256 hexadecimal sobre `id:<data.id en minúsculas>;request-id:<x-request-id>;ts:<ts>;` (se omite lo que no venga), igual que `validSignature`. Usa «Simular notificación» del panel de Mercado Pago para probarla.
+7. Prueba el reembolso: en `/admin/pedidos/<id>`, «Anular pedido pagado». El pago queda «Reembolsado» y el reembolso aparece en Mercado Pago.
 
-   ```bash
-   ngrok http 3000
-   ```
-
-   ```bash
-   npx localtunnel --port 3000
-   ```
-3. En `.env` (local), con esa URL:
-
-   ```bash
-   APP_ENV=integration
-   APP_URL=https://xxxx.ngrok-free.app
-   MERCADOPAGO_ACCESS_TOKEN=TEST-…
-   MERCADOPAGO_WEBHOOK_SECRET=…
-   ```
-
-   Con `APP_ENV=integration` el pago simulado y los datos bancarios de ejemplo dejan de existir. Para volver a usarlos, deja `APP_ENV=local`: Mercado Pago funciona igual, pero el retorno automático exige https.
-4. En la aplicación, sección **Webhooks**, configura la URL `https://xxxx.ngrok-free.app/api/payments/mercadopago/webhook` con el evento **Pagos** y copia la **clave secreta** a `MERCADOPAGO_WEBHOOK_SECRET`. Reinicia `npm run dev`.
-5. Compra en la tienda eligiendo Mercado Pago y paga con el comprador de prueba y las [tarjetas de prueba](https://www.mercadopago.cl/developers/es/docs/checkout-pro/additional-content/your-integrations/test/cards). El nombre del titular decide el resultado (`APRO` aprobado, `OTHE` rechazado).
-6. Verifica en `/admin/pagos`:
-   - el evento «Notificación del proveedor» queda PROCESSED;
-   - el pedido pasa a pagado con el stock descontado;
-   - un rechazo deja el intento rechazado y permite reintentar.
-
-   Sin webhook, `npm run jobs` (o el temporizador del servidor) también consulta los intentos abiertos.
-7. Prueba el reembolso: en `/admin/pedidos/<id>`, «Anular pedido pagado». El pago debe quedar «Reembolsado» y el reembolso aparecer en el panel de Mercado Pago.
-8. Prueba también un retorno repetido (recarga), una notificación con firma alterada (400), la caída de la red al iniciar (el intento falla y el cliente reintenta) y el reinicio a mitad de flujo. Guarda respuestas reales del sandbox en `tests/` como pruebas grabadas.
-9. **Recién después** carga las credenciales de producción en el servidor (`APP_ENV=production`, token `APP_USR-…`, webhook de la app de producción) y revisa el método en `/admin/pagos/configuracion`.
+**Producción.** En la aplicación, **Activar credenciales de producción** (Mercado Pago pide datos del negocio, industria y el sitio web) → Access Token de producción (`APP_USR-…`) en el servidor publicado con HTTPS, `APP_ENV=production`, URL de webhook de **modo producción** y su clave. Verifica el método en `/admin/pagos/configuracion` y haz un pago real de monto bajo con reembolso. Los pagos de prueba nunca confirman pedidos en producción (`live_mode` distinto → «otro ambiente»).
 
 ## 11. Anular un pedido pagado y reembolsar (`refundOrder`, `refundPayment`)
 

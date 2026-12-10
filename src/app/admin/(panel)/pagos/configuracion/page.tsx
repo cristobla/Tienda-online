@@ -71,6 +71,12 @@ export default async function PaymentSettingsPage() {
         Webpay Plus y Khipu quedan pendientes hasta implementar su protocolo. Mercado Pago está implementado, pero falta probarlo en su sandbox antes de
         usar credenciales reales (docs/PAGOS.md §10). Las credenciales se cargan en el servidor, no aquí.
       </p>
+      {env.MERCADOPAGO_ACCESS_TOKEN && !env.MERCADOPAGO_WEBHOOK_SECRET && (
+        <p className="mt-2 text-xs font-medium text-oferta">
+          Mercado Pago sin notificaciones (falta MERCADOPAGO_WEBHOOK_SECRET): los pagos se confirman al volver el comprador y con la revisión
+          automática de cada minuto. En producción la clave es obligatoria.
+        </p>
+      )}
 
       <div className="mt-8 max-w-2xl">
         <Section title="Cuenta para transferencias">
