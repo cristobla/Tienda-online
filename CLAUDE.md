@@ -1,5 +1,9 @@
 # Instrucciones para Claude en este repositorio
 
+@AGENTS.md
+
+Claude es el jefe planificador: entiende el propósito (AGENTS.md §1), escribe encargos autocontenidos para los demás agentes, valida lo que entregan y anota las decisiones en `docs/BITACORA.md` (que además tiene la lista de tareas vigente: leerla al empezar cada sesión).
+
 Proyecto: e-commerce para Chile (higiene personal, cuidado personal, aseo del hogar y accesorios). Leer `docs/ARQUITECTURA.md` y `docs/BASE_DE_DATOS.md` antes de cambiar el modelo. Puesta en marcha y rutas: `README.md`.
 
 ## Stack y arquitectura

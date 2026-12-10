@@ -1,126 +1,75 @@
-# Auditoría del repositorio (2026-10-18)
+# Auditoría del catálogo y de la página (Fase 1, 2026-12-10)
 
-Revisión de frontend, backend, base de datos y operación, comparada con lo que se espera de un e-commerce chileno serio: seguridad, cumplimiento legal, performance, SEO, conversión y retención.
-
-**Alcance.** Rama `fase-9-panel`, con cambios sin commit: panel de la Fase 9, transiciones, Mercado Pago y reembolsos.
-
-**Qué se verificó y qué no.**
-- **Leído y comprobado:** el código y la configuración, `npm audit` (0 vulnerabilidades en dependencias de producción) y las 195 pruebas en verde.
-- **Revisado antes en el navegador:** tienda y panel.
-- **Inferido, sin ejecutar:** carga real, entregabilidad de correos, comportamiento en producción y todo lo que depende de servicios externos.
+Diagnóstico, sin cambios. La tabla por producto (584 filas) está en `docs/AUDITORIA-productos.md` y se genera con `datos/auditoria.mts`. Los márgenes se calculan con el costo real de la caja y están en `/datos/margenes.csv`, fuera del repositorio porque es público.
 
 ## Resumen
+- **Publicados:** 584 productos; 43 en borrador (21 productos de demostración antiguos, 8 antiguos fusionados con su producto de la caja y 14 de la caja: repetidos o sin categoría).
+- **Por prioridad:** 567 alta y 17 media. Casi todos son «alta» por falta de foto.
+- **Lo más grave para vender:**
+  1. Precios bajo el costo.
+  2. Stock ficticio.
+  3. Productos sin foto.
+  4. Datos de contacto vacíos.
 
-| Área | Estado | Comentario |
-|---|---|---|
-| Integridad de datos y pagos | **Muy bueno** | CHECK en la base, movimientos inmutables, un solo flujo que confirma pagos, idempotencia, bloqueos ordenados, pruebas contra PostgreSQL real |
-| Seguridad de la aplicación | Bueno | Argon2id, cookies httpOnly, CSP y HSTS, auditoría, firmas de webhook, protección contra fórmulas en CSV. Falta 2FA y límites persistentes |
-| Cumplimiento legal (Chile) | **Bloqueante** | Sin boleta electrónica (SII) y sin textos legales. Ley 21.719 de datos personales a semanas de entrar en vigencia |
-| Operación (DevOps) | Regular | Docker, CI y healthchecks bien. Sin monitoreo de errores, respaldos automáticos ni limpieza de datos |
-| Performance | Bueno hoy, frágil al crecer | Todo dinámico sin caché; índices y búsqueda bien resueltos |
-| SEO | Bueno | JSON-LD, sitemap, canónicas, 404 reales, OG, feed. Falta contenido (fotos, textos, reseñas) |
-| UX / UI | Bueno | Rediseño con identidad, sin JS obligatorio, accesible (foco, reducir movimiento, contraste AA) |
-| Conversión y retención | **Débil** | Solo invitado, sin cupones, envío gratis, carrito abandonado, «volver a comprar», reseñas ni avisos de stock |
+## Avance de la Fase 2 (2026-12-10)
+| Problema | Antes | Después | Qué se hizo |
+|---|---|---|---|
+| Sin foto | 537 | **493** | 44 fotos oficiales de la marca (1:1, 1200 px, WebP), verificadas una a una (`docs/FOTOS.md`). El resto, con guía para fotos propias, en `docs/FOTOS_PENDIENTES.md` |
+| Sin descripción | 545 | **0** | Textos de Codex validados: beneficio primero y sin promesas que el envase no hace |
+| Sin descripción para Google | 545 | **0** | Igual |
+| Sin contenido neto | 550 | **165** | Tomado del nombre solo cuando el número aparece en él. El formato ya no dice «Unidad», sino «750 ml» o «20 unidades» |
 
-## Hallazgos priorizados
+La tabla de abajo es la foto inicial de la Fase 1; el estado vigente de cada producto está en `docs/AUDITORIA-productos.md`.
 
-### Críticos: antes de vender
+## Problemas por producto (cantidad de productos)
+| Problema | Productos | Prioridad | Qué hacer |
+|---|---|---|---|
+| Sin foto | 537 | Alta | Fase 2: fotos oficiales de marca (1:1, 1200 px, WebP) o fotos propias; el resto a `FOTOS_PENDIENTES.md` |
+| Sin descripción | 545 | Media | Fase 2: beneficio primero y después especificaciones, sin promesas que el envase no hace |
+| Sin descripción para Google | 545 | Baja | Fase 2: hoy no tienen descripción en el buscador |
+| Sin contenido neto (ml, g) | 550 | Baja | Fase 2: sacarlo del nombre; así se muestra el precio por litro o kilo y entra al feed de Google |
+| Stock de demostración (ficticio) | 534 | Media | Reemplazarlo por el stock real antes de vender (decisión del dueño) |
+| **Margen bajo el 20 %** | **122** | **Alta** | Revisar costo o precio. **24 se venden bajo el costo** y 23 dejan entre 0 y 10 %. La lista por producto está en `/datos/margenes.csv` (privado: con el precio a la vista, el margen revela el costo). Puede ser un costo mal cargado en la caja o una venta a pérdida: lo decide el dueño |
+| Sin marca | 59 | Baja | Revisar el nombre de la caja; varios no la mencionan |
+| Foto bajo 1200 px o no cuadrada | 51 | Media | Son las fotos propias del local: llevarlas a 1:1, 1200 px y WebP |
+| Precio estimado, no está en la caja | 27 | Alta | Son productos antiguos cargados desde fotos que no se encontraron en la exportación: confirmar precio y código o despublicarlos |
+| Sin costo de compra | 27 | Media | Los mismos 27: sin costo no se puede calcular el margen |
+| Precio alto (caja o display) | 1 | Media | «Máquina de afeitar Schick Prestobarba embalaje», $55.920: confirmar si es caja por mayor y nombrarlo así |
+| Etiquetas | 584 | Media | No existen en la tienda; falta implementar la taxonomía de `AGENTS.md` §5 |
 
-1. **Boleta electrónica.** Toda venta a consumidor final exige boleta electrónica (SII). El sistema no emite DTE.
-   - **Hacer:** integrar un proveedor (p. ej. Bsale, OpenFactura, LibreDTE) que emita la boleta al confirmarse el pago (`markOrderPaid`), con el mismo patrón de cola y reintentos que `email_outbox`. Guardar folio y PDF en el pedido.
-   - Hoy los correos dicen, con razón, «no es una boleta».
-2. **Textos legales vacíos.** Términos, privacidad, cambios y devoluciones aparecen como «Contenido pendiente» (ya se editan en `/admin/paginas`). Deben cubrir:
-   - **Ley 19.496:** derecho a retracto de 10 días en compras a distancia (art. 3 bis, salvo exclusión expresa e informada) y garantía legal de 6 meses.
-   - Identificación del proveedor (razón social, RUT, domicilio) y medios de contacto.
-   - **Ley 21.719 de protección de datos**, en plena vigencia desde diciembre de 2026: finalidades, base de licitud, plazos de conservación y derechos del titular (acceso, rectificación, supresión, oposición y portabilidad).
+## Problemas generales
+**Datos del negocio y confianza**
+- **Datos de la tienda vacíos en `/admin/tienda`:** correo, WhatsApp, horario, dirección, Instagram y retiro en el local. Sin ellos no aparecen el botón de WhatsApp, el contacto del pie, la franja «Visítanos» ni el retiro gratis. Es lo que más confianza da y lo que falta.
+- **Páginas legales:** Términos y Privacidad siguen «pendientes»; deben venir revisadas por un abogado. Ayuda, Despacho y Cambios ya tienen texto.
+- **Datos bancarios:** la transferencia muestra datos de ejemplo (solo en local); faltan los reales en `/admin/pagos/configuracion`.
 
-   Los debe redactar o revisar un abogado; este repositorio no los inventa.
-3. **Medios de pago.** Solo opera la transferencia.
-   - Mercado Pago está implementado y probado contra una API simulada, **no contra su sandbox real**: falta el paso de `docs/PAGOS.md` §10.
-   - Sin pago con tarjeta, la conversión cae fuerte.
-4. **Trabajo sin integrar.** La Fase 9, las transiciones y Mercado Pago con reembolsos están sin commit. La Fase 9 no tiene pruebas propias para reportes, clientes, contraseña propia, datos de la tienda, páginas y aviso de pedido nuevo.
+**Textos y coherencia de marca**
+- **Nombres:** los 558 nuevos están bien escritos («Desodorante Rexona Invisible 150 ml»), pero el formato aparece como «Unidad» en la tarjeta porque falta el contenido neto.
+- **Fotos:** las 47 fotos propias tienen fondos y encuadres distintos, y 537 productos muestran el envase dibujado. El catálogo se ve desparejo.
+- **Marca:** Destello Barak está aplicada en la cabecera, portada, pie y Relámpagos.
 
-### Altos
+**Navegación**
+- **Filtro de marcas:** tiene 125 marcas en una sola lista. En el celular es muy largo; conviene ordenarlas por cantidad o agregarles un buscador.
+- **Subcategorías casi vacías:** Cocina, Cepillos y peines y Guantes tienen 1 producto; Bolsas de basura 2; Cuidado del calzado y Cuidado del auto 3. Se ven pobres frente a Cuidado capilar (136) y Desodorantes (108). Son justo los formatos de distribuidora que buscan condominios y oficinas.
+- **Sin etiquetas:** no se puede navegar por Packs, Por mayor o Formato familiar, que es lo que buscan condominios y almacenes.
 
-5. **Acceso al panel.**
-   - Sin segundo factor (2FA/TOTP), aunque el personal opera dinero y datos personales. **Corregido:** TOTP opcional en «Mi cuenta», con aviso a administradores.
-   - Las sesiones del personal duraban 30 días (`SESSION_TTL_DAYS`). **Corregido:** ahora 1 día por omisión.
-   - Los límites de intentos (login, checkout, webhooks) viven en memoria de un proceso: con dos instancias o un reinicio se pierden.
-   - **Hacer:** TOTP para Administrador y Super administrador, sesión del panel de horas con expiración por inactividad, y límites en la base o en Redis.
-6. **Operación sin red de seguridad.**
-   - No hay seguimiento de errores (Sentry o similar), alertas ni monitor de disponibilidad.
-   - Los respaldos están documentados (`pg_dump` en `DESPLIEGUE.md`) pero no automatizados ni probados con una restauración.
-   - Las fotos viven en el disco del servidor (S3 pendiente).
-7. **Datos que crecen sin límite.**
-   - `purgeExpiredSessions()` existe pero **nunca se llama**.
-   - Los carritos abandonados no se borran.
-   - `audit_logs`, `payment_events` y `email_outbox` no tienen retención.
-   - Para la Ley 21.719 hace falta un plazo de conservación de datos personales y una forma de anonimizar a un cliente que pide supresión (hoy hay copias de su nombre, email, teléfono y dirección en pedidos, clientes, correos y auditoría).
-8. **Correo.** No está documentada la autenticación del dominio (SPF, DKIM, DMARC) que exige Resend. Sin ella, los avisos de pedido terminan en spam.
-9. **Medición.**
-   - No hay analítica (GA4 o similar), píxel de Meta ni conversión de compra, así que no se puede medir el embudo.
-   - Al agregarla hace falta un aviso de cookies con consentimiento (Ley 21.719) y ampliar la CSP.
-   - Search Console y Merchant Center están documentados (`DESPLIEGUE.md` §8), no conectados.
+**Móvil y velocidad**
+- **Móvil:** se revisó a fondo en la Fase 16 (menú, toques de 44 px, sin desbordes). Se volverá a revisar con el catálogo nuevo en la Fase 6.
+- **Velocidad:** el servidor local responde el catálogo en unos 30 ms. **No se midió** la carga en un celular real ni Lighthouse; queda para la Fase 6.
 
-### Medios: conversión y retención (estándar de la industria)
+**SEO básico**
+- **Títulos y direcciones:** cada producto tiene título y dirección limpia (`/producto/<nombre>`). El mapa del sitio lista 750 direcciones y el feed de Google solo incluye productos con foto (47 hoy).
+- **Descripciones:** sin descripción para Google en 545 productos.
+- **Texto alternativo:** 2 de 64 imágenes no lo tienen.
 
-10. **Compra repetida.** Productos de aseo e higiene se compran cada mes. Faltan:
-    - «volver a comprar» desde el pedido o el correo;
-    - recordatorios de reposición;
-    - cuentas opcionales con historial;
-    - más adelante, suscripción («recíbelo cada 30 días»), que exige cobros recurrentes.
-11. **Promociones.** `orders.discount_total` existe pero no se usa. Faltan cupones, envío gratis sobre un monto, precio por cantidad y **packs** (el negocio los quiere). Son la palanca de ticket promedio más común.
-12. **Carrito abandonado.** El email se pide recién en el checkout. Guardarlo antes y enviar un recordatorio, con consentimiento, recupera ventas.
-13. **Confianza en la ficha.** Faltan:
-    - reseñas y valoraciones (también dan estrellas en Google);
-    - «avísame cuando llegue» en agotados;
-    - costo de despacho estimado según comuna en la propia ficha;
-    - recomendaciones («frecuentemente comprados juntos»).
-14. **Despacho.** No hay número de seguimiento ni courier (Starken, Chilexpress, Blue Express) en el pedido ni en el correo de despacho. Tampoco retiro en tienda.
-15. **Catálogo real.** No tiene fotos, marcas ni categorías completas. Sin fotos, el feed de Google y Meta no publica nada y la tienda se ve vacía. Es la mejora de conversión más barata.
-16. **Búsqueda.** Buena base (texto completo en español y trigramas), pero sin autocompletar ni sugerencias cuando no hay resultados.
+**Checkout y pagos**
+- **Funciona:** la compra como invitado con transferencia, el despacho por región y los cupones.
+- **Falta:**
+  - tarifas de despacho reales (las del panel son de prueba);
+  - Mercado Pago (espera la validación de la cuenta);
+  - stock real.
 
-### Bajos: calidad y endurecimiento
-
-17. **Sin linter** (ESLint o Biome) ni actualizaciones automáticas de dependencias (Dependabot o Renovate) en CI. Hoy hay 0 vulnerabilidades.
-18. **CSP con `script-src 'unsafe-inline'`** (lo exige Next sin nonce). Como las páginas ya son dinámicas, una CSP con nonce por solicitud es viable y cierra XSS reflejado.
-19. **Sin pruebas de extremo a extremo en navegador** (Playwright) del flujo de compra en CI. Las pruebas de servicios son fuertes; faltan las de la interfaz.
-20. **Caché.** Todas las páginas de la tienda son dinámicas (`force-dynamic`). Con tráfico real conviene cachear catálogo y fichas con `"use cache"` e invalidarlos al editar desde el panel. El stock y los precios se seguirían validando en el carrito y el checkout.
-21. **Accesibilidad.** La base es buena (salto al contenido, foco visible, reducir movimiento, etiquetas, contraste AA verificado). Falta una pasada con lector de pantalla y un chequeo automático (axe) en CI.
-
-## Fortalezas (ya al nivel de la industria)
-
-- **Dinero y stock difíciles de corromper:**
-  - restricciones en la base (stock nunca negativo, montos cuadrados);
-  - movimientos inmutables (trigger);
-  - una sola puerta para el stock;
-  - un solo flujo que confirma pagos;
-  - idempotencia en checkout, confirmaciones y reembolsos;
-  - pago incierto que no se trata como rechazo;
-  - dinero dudoso que nunca se descarta.
-- **Auditoría en la misma transacción** de cada cambio del panel.
-- **Seguridad:**
-  - Argon2id con parámetros OWASP;
-  - cookies `httpOnly` y `SameSite`;
-  - CSP, HSTS, `nosniff`, `frame-ancestors`;
-  - IP real solo detrás de proxies confiables;
-  - firmas de webhook con comparación en tiempo constante;
-  - datos de pago sin secretos guardados;
-  - CSV protegido contra inyección de fórmulas.
-- **Funciona sin JavaScript** (filtros, carrito, checkout) y con transiciones cuando hay soporte.
-- **SEO técnico completo:** datos estructurados, canónicas, 404 reales, redirecciones 308 de slugs, sitemap, imagen al compartir y feed para Google y Meta.
-- **Despliegue reproducible:** Docker, migraciones al arrancar, jobs separados, HTTPS automático, CI con typecheck, pruebas, build e imagen.
-
-## Orden recomendado
-
-1. **Integrar lo abierto:** pruebas de la Fase 9, commit y PRs (panel, transiciones, Mercado Pago) y prueba en el sandbox de Mercado Pago.
-2. **Mínimo legal para vender:** textos legales (abogado), boleta electrónica y política de retracto visible en la compra.
-3. **Operación:** respaldos automáticos con restauración probada, Sentry y monitor de disponibilidad, SPF/DKIM/DMARC, limpieza de sesiones, carritos y registros, y retención de datos personales.
-4. **Panel seguro:** 2FA, sesión corta para el personal y límites persistentes.
-5. **Contenido y conversión:** fotos y catálogo real, cupones y envío gratis sobre un monto, packs, «volver a comprar», carrito abandonado, reseñas y avisos de stock.
-6. **Medición:** analítica, Search Console y Merchant Center, con consentimiento.
-7. **Escala:** caché del catálogo, almacenamiento S3 para fotos, CSP con nonce y pruebas E2E.
-
-## Segunda revisión (Codex, 2026-10-18)
-
-Auditoría independiente de solo lectura hecha por Codex (OpenAI) y verificada hallazgo por hallazgo por Claude. Corregidos: reconciliación que podía consultar siempre los mismos intentos, reembolsos o contracargos externos ignorados en pagos confirmados, intentos inciertos que no volvían a pendiente, cupón que dejaba el total en $0, renombrar cupones con usos, y el límite de pedidos pendientes con envíos simultáneos. Queda como decisión documentada: un pedido vencido que se recupera con un pago tardío no vuelve a validar su cupón.
+## No verificado en esta fase
+- Calidad visual de cada foto propia (solo se midió el tamaño).
+- Que los 571 productos clasificados correspondan a lo que de verdad hay en la góndola.
+- Carga en celular real.

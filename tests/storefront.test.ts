@@ -41,6 +41,17 @@ describe("ofertas", () => {
   });
 });
 
+describe("orden destacados", () => {
+  it("muestra primero los productos con foto, aunque sean más antiguos", async () => {
+    const withPhoto = await makeVariant(5);
+    const without = await makeVariant(5);
+    await db.update(s.products).set({ active: true });
+    await db.insert(s.productImages).values({ productId: withPhoto.productId, url: "/media/x.webp", alt: "Prod" });
+    const categoryIds = (await db.select({ id: s.categories.id }).from(s.categories)).map((c) => c.id);
+    expect((await listProducts({ categoryIds })).items.map((p) => p.variantId)).toEqual([withPhoto.id, without.id]);
+  });
+});
+
 describe("navegación sin categorías ni marcas vacías", () => {
   it("el menú y la portada solo ofrecen categorías y marcas con productos publicados", async () => {
     const v = await makeVariant(5);
