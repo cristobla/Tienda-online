@@ -103,7 +103,7 @@ export function MobileMenu({ roots, onSale }: { roots: Node[]; onSale: boolean }
             {onSale && (
               <Link href="/ofertas" className="mt-2 flex min-h-12 items-center gap-2 rounded-xl border border-oferta/30 px-4 font-bold text-oferta">
                 <Icon name="tag" className="size-4" />
-                Ofertas
+                Relámpagos (ofertas)
               </Link>
             )}
             {roots.map((c, i) => (

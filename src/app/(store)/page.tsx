@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Icon, type IconName } from "@/components/icons";
 import { JsonLd } from "@/components/store/json-ld";
 import { Fleje, ProductGrid, ProductImage } from "@/components/store/product-card";
-import { aisle, SearchBar } from "@/components/store/shell";
+import { aisle, Destello, SearchBar } from "@/components/store/shell";
 import { env } from "@/lib/env";
 import { formatPhone, mapsLink, pickupAvailable, socialLinks, storeAddressLine, whatsappUrl } from "@/lib/site";
 import { listBrandsInUse } from "@/modules/brands/queries";
@@ -61,9 +61,12 @@ function Spotlight({ p }: { p: ProductCard }) {
       <div className="absolute bottom-16 left-0 w-40 -rotate-3 transition-transform duration-500 ease-spring group-hover:rotate-0 sm:-left-4 sm:w-48">
         <Fleje v={p} from={p.maxPrice > p.price} muted={!p.inStock} />
       </div>
+      {/* Destellos de la marca alrededor del producto (decorativos; se apagan con «reducir movimiento»). */}
+      <Destello className="absolute left-[8%] top-[12%] size-7 animate-destello text-white" />
+      <Destello className="absolute bottom-[34%] right-[4%] size-5 animate-destello text-menta [animation-delay:1.1s]" />
       <p className="mt-5 text-center">
-        {p.brandName && <span className="etiqueta block text-muted">{p.brandName}</span>}
-        <span className="mt-1 block text-lg font-bold leading-snug transition-colors group-hover:text-leaf-dark">{p.name}</span>
+        {p.brandName && <span className="etiqueta block text-white/80">{p.brandName}</span>}
+        <span className="mt-1 block text-lg font-bold leading-snug transition-colors group-hover:text-menta">{p.name}</span>
       </p>
     </Link>
   );
@@ -124,15 +127,16 @@ export default async function Home() {
   return (
     <>
       <JsonLd data={siteLd} />
-      <section className="bleed relative -mt-8 overflow-hidden bg-paper">
-        <div aria-hidden className="ondas absolute inset-0 [--ondas-x:80%] [--ondas-y:42%]" />
+      {/* Franja agua de Barak (Destello Barak): texto blanco (4,9:1) y ondas claras. */}
+      <section className="bleed relative -mt-8 overflow-hidden bg-barak text-white [&_:focus-visible]:outline-menta">
+        <div aria-hidden className="ondas absolute inset-0 [--ondas-color:rgb(255_255_255/0.16)] [--ondas-x:80%] [--ondas-y:42%]" />
         <div className="relative mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 py-12 sm:py-16 lg:grid-cols-[1.15fr_1fr] lg:py-20">
           <div>
-            {roots.length > 0 && <p className="etiqueta animate-rise text-leaf-dark">{roots.map((c) => c.name).join(" · ")}</p>}
+            <p className="etiqueta animate-rise text-white/90">Precio de distribuidora · cariño de barrio</p>
             <h1 className="rotulo mt-5 animate-rise text-hero [animation-delay:90ms]">
-              ¿Qué te falta <span className="text-leaf">en casa?</span>
+              ¿Qué te falta <span className="text-menta">en casa?</span>
             </h1>
-            <p className="mt-6 max-w-xl animate-rise text-lg text-muted [animation-delay:180ms]">
+            <p className="mt-6 max-w-xl animate-rise text-lg text-white/90 [animation-delay:180ms]">
               Higiene personal, aseo del hogar y limpieza a precio claro: compara por formato y precio por litro o kilo antes de elegir.
             </p>
             <div className="mt-8 max-w-xl animate-rise [animation-delay:270ms]">
@@ -141,7 +145,7 @@ export default async function Home() {
             <ul aria-label="Pasillos" className="mt-5 flex animate-rise flex-wrap gap-2 [animation-delay:360ms]">
               {roots.map((c, i) => (
                 <li key={c.id}>
-                  <Link href={`/categoria/${c.slug}`} className="inline-flex min-h-11 items-center gap-2 rounded-full border-[1.5px] border-ink/15 bg-white px-4 py-2 text-sm font-semibold transition-colors hover:border-ink">
+                  <Link href={`/categoria/${c.slug}`} className="inline-flex min-h-11 items-center gap-2 rounded-full border-[1.5px] border-white bg-white px-4 py-2 text-sm font-semibold text-ink transition-colors hover:border-menta hover:bg-menta">
                     <span aria-hidden className="etiqueta text-[0.6rem] text-leaf">
                       {aisle(i)}
                     </span>
@@ -214,7 +218,7 @@ export default async function Home() {
 
       {sale.items.length > 0 && (
         <section aria-labelledby="ofertas" className="mt-20 sm:mt-24">
-          <SectionTitle id="ofertas" kicker="Precio rebajado" title="Ofertas" href="/ofertas" link={sale.total > 4 ? `Ver las ${sale.total} ofertas` : "Ver ofertas"} />
+          <SectionTitle id="ofertas" kicker="Ofertas mientras dure el stock" title="Relámpagos" href="/ofertas" link={sale.total > 4 ? `Ver los ${sale.total} relámpagos` : "Ver relámpagos"} />
           <ProductGrid products={sale.items} wide />
         </section>
       )}
