@@ -6,6 +6,9 @@ import { categories } from "@/db/schema";
 export type Category = typeof categories.$inferSelect;
 export type CategoryNode = Category & { children: CategoryNode[] };
 
+/** Se venden pero nunca se publicitan (Ley del Tabaco, AGENTS.md §1): fuera de portada, Relámpagos, vitrina y feed. */
+export const NO_ADS_SLUGS = ["tabaqueria"];
+
 /**
  * Árbol de categorías visibles: activas y con todos sus ancestros activos.
  * ponytail: carga la tabla completa (decenas/cientos de filas) y arma el árbol en memoria;
@@ -47,7 +50,9 @@ export const loadCategories = cache(async () => {
   const navIds = new Set<string>();
   const mark = (n: CategoryNode) => (navIds.add(n.id), n.children.forEach(mark));
   nav.forEach(mark);
-  return { roots, nav, navIds, bySlug, byId, parentOf, visibleIds: [...byId.keys()] };
+  const noAds = new Set([...bySlug.values()].filter((n) => NO_ADS_SLUGS.includes(n.slug)).flatMap(subtreeIds));
+  const visibleIds = [...byId.keys()];
+  return { roots, nav, navIds, bySlug, byId, parentOf, visibleIds, adIds: visibleIds.filter((id) => !noAds.has(id)) };
 });
 
 /** Ids de la categoría y todas sus descendientes visibles (un producto de una subcategoría aparece en la madre). */

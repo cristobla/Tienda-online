@@ -28,6 +28,23 @@ Proyecto: e-commerce para Chile (higiene personal, cuidado personal, aseo del ho
 - Ofertas = **Relámpagos** (menú, portada, `/ofertas`; la URL se conserva). Sin cuenta regresiva hasta que exista fecha de término en el modelo.
 - Investigación de Antigravity (2026-12-09) en `C:/Users/csoto/Documents/Barak-investigacion/resultados/` (competencia y precios, SEO, redes). Aplicado: `unitPricing()` (pricing.ts) → `g:unit_pricing_measure`/`base_measure` en el feed; `itemCondition` en las ofertas JSON-LD; `BreadcrumbList` en categorías; el sitemap solo lista categorías de `navIds` y marcas de `listBrandsInUse`. Alojamiento recomendado y sitio de prueba con clave (Caddy `basic_auth`, libre `/api/payments/*`): `docs/DESPLIEGUE.md` §2 y §6.
 
+## Fase 23 — Droguería Gava, vitrina y afiches (rama `fase-23-gava-vitrina-afiches`)
+- **Catálogo de Gava** (sin medicamentos), cargado con `datos/gava/cargar.mts`.
+  - Fichas de Codex en `Barak-investigacion/gava/`. El programa importa como borrador con stock demo 10, aplica los textos con `datos/aplicar-textos.mts` y publica.
+  - Precio = costo + el recargo que fijó el dueño + IVA, terminado en 90. El recargo exacto va solo en `/datos/gava/`: el repositorio es público y con él se calcularía el costo.
+  - Categoría nueva «Botiquín y bienestar» y «Accesorios › Tabaquería».
+- **Sin publicidad:** `NO_ADS_SLUGS` (categories/queries) → `adIds` excluye la tabaquería y sus subcategorías. Usar `adIds` (no `visibleIds`) en portada, `/ofertas`, el aviso de Relámpagos del menú, la vitrina, los afiches y el feed.
+- **Vitrina flotante** (`vitrina.tsx` + `vitrina-shell.tsx`, `listShowcase`):
+  - aparece solo con `.vitrina` a ≥ 1680 × 720 px;
+  - se cierra con la cookie `vitrina=off` (1 día), que lee el layout;
+  - no aparece en carrito, checkout, pedido ni seguimiento.
+- **Afiches:** `posterImage` (`catalog/poster.tsx`, next/og 1080 × 1350) con la foto real, el precio vigente y el «antes» solo si es real.
+  - Se generan desde `/admin/afiches/<sku>` (`catalog:read`; botón en la ficha del panel) o en lote con `datos/afiches.mts`.
+  - Fondos opcionales en `src/assets/afiches/fondo-<tema>.png`; fuentes Archivo estáticas en `src/assets/fuentes/`.
+- **Fotos:** se permiten las de tiendas chilenas del producto exacto (AGENTS.md §4.3).
+  - La búsqueda la hace Codex (`Barak-investigacion/fotos-2/`, cola `Barak-investigacion/cola/cola.sh`, que se detiene si Codex informa límite de uso).
+  - El programa `datos/fotos-oficiales.mts` descarga y normaliza; Codex verifica con la imagen; solo se aplica lo que coincide.
+
 ## Decisiones visuales a conservar (identidad «la góndola del barrio, impecable», rama `rediseno-visual`)
 - Tokens en `src/app/globals.css` (`@theme`), compartidos con el panel (no renombrar; si cambian valores, revisar el panel): `ink` #102a33 tinta petróleo (texto, franja, pie, banda oscura), `leaf` eucalipto (marca, enlaces, foco), `menta` SOLO para comprar (siempre con texto tinta), fondos de pasillo `agua`/`leaf-soft`/`arena`/`mist`/`paper`, `fleje` amarillo SOLO para el precio, `oferta` rojo SOLO para ofertas/alertas. Una sola sombra (`shadow-lift`, tarjetas al levantar). Sin gradientes violeta ni vidrio.
 - Firma: tarjeta = tramo de góndola (producto sobre su fondo de color, repisa tinta y el `Fleje` colgando de ella; en el DOM el nombre va antes que el precio, `order` solo cambia la vista); categorías raíz = pasillos numerados 01/02/03 (`aisle()` en `shell.tsx`) con cifras caladas que se rellenan al pasar el mouse; ondas de agua (`ondas`) en héroe, títulos de listado, pedido y 404; borde de espuma sobre el pie.

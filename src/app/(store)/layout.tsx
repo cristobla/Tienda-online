@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
+import { cookies } from "next/headers";
 import { Analytics } from "@/components/store/analytics";
 import { PageTransition } from "@/components/store/page-transition";
 import { StoreFooter, StoreHeader, WhatsAppButton } from "@/components/store/shell";
+import { Vitrina } from "@/components/store/vitrina";
 import { env } from "@/lib/env";
 import { pickupAvailable } from "@/lib/site";
 import { cartItemCount, currentCartId } from "@/modules/cart";
-import { listProducts } from "@/modules/catalog/queries";
+import { listProducts, listShowcase } from "@/modules/catalog/queries";
 import { loadCategories } from "@/modules/categories/queries";
 import { getSettings } from "@/modules/settings";
 
@@ -19,8 +21,9 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function StoreLayout({ children }: { children: React.ReactNode }) {
-  const [{ nav: roots, visibleIds }, cartCount, settings] = await Promise.all([loadCategories(), currentCartId().then(cartItemCount), getSettings()]);
-  const onSale = (await listProducts({ categoryIds: visibleIds, onSale: true }, {}, { pageSize: 1 })).total > 0;
+  const [{ nav: roots, adIds }, cartCount, settings] = await Promise.all([loadCategories(), currentCartId().then(cartItemCount), getSettings()]);
+  const onSale = (await listProducts({ categoryIds: adIds, onSale: true }, {}, { pageSize: 1 })).total > 0;
+  const showcase = (await cookies()).get("vitrina")?.value === "off" ? null : await listShowcase(adIds);
   return (
     <>
       <a href="#contenido" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:font-semibold focus:text-white">
@@ -33,6 +36,7 @@ export default async function StoreLayout({ children }: { children: React.ReactN
       {/* Avisos para lectores de pantalla que deben sobrevivir al cambio de página (p. ej. cuántos productos hay). */}
       <p id="anuncios" role="status" className="sr-only" />
       <StoreFooter roots={roots} settings={settings} consent={!!(env.GA_ID || env.META_PIXEL_ID)} />
+      {showcase && <Vitrina {...showcase} />}
       {settings.whatsapp && <WhatsAppButton phone={settings.whatsapp} store={settings.name} />}
       <Analytics gaId={env.GA_ID ?? null} pixelId={env.META_PIXEL_ID ?? null} />
     </>

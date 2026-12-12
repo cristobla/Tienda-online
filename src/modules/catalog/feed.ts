@@ -23,8 +23,8 @@ export function validGtin(code: string | null): code is string {
 const esc = (v: string) => v.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&apos;");
 
 export async function feedItems() {
-  const { visibleIds } = await loadCategories();
-  if (!visibleIds.length) return [];
+  const { adIds } = await loadCategories();
+  if (!adIds.length) return [];
   // Foto de la variante si tiene, si no la principal del producto. Tablas calificadas: es una subconsulta.
   const image = sql<string | null>`(SELECT i.url FROM product_images i WHERE i.product_id = "products"."id"
     ORDER BY (i.variant_id = "product_variants"."id") DESC NULLS LAST, i.sort_order LIMIT 1)`;
@@ -50,7 +50,7 @@ export async function feedItems() {
     .from(s.productVariants)
     .innerJoin(s.products, eq(s.products.id, s.productVariants.productId))
     .leftJoin(s.brands, eq(s.brands.id, s.products.brandId))
-    .where(and(eq(s.products.active, true), eq(s.productVariants.active, true), inArray(s.products.categoryId, visibleIds), sql`${image} IS NOT NULL`))
+    .where(and(eq(s.products.active, true), eq(s.productVariants.active, true), inArray(s.products.categoryId, adIds), sql`${image} IS NOT NULL`))
     .orderBy(asc(s.products.name), asc(s.productVariants.sortOrder));
 }
 

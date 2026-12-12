@@ -73,8 +73,8 @@ function Spotlight({ p }: { p: ProductCard }) {
 }
 
 export default async function Home() {
-  const { nav: roots, visibleIds } = await loadCategories();
-  const scope = { categoryIds: visibleIds };
+  const { nav: roots, adIds } = await loadCategories();
+  const scope = { categoryIds: adIds };
   const [featured, latest, brands, st, sale] = await Promise.all([
     listProducts(scope, { featured: true }, { pageSize: 8 }),
     listProducts(scope, { inStock: true }, { sort: "nuevos", pageSize: 4 }),

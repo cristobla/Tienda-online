@@ -158,6 +158,19 @@ export type ProductCard = {
   inStock: boolean;
 };
 
+/**
+ * Vitrina flotante: Relámpagos con foto y stock; si faltan, el orden «destacados» (destacados y con foto primero).
+ * `offers` = todos los elegidos son ofertas reales (solo entonces la vitrina se titula «Relámpagos»).
+ */
+export async function listShowcase(categoryIds: string[], size = 3) {
+  const picked = new Map<string, ProductCard>();
+  const take = (items: ProductCard[]) => items.forEach((p) => picked.size < size && p.imageUrl && p.inStock && picked.set(p.id, p));
+  take((await listProducts({ categoryIds, onSale: true }, { inStock: true }, { pageSize: 12 })).items);
+  if (picked.size < size) take((await listProducts({ categoryIds }, { inStock: true }, { pageSize: 12 })).items);
+  const items = [...picked.values()];
+  return { items, offers: items.length > 0 && items.every((p) => p.compareAtPrice != null) };
+}
+
 export async function listProducts(
   scope: Scope,
   filters: Filters = {},
@@ -305,4 +318,32 @@ export async function listPublicSlugs() {
     .from(s.products)
     .innerJoin(s.productVariants, and(eq(s.productVariants.productId, s.products.id), eq(s.productVariants.active, true)))
     .where(and(eq(s.products.active, true), inArray(s.products.categoryId, visibleIds)));
+}
+
+/**
+ * Datos de un afiche: producto publicado por SKU, con su foto principal y su pasillo (categoría raíz).
+ * null si no está publicado o es de una categoría que no se publicita (tabaquería: NO_ADS_SLUGS).
+ */
+export async function getPosterProduct(sku: string) {
+  const { adIds, byId, parentOf } = await loadCategories();
+  const [row] = await db
+    .select({
+      name: s.products.name,
+      slug: s.products.slug,
+      categoryId: s.products.categoryId,
+      brandName: s.brands.name,
+      price: s.productVariants.price,
+      compareAtPrice: s.productVariants.compareAtPrice,
+      netContent: s.productVariants.netContent,
+      contentUnit: s.productVariants.contentUnit,
+      unitsPerPack: s.productVariants.unitsPerPack,
+      imageUrl: sql<string | null>`(SELECT i.url FROM product_images i WHERE i.product_id = "products"."id" ORDER BY i.sort_order LIMIT 1)`,
+    })
+    .from(s.productVariants)
+    .innerJoin(s.products, eq(s.products.id, s.productVariants.productId))
+    .leftJoin(s.brands, eq(s.brands.id, s.products.brandId))
+    .where(and(eq(s.productVariants.sku, sku), eq(s.products.active, true), eq(s.productVariants.active, true)));
+  if (!row?.categoryId || !adIds.includes(row.categoryId)) return null;
+  const node = byId.get(row.categoryId);
+  return { ...row, aisle: node ? pathTo(node, parentOf)[0]!.slug : null };
 }
