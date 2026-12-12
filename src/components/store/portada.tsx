@@ -233,3 +233,45 @@ export function Coleccion({ href, kicker, title, total, products, from, tone }: 
     </li>
   );
 }
+
+/** Tramo de precio: hasta `max`, cuántos productos con stock hay (acumulado) y fotos reales del tramo. */
+export type Tramo = { max: number; total: number; products: ProductCard[] };
+
+/**
+ * «Precios de distribuidora»: cada tramo es un pedazo de góndola (productos reales sobre la repisa tinta) con su fleje
+ * «Hasta $X» colgando. Conteos y fotos salen de la base: nada inventado.
+ */
+export function TramosPrecio({ tramos }: { tramos: Tramo[] }) {
+  return (
+    <ul className="grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 lg:grid-cols-4">
+      {tramos.map((t, i) => (
+        <li key={t.max} className="escalonar" style={{ "--i": i } as React.CSSProperties}>
+          <Link href={`/productos?precio_max=${t.max}&disponible=1`} className="group block rounded-xl focus-visible:outline-offset-4">
+            <span aria-hidden className="grid h-28 grid-cols-3 items-end gap-1.5 sm:h-36 sm:gap-2">
+              {t.products.slice(0, 3).map((p, j) => (
+                <span
+                  key={p.id}
+                  className={`relative block overflow-hidden rounded-t-xl bg-white transition-transform duration-(--mov-entrada) ease-(--ease-out) group-hover:-translate-y-1.5 ${j === 1 ? "h-full" : "h-[82%]"}`}
+                  style={{ transitionDelay: `${j * 40}ms` }}
+                >
+                  <Image src={p.imageUrl!} alt="" fill sizes="(min-width: 1024px) 7rem, 28vw" className="object-contain p-1.5" />
+                </span>
+              ))}
+            </span>
+            <span aria-hidden className="relative z-[1] block h-2.5 rounded-[3px] bg-ink" />
+            <span className={`-mt-0.5 ml-2 inline-block rounded-[3px] bg-fleje px-3 pb-2 pt-1.5 text-ink shadow-[0_2px_0_rgb(16_42_51/0.14)] transition-transform duration-(--mov-entrada) ease-(--ease-out) group-hover:rotate-0 ${TILTS[i % 3]}`}>
+              <span className="block text-xs font-semibold uppercase">Hasta</span>
+              <span className="block text-4xl font-extrabold leading-none tracking-tight [font-stretch:66%] sm:text-5xl">{formatCLP(t.max)}</span>
+            </span>
+            <span className="mt-3 flex items-center gap-2 whitespace-nowrap text-sm font-semibold text-white sm:text-base">
+              {t.total.toLocaleString("es-CL")} productos
+              <span className="grid size-7 place-items-center rounded-full bg-white/15 transition-transform duration-(--mov-micro) group-hover:translate-x-1">
+                <Icon name="arrow" className="size-3.5" />
+              </span>
+            </span>
+          </Link>
+        </li>
+      ))}
+    </ul>
+  );
+}

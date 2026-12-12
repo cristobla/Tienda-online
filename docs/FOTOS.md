@@ -1,6 +1,6 @@
 # Origen y licencia de las fotos (generado el 2026-12-12)
 
-Regla: `AGENTS.md` §4.3. Se genera con `datos/fotos-docs.mts`. Productos publicados con foto: **636** (oficiales de la marca: 52; de tiendas: 556; propias del local: 28).
+Regla: `AGENTS.md` §4.3. Se genera con `datos/fotos-docs.mts`. Productos publicados con foto: **681** (oficiales de la marca: 53; de tiendas: 600; propias del local: 28).
 
 ## Oficiales de la marca o del fabricante
 Tomadas del sitio oficial de la marca, normalizadas (1:1, 1200 px, WebP, fondo blanco) y revisadas una a una: Codex comprobó que muestran el producto exacto. **Licencia:** uso de revendedor sin licencia escrita (decisión del dueño 2026-12-10); si la marca lo pide, se retiran.
@@ -15,6 +15,7 @@ Tomadas del sitio oficial de la marca, normalizadas (1:1, 1200 px, WebP, fondo b
 | 7791293046433 | Acondicionador Sedal Hialurónico + Vita A 340 ml | [www.sedal.com.ar](https://www.sedal.com.ar/p/acido-hialuronico-vitamina-a-acondicionador.html/07791293046433) | 2026-12-12 |
 | 7791293045979 | Acondicionador Sedal Rizos Definidos 340 ml | [www.sedal.com.ar](https://www.sedal.com.ar/p/rizos-definidos-acondicionador.html/07791293045979) | 2026-12-12 |
 | 7791293050560 | Crema Sedal Rizos Definidos | [www.sedal.com.ar](https://www.sedal.com.ar/p/rizos-definidos-crema-para-peinar.html/07791293050560) | 2026-12-12 |
+| 7509552876635 | Crema para peinar Garnier Hair Food Piña Anti-quiebre | [www.garnier.cl](https://www.garnier.cl/fructis/hair-food/fructis-hair-food-mascarilla-pina) | 2026-12-12 |
 | 7804920006905 | Shampoo Ballerina Largo Increíble 750 ml | [ballerina.cl](https://ballerina.cl/productos/shampoo-largo-increible-doypack/) | 2026-12-12 |
 | 7891150050488 | Shampoo Dove Hidratación + Vitamina A y E | [www.dove.com](https://www.dove.com/co/p/hidratacion-intensa-shampoo-oxygen.html/07891150050488) | 2026-12-12 |
 | 7500435020008 | Shampoo Head & Shoulders Limpieza Renovadora 375 ml | [headandshoulders-la.com](https://headandshoulders-la.com/products/shampoo-limpieza-renovadora) | 2026-12-12 |
@@ -115,10 +116,14 @@ Foto del producto exacto publicada por una tienda (supermercado o farmacia), nor
 | 7804945007819 | Talco Babyland para niños 200 g | [www.farmaciascurie.cl](https://www.farmaciascurie.cl/products/talco-babyland-200-gramos) | 2026-12-12 |
 | 7804945007826 | Talco de repuesto para niños 200 g | [farmaciaelquimico.cl](https://farmaciaelquimico.cl/products/babyland-talco-repuesto-para-ninos) | 2026-12-12 |
 | 7804945017405 | Toallita húmeda Simond's Gloss 60 unidades | [dimercplus.dimerc.cl](https://dimercplus.dimerc.cl/products/toallitas-humedas-60-unidades) | 2026-12-12 |
+| 7805010003569 | Antigrasa Glassex limón doypack 420 ml | [www.jumbo.cl](https://www.jumbo.cl/limpiador-antigrasa-glassex-lim-n-doypack-420-ml/p) | 2026-12-12 |
 | 7804907003903 | Aceite sellador de puntas Petrizzio 100 ml | [perfumerialamundial.cl](https://perfumerialamundial.cl/products/oleo-petrizzio-sellador-de-puntas-100ml) | 2026-12-12 |
 | 7804945073135 | Acondicionador Babyland Brillitos 410 ml | [www.economicplus.cl](https://www.economicplus.cl/products/acondicionador-babyland-brillitos-de-argan-410-ml-9010115) | 2026-12-12 |
 | 7804920005908 | Acondicionador Ballerina Bajo Micelar 750 ml | [comercialteba.cl](https://comercialteba.cl/productos/?product=32433) | 2026-12-12 |
+| 7804920007469 | Acondicionador Ballerina Carbón Detox 750 ml | [www.economicplus.cl](https://www.economicplus.cl/products/acondicionador-ballerina-carbon-detox-750-ml) | 2026-12-12 |
+| 7804920003218 | Acondicionador Ballerina Hidratación Intensa 750 ml | [www.economicplus.cl](https://www.economicplus.cl/products/acondicionador-ballerina-hidratacion-intensa-con-acido-hialuronico-granada-750-ml) | 2026-12-12 |
 | 7804920007162 | Acondicionador Ballerina Onda y Rizos | [www.economicplus.cl](https://www.economicplus.cl/products/acondicionador-ballerina-ondas-y-rizos-controlados-mango-y-aceite-de-aragan-750-ml) | 2026-12-12 |
+| 7804920002525 | Acondicionador Ballerina manzanilla 750 ml | [www.jumbo.cl](https://www.jumbo.cl/acondicionador-manzanilla-ballerina-750-ml/p) | 2026-12-12 |
 | 7891150055230 | Acondicionador Dove Brillo + Óleo Micelar | [farmaciaelquimico.cl](https://farmaciaelquimico.cl/products/dove-acondicionador-nutricion-oleo-micelar) | 2026-12-12 |
 | 7891150103160 | Acondicionador Dove Hidratación coco antiox. 370 ml | [perfumerialamundial.cl](https://perfumerialamundial.cl/products/acondicionador-dove-uv-glow-repair-250ml-copy-1) | 2026-12-12 |
 | 7804945063662 | Acondicionador Familand aceite de coco argán 750 ml | [www.farmaciascurie.cl](https://www.farmaciascurie.cl/products/familand-acondicionador-coco-argan-750-ml) | 2026-12-12 |
@@ -136,10 +141,12 @@ Foto del producto exacto publicada por una tienda (supermercado o farmacia), nor
 | 7501001165253 | Acondicionador Pantene Liso Extremo | [www.farmaciascurie.cl](https://www.farmaciascurie.cl/products/pantene-acondicionador-pro-v-liso-extremo) | 2026-12-12 |
 | 7506309840581 | Acondicionador Pantene Pro-V Hidratación Extrema 400 ml | [www.farmaciascurie.cl](https://www.farmaciascurie.cl/products/pantene-acondicionador-pro-v-hidratacion-extrema) | 2026-12-12 |
 | 7501001165321 | Acondicionador Pantene Pro-V Rizos Definidos 400 ml | [perfumerialamundial.cl](https://perfumerialamundial.cl/products/shampoo-pantene-rizos-definidos-400ml-copia) | 2026-12-12 |
+| 7501006721317 | Acondicionador Pantene Restauración | [www.economicplus.cl](https://www.economicplus.cl/products/acondicionador-pantene-restauracion-400ml) | 2026-12-12 |
 | 7791293051468 | Acondicionador Sedal Glycol + Vitamina C 340 ml | [perfumerialamundial.cl](https://perfumerialamundial.cl/products/acondicionador-sedal-colageno-340ml-copy) | 2026-12-12 |
 | 7791293045962 | Acondicionador Sedal Restauración Instantánea 340 ml | [vapohouse.cl](https://vapohouse.cl/products/acondicionador-restauracion-instantanea-340ml-sedal) | 2026-12-12 |
 | 7804947004632 | Agua oxigenada Kadus 30 volúmenes | [farmaciaelquimico.cl](https://farmaciaelquimico.cl/products/kadus-agua-oxigenada-30-volumenes) | 2026-12-12 |
 | 7804947004625 | Agua oxigenada en crema Kadus 20 volúmenes 55 ml | [farmaciaelquimico.cl](https://farmaciaelquimico.cl/products/kadus-agua-oxigenada-20-volumenes) | 2026-12-12 |
+| 7804918453452 | Cera capilar OMG en barra 75 g | [www.jumbo.cl](https://www.jumbo.cl/cera-capilar-omg-barra-75g-2025108/p) | 2026-12-12 |
 | 7509552928549 | Crema para peinar Elvive Glycolic Gloss 300 g | [farmaciaelquimico.cl](https://farmaciaelquimico.cl/products/elvive-mascarilla-capilar-glycolic-gloss) | 2026-12-12 |
 | 7509552875409 | Crema para peinar Elvive Hialurónico Pure 300 g | [www.farmaciascurie.cl](https://www.farmaciascurie.cl/products/mascarilla-elvive-hialuronico-pure-300-gramos) | 2026-12-12 |
 | 7509552903348 | Crema para peinar Elvive Mascarilla Protectora de Color 300 mg | [farmaciaelquimico.cl](https://farmaciaelquimico.cl/products/elvive-crema-de-tratamiento-protector) | 2026-12-12 |
@@ -160,10 +167,14 @@ Foto del producto exacto publicada por una tienda (supermercado o farmacia), nor
 | 7804947601206 | Laca fijadora Duo extra fuerte 330 ml | [farmaciaelquimico.cl](https://farmaciaelquimico.cl/products/duo-fijador-extra-fuerte) | 2026-12-12 |
 | 7804947601220 | Laca fijadora Duo fuerte 165 ml | [farmaciaelquimico.cl](https://farmaciaelquimico.cl/products/duo-fijador-fuerte) | 2026-12-12 |
 | 7804947601213 | Laca fijadora Duo normal 165 ml | [farmaciaelquimico.cl](https://farmaciaelquimico.cl/products/duo-fijador-normal) | 2026-12-12 |
+| 7509552889598 | Mascarilla L'Oréal Paris Elvive Fuerza 300 g | [perfumerialamundial.cl](https://perfumerialamundial.cl/products/crema-de-tratamiento-elvive-aminexil-300gr) | 2026-12-12 |
 | 7509552847949 | Mascarilla L'Oréal Paris Elvive Hidratación 300 g | [www.economicplus.cl](https://www.economicplus.cl/products/mascarilla-capilar-elvive-hidra-hialuronico-300-g-9010190) | 2026-12-12 |
 | 7804947000597 | Mousse fijador Duo 160 ml | [farmaciaelquimico.cl](https://farmaciaelquimico.cl/products/duo-mouse-fijador-160ml) | 2026-12-12 |
+| 7804920003225 | Shampoo Ballerina Hidratación y Suavidad 750 ml | [www.tottus.cl](https://www.tottus.cl/tottus-cl/articulo/110618264/SHAMP%20SIN%20SAL%20PALTA%20ALMEN%20DP%20750ML/110618266) | 2026-12-12 |
+| 7804920018779 | Shampoo Ballerina Natural 750 ml | [www.economicplus.cl](https://www.economicplus.cl/products/shampoo-ballerina-manzanilla-750-ml) | 2026-12-12 |
 | 7804920003201 | Shampoo Ballerina granada 750 ml | [www.economicplus.cl](https://www.economicplus.cl/products/shampoo-ballerina-hidratacion-intensa-con-ah-granada-750-ml) | 2026-12-12 |
 | 7891150055223 | Shampoo Dove Brillo + Óleo Micelar 400 ml | [farmaciaelquimico.cl](https://farmaciaelquimico.cl/products/dove-shampoo-nutricion-oleo-micelar) | 2026-12-12 |
+| 7891150084124 | Shampoo Dove Hidra-Liso + Hidroli 400 ml | [www.economicplus.cl](https://www.economicplus.cl/products/shampoo-dove-hidro-liso-400-ml) | 2026-12-12 |
 | 7891150017368 | Shampoo Dove Nutrición + Fusión Óleos 400 ml | [www.economicplus.cl](https://www.economicplus.cl/products/shampoo-dove-nutricio-fusion-de-oleos-400ml) | 2026-12-12 |
 | 7791293005010 | Shampoo Dove Reconstrucción 400 ml | [farmaciaelquimico.cl](https://farmaciaelquimico.cl/products/dove-shampoo-reconstruccion-total) | 2026-12-12 |
 | 7791293038773 | Shampoo Dove Regeneración + Colágeno | [farmaciaelquimico.cl](https://farmaciaelquimico.cl/products/dove-shampoo-regeneracion-extrema) | 2026-12-12 |
@@ -188,13 +199,17 @@ Foto del producto exacto publicada por una tienda (supermercado o farmacia), nor
 | 7500435020084 | Shampoo Head & Shoulders Alivio Refrescante 375 ml | [farmaciaelquimico.cl](https://farmaciaelquimico.cl/products/head-shoulders-shampoo-alivio-refrescante) | 2026-12-12 |
 | 7500435142557 | Shampoo Head & Shoulders Hidratación 375 ml | [vapohouse.cl](https://vapohouse.cl/products/shampoo-hidratacion-375ml-head-shoulders) | 2026-12-12 |
 | 7500435020046 | Shampoo Head & Shoulders Limpieza Renovadora 2 en 1 375 ml | [www.economicplus.cl](https://www.economicplus.cl/products/shampoo-head-shoulders-limpieza-renovadora-2-en-1-375-ml-900824) | 2026-12-12 |
+| 7500435019873 | Shampoo Head & Shoulders Manzana Fresh 180 ml | [perfumerialamundial.cl](https://perfumerialamundial.cl/products/shampoo-head-shoulders-apple-fresh-180ml) | 2026-12-12 |
 | 7500435019880 | Shampoo Head & Shoulders Manzana Fresh 375 ml | [vapohouse.cl](https://vapohouse.cl/products/shampoo-manzana-fresh-375ml-head-shoulders) | 2026-12-12 |
 | 7500435019545 | Shampoo Head & Shoulders Men 375 ml | [vapohouse.cl](https://vapohouse.cl/products/shampoo-men-com-old-spice-375ml-head-shoulders) | 2026-12-12 |
 | 7500435019712 | Shampoo Head & Shoulders Protección Caída 375 ml | [vapohouse.cl](https://vapohouse.cl/products/shampoo-proteccion-caida-375ml-head-shoulders) | 2026-12-12 |
+| 7500435138000 | Shampoo Head & Shoulders Purificación Capilar 375 ml | [perfumerialamundial.cl](https://perfumerialamundial.cl/products/shampoo-head-shoulders-carbon-375ml) | 2026-12-12 |
+| 7500435138017 | Shampoo Head & Shoulders Purificación Capilar con carbón | [perfumerialamundial.cl](https://perfumerialamundial.cl/products/shampoo-head-shoulders-carbon-180ml) | 2026-12-12 |
 | 7500435145510 | Shampoo Herbal Essences 865 ml | [perfumerialamundial.cl](https://perfumerialamundial.cl/products/shampoo-herbal-essences-classic-smooth-865ml) | 2026-12-12 |
 | 7500435158015 | Shampoo Herbal Essences Chamomile 865 ml | [www.jumbo.cl](https://www.jumbo.cl/shampoo-classic-shine-865-ml/p) | 2026-12-12 |
 | 7509552992090 | Shampoo L'Oréal Paris Elvive Engrosador 370 ml | [farmaciaelquimico.cl](https://farmaciaelquimico.cl/products/elvive-shampoo-collagen-filter) | 2026-12-12 |
 | 7509552931143 | Shampoo L'Oréal Paris Elvive Gloss 370 ml | [farmaciaelquimico.cl](https://farmaciaelquimico.cl/products/elvive-shampoo-glycolic-gloss) | 2026-12-12 |
+| 7509552964189 | Shampoo L'Oréal Paris Elvive Glycolic Cristal 370 ml | [perfumerialamundial.cl](https://perfumerialamundial.cl/products/shampoo-elvive-brillo-cristal-370ml) | 2026-12-12 |
 | 7509552874952 | Shampoo L'Oréal Paris Elvive Hialurónico Pure 370 ml | [farmaciaelquimico.cl](https://farmaciaelquimico.cl/products/elvive-shampoo-hialuronico-pure) | 2026-12-12 |
 | 7509552845884 | Shampoo L'Oréal Paris Elvive Hidra Hialurónico 370 ml | [farmaciaelquimico.cl](https://farmaciaelquimico.cl/products/elvive-shampoo-hidra-hialuronico) | 2026-12-12 |
 | 7509552961485 | Shampoo L'Oréal Paris Elvive Liso Efecto Keratina 370 ml | [farmaciaelquimico.cl](https://farmaciaelquimico.cl/products/elvive-shampoo-dream-liso) | 2026-12-12 |
@@ -206,6 +221,7 @@ Foto del producto exacto publicada por una tienda (supermercado o farmacia), nor
 | 7501001164645 | Shampoo Pantene Pro-V Rizos Definidos 400 ml | [www.farmaciascurie.cl](https://www.farmaciascurie.cl/products/pantene-shampoo-pro-v-rizos-definidos) | 2026-12-12 |
 | 7791293051437 | Shampoo Sedal Glycol + vitamina C 340 ml | [perfumerialamundial.cl](https://perfumerialamundial.cl/products/sampoo-sedal-gycol-vitamina-c-340ml) | 2026-12-12 |
 | 7791293045764 | Shampoo Sedal Restauración instantánea 340 ml | [www.farmaciascurie.cl](https://www.farmaciascurie.cl/products/sedal-shampoo-restauracion-instantanea) | 2026-12-12 |
+| 7791293046389 | Shampoo Sedal hialurónico + vitamina A 650 ml | [www.jumbo.cl](https://www.jumbo.cl/shampoo-sedal-2078770/p) | 2026-12-12 |
 | 7804920006943 | Spray capilar Ballerina Multibeneficios Largo increíble 200 ml | [www.economicplus.cl](https://www.economicplus.cl/products/spray-para-peinar-ballerina-largo-increible-200-ml-9012122) | 2026-12-12 |
 | 7804945011465 | Alcohol gel Durandin sin enjuague 360 ml | [perfumerialamundial.cl](https://perfumerialamundial.cl/products/pack-x-3-alcohol-gel-simond-s-360ml) | 2026-12-12 |
 | 7804945011441 | Alcohol gel Durandin sin enjuague 75 ml | [perfumerialamundial.cl](https://perfumerialamundial.cl/products/alcohol-gel-simonds-75ml) | 2026-12-12 |
@@ -213,6 +229,7 @@ Foto del producto exacto publicada por una tienda (supermercado o farmacia), nor
 | 7804945015364 | Crema Dermocream Q10 150 ml | [perfumerialamundial.cl](https://perfumerialamundial.cl/products/crema-corporal-simonds-dermocream-q10-150ml) | 2026-12-12 |
 | 7804945015272 | Crema Dermocream Q10 400 ml | [perfumerialamundial.cl](https://perfumerialamundial.cl/products/pack-x-3-crema-corporal-simond-s-dermocream-q10-400ml) | 2026-12-12 |
 | 7804945015265 | Crema Dermocream urea 10% 400 ml | [farmaciaelquimico.cl](https://farmaciaelquimico.cl/products/simond-s-crema-corporal-hidratacion-urea-10) | 2026-12-12 |
+| 8410190585997 | Crema Lacto Urea reparadora 500 ml | [perfumerialamundial.cl](https://perfumerialamundial.cl/products/leche-corporal-lactovit-reparadora-400ml) | 2026-12-12 |
 | 8411135006423 | Crema Lactourea piel seca 400 ml | [www.jumbo.cl](https://www.jumbo.cl/crema-mousse-lactovit-lactourea-400-ml-1951042/p) | 2026-12-12 |
 | 7800004002504 | Crema Lechuga Protección Intensiva | [www.farmaciascurie.cl](https://www.farmaciascurie.cl/products/lechuga-crema-manos-proteccion-intensiva) | 2026-12-12 |
 | 7800004000937 | Crema Lechuga Soft 110 ml | [farmaciasdamyfar.cl](https://farmaciasdamyfar.cl/producto.php?id=7800004000937) | 2026-12-12 |
@@ -231,7 +248,10 @@ Foto del producto exacto publicada por una tienda (supermercado o farmacia), nor
 | 7804955001180 | Crema para pies Eucerin Urea Repair 10% 100 ml | [farmaciaelquimico.cl](https://farmaciaelquimico.cl/products/crema-pies-urea-repair-plus) | 2026-12-12 |
 | 4005900951526 | Gel crema corporal Eucerin pH5 Light 200 ml | [farmaciaelquimico.cl](https://farmaciaelquimico.cl/products/eucerin-crema-light-gel-crema) | 2026-12-12 |
 | 7805040005830 | Jabón Arom avena y almendras doypack 750 ml | [vapohouse.cl](https://vapohouse.cl/products/jabon-liquido-avena-y-almendra-750ml-arom) | 2026-12-12 |
+| 7805040005854 | Jabón Arom frutos del sur doypack 750 ml | [dimercplus.dimerc.cl](https://dimercplus.dimerc.cl/products/jabon-liquido-doypack-750-ml-frutos-del-sur) | 2026-12-12 |
+| 7805040005847 | Jabón Arom paraíso floral doypack 750 ml | [dimercplus.dimerc.cl](https://dimercplus.dimerc.cl/products/jabon-liquido-doypack-750-ml-floral) | 2026-12-12 |
 | 7804920003065 | Jabón Ballerina Doble Humectación 750 ml | [www.economicplus.cl](https://www.economicplus.cl/products/jabon-liquido-ballerina-aceite-de-coco-y-jazmin-750ml) | 2026-12-12 |
+| 7804920230232 | Jabón Ballerina Doble Humectación almendra 750 ml | [www.farmaciascurie.cl](https://www.farmaciascurie.cl/products/jabon-liquido-ballerina-almendra-750-ml) | 2026-12-12 |
 | 7804920007711 | Jabón Ballerina Energy 750 ml | [www.economicplus.cl](https://www.economicplus.cl/products/jabon-liquido-ballerina-energy-750-ml) | 2026-12-12 |
 | 7804920007728 | Jabón Ballerina Relax 750 ml | [www.economicplus.cl](https://www.economicplus.cl/products/jabon-liquido-ballerina-relax-750-ml) | 2026-12-12 |
 | 7804920012166 | Jabón Ballerina Yoghurt arándano 750 ml | [www.farmaciascurie.cl](https://www.farmaciascurie.cl/products/jabon-liquido-ballerina-yoghurt-arandanos-750-ml) | 2026-12-12 |
@@ -288,12 +308,16 @@ Foto del producto exacto publicada por una tienda (supermercado o farmacia), nor
 | 7896015591823 | Cepillo dental Sensodyne Sensibilidad & Encías suave 1 unidad | [farmaciaelquimico.cl](https://farmaciaelquimico.cl/products/sensodyne-cepillo-dental-sensibilidad-y-encias) | 2026-12-12 |
 | 7804900000923 | Cepillo dental Sensodyne Sensibilidad & Esmalte 1 unidad | [www.farmaciascurie.cl](https://www.farmaciascurie.cl/products/sensodyne-cepillo-dental-sensibilidad-y-esmalte-1-unidad) | 2026-12-12 |
 | 7794640172427 | Cepillo dental Sensodyne Sensitive Care suave 2 unidades | [perfumerialamundial.cl](https://perfumerialamundial.cl/products/pack-x-3-cepillo-dental-sensodyne-sensitive-care-pack-x-2-unidades) | 2026-12-12 |
+| 7804925543283 | Cepillos Dento duros 2 unidades | [perfumerialamundial.cl](https://perfumerialamundial.cl/products/cepillo-dental-colgate-twister-suave-2x1-copy-1) | 2026-12-12 |
 | 7896015516185 | Cepillos dentales Aquafresh Flex medianos 2 unidades | [www.farmaciascurie.cl](https://www.farmaciascurie.cl/products/aquafresh-pack-cepillo-dental-flex-medio) | 2026-12-12 |
 | 7896015516178 | Cepillos dentales Aquafresh Flex suaves 2 unidades | [www.santaisabel.cl](https://www.santaisabel.cl/cepillo-dental-flex-cuello-flexible-suave-2-un-531319/p) | 2026-12-12 |
 | 7800004002955 | Cepillos dentales Daily Caristop 2 unidades | [www.farmaciaspehuen.cl](https://www.farmaciaspehuen.cl/tienda/7800004002955-daily-caristop-medios-2-cepillos-revelador-de-placa-maver-29152) | 2026-12-12 |
+| 7804900000404 | Cepillos dentales Sensodyne Protección Completa 3 unidades | [farmex.cl](https://farmex.cl/products/pack-cepillos-dentales-sensodyne-complete-protection-x-3-unidades) | 2026-12-12 |
 | 7794640172373 | Cepillos dentales Sensodyne Protección Completa suaves 2 unidades | [www.farmaciaspehuen.cl](https://www.farmaciaspehuen.cl/tienda/7794640172373-sensodyne-complete-protection-2-cepillos-dentales-suaves-haleon-28516) | 2026-12-12 |
 | 7891024039625 | Enjuague bucal Colgate Plax 180 ml | [perfumerialamundial.cl](https://perfumerialamundial.cl/products/pack-x-3-enjuague-colgate-plax-ice-infinity-180ml) | 2026-12-12 |
+| 7702031976387 | Enjuague bucal Listerine Anticaries Frescura Extra 180 ml | [www.economicplus.cl](https://www.economicplus.cl/products/enjuague-bucal-listerine-anticaries-180-ml-9011953) | 2026-12-12 |
 | 7702035430090 | Enjuague bucal Listerine Control Sarro 180 ml | [farmaciaelquimico.cl](https://farmaciaelquimico.cl/products/listerine-enguaje-bucal-control-calculo-sarro) | 2026-12-12 |
+| 7702035432506 | Enjuague bucal Listerine Cool Mint Frescura Intensiva 1 L | [perfumerialamundial.cl](https://perfumerialamundial.cl/products/pack-x-3-enjuague-bucal-listerine-cool-mint-1lt) | 2026-12-12 |
 | 7800004000722 | Enjuague bucal Oral Fresh Kids 250 ml | [www.farmaciascurie.cl](https://www.farmaciascurie.cl/products/oral-fresh-kids-sin-alcohol-250-ml) | 2026-12-12 |
 | 7800004000326 | Enjuague bucal Oral Fresh Menta Fresca con alcohol verde 250 ml | [farmaciaelquimico.cl](https://farmaciaelquimico.cl/products/oral-fresh-action-menta-fresca) | 2026-12-12 |
 | 7800004000302 | Enjuague bucal Oral Fresh Menta Fuerte con alcohol 250 ml | [www.farmaciaspehuen.cl](https://www.farmaciaspehuen.cl/tienda/7800004000302-oral-fresh-ultra-action-fuerte-250-ml-enjuague-bucal-maver-29879) | 2026-12-12 |
@@ -349,6 +373,7 @@ Foto del producto exacto publicada por una tienda (supermercado o farmacia), nor
 | 7791293028781 | Desodorante Axe spray Black 48 h 150 ml | [perfumerialamundial.cl](https://perfumerialamundial.cl/products/desodorante-spray-axe-bodyspray-black-150ml) | 2026-12-12 |
 | 7791293025797 | Desodorante Axe spray Dark Temptation 48 h 150 ml | [www.farmaciascurie.cl](https://www.farmaciascurie.cl/products/axe-dark-temptation-150ml) | 2026-12-12 |
 | 7506306245686 | Desodorante Axe spray Epic Fresh 48 h 150 ml | [perfumerialamundial.cl](https://perfumerialamundial.cl/products/pack-x-3-desodorante-spray-axe-bodyspray-epic-fresh-150ml) | 2026-12-12 |
+| 75076696 | Desodorante Dove Care Comfort Protection 45 g | [perfumerialamundial.cl](https://perfumerialamundial.cl/products/desodorante-barra-dove-men-sport-fresh-50g-copy) | 2026-12-12 |
 | 75062842 | Desodorante Dove Invisible Dry 45 g | [farmaciaelquimico.cl](https://farmaciaelquimico.cl/products/dove-desodorante-mujer-barra-invisible-dry) | 2026-12-12 |
 | 7791293048031 | Desodorante Dove Men + Care | [www.economicplus.cl](https://www.economicplus.cl/products/desodorante-spray-dove-men-invisible) | 2026-12-12 |
 | 75081782 | Desodorante Dove Men Care 72 horas | [perfumerialamundial.cl](https://perfumerialamundial.cl/products/desodorante-barra-dove-men-sport-fresh-45g-copy) | 2026-12-12 |
@@ -368,13 +393,16 @@ Foto del producto exacto publicada por una tienda (supermercado o farmacia), nor
 | 7794490630511 | Desodorante Etiquet Men Original 60 g | [farmaciaelquimico.cl](https://farmaciaelquimico.cl/products/etiquet-desodorante-hombre-barra-original) | 2026-12-12 |
 | 7794640630491 | Desodorante Etiquet Men roll-on Blue Ice 60 g | [farmaciaelquimico.cl](https://farmaciaelquimico.cl/products/etiquet-desodorante-hombre-roll-on-blue-ice) | 2026-12-12 |
 | 7500435153195 | Desodorante Gillette gel Training Guard 82 g | [perfumerialamundial.cl](https://perfumerialamundial.cl/products/pack-x-3-desodorante-barra-clear-gel-gillette-training-guard-82gr) | 2026-12-12 |
+| 7501035908925 | Desodorante Lady Speed barra Invisible Floral 45 g | [www.economicplus.cl](https://www.economicplus.cl/products/desodorante-en-barra-lady-speed-stick-invisible-floral-45-g-9012179) | 2026-12-12 |
 | 7509546004488 | Desodorante Lady Speed barra Orchard Blossom 45 g | [www.farmaciaspehuen.cl](https://www.farmaciaspehuen.cl/tienda/7509546004488-lady-speed-stick-orchard-blossom-45-g-antitranspirante-barra-mujer-colgate-palmolive-43065) | 2026-12-12 |
 | 7509546057545 | Desodorante Lady Speed barra Pro 5 45 g | [farmaciaelquimico.cl](https://farmaciaelquimico.cl/products/lady-speed-stick-desodorante-mujer-barra-pro-5) | 2026-12-12 |
 | 7509546004471 | Desodorante Lady Speed barra Wild Freesia 45 g | [farmaciaelquimico.cl](https://farmaciaelquimico.cl/products/lady-speed-stick-desodorante-mujer-barra-wildfreesia) | 2026-12-12 |
 | 7509546060613 | Desodorante Lady Speed barra nácar 45 g | [www.economicplus.cl](https://www.economicplus.cl/products/desodorante-en-barra-lady-speed-stick-nacar-48h-45-g-9012180) | 2026-12-12 |
+| 4005900618979 | Desodorante Nivea Black & White spray 150 ml | [www.economicplus.cl](https://www.economicplus.cl/products/desodorante-en-aerosol-nivea-black-white-efecto-satin-150-ml-9012164) | 2026-12-12 |
 | 4005808305964 | Desodorante Nivea Men Active Dry Silver spray 150 ml | [www.economicplus.cl](https://www.economicplus.cl/products/desodorante-spray-nivea-men-active-dry-silver-150-ml) | 2026-12-12 |
 | 4005900376459 | Desodorante Nivea Men Black & White | [perfumerialamundial.cl](https://perfumerialamundial.cl/products/pack-x-3-desodorante-spray-nivea-men-invisible-b-w-pure-150ml) | 2026-12-12 |
 | 4006000067186 | Desodorante Nivea Men Black & White en barra | [www.economicplus.cl](https://www.economicplus.cl/products/desodorante-en-barra-nivea-men-black-white-original-50-ml-9012170) | 2026-12-12 |
+| 4005900919557 | Desodorante Nivea Men Deep Darkwood en barra | [perfumerialamundial.cl](https://perfumerialamundial.cl/products/pack-x-3-desodorante-barra-nivea-men-deep-black-carbon-54gr) | 2026-12-12 |
 | 4005900353054 | Desodorante Nivea Men Protect & Care spray 150 ml | [farmaciaelquimico.cl](https://farmaciaelquimico.cl/products/nivea-desodorante-hombre-spray-protect-care) | 2026-12-12 |
 | 4006000264196 | Desodorante Nivea Men roll-on Black&White Invisible Original 50 ml | [www.farmaciascurie.cl](https://www.farmaciascurie.cl/products/nivea-desodorante-hombre-roll-on-black-white) | 2026-12-12 |
 | 4005900036711 | Desodorante Nivea Men spray Black&White Invisible Original 150 ml | [www.jumbo.cl](https://www.jumbo.cl/desod-nivea-invisible-power-spray-91gr/p) | 2026-12-12 |
@@ -382,7 +410,11 @@ Foto del producto exacto publicada por una tienda (supermercado o farmacia), nor
 | 4005900515865 | Desodorante Nivea Men spray Fresh Ice 150 ml | [www.farmaciaspehuen.cl](https://www.farmaciaspehuen.cl/tienda/4005900515865-nivea-men-fresh-ice-150-ml-antitranspirante-spray-hombre-beiersdorf-31113) | 2026-12-12 |
 | 4005808829675 | Desodorante Nivea Tono Uniforme spray 150 ml | [perfumerialamundial.cl](https://perfumerialamundial.cl/products/pack-x-3-desodorante-spray-nivea-aclarado-natural-mujer-150ml) | 2026-12-12 |
 | 4006000087054 | Desodorante Nivea mujer barra Black&White Invisible Clear 54 g | [farmaciaelquimico.cl](https://farmaciaelquimico.cl/products/nivea-desodorante-mujer-barra-black-white) | 2026-12-12 |
+| 4006000087061 | Desodorante Nivea mujer barra Black&White Invisible Toque de Seda 54 g | [perfumerialamundial.cl](https://perfumerialamundial.cl/products/pack-x-3-desodorante-barra-nivea-mujer-black-white-toque-de-seda-54gr) | 2026-12-12 |
+| 4006000069517 | Desodorante Nivea mujer barra Pearl&Beauty 54 g | [perfumerialamundial.cl](https://perfumerialamundial.cl/products/pack-x-3-desodorante-barra-nivea-pearl-beauty-54gr) | 2026-12-12 |
+| 4005900542557 | Desodorante Nivea mujer roll-on Black&White Invisible Toque de Seda 50 ml | [perfumerialamundial.cl](https://perfumerialamundial.cl/products/desodorante-roll-on-nivea-black-white-toque-de-seda-50ml) | 2026-12-12 |
 | 4005900036643 | Desodorante Nivea mujer spray Black&White Invisible Clear 150 ml | [www.farmaciaspehuen.cl](https://www.farmaciaspehuen.cl/tienda/4005900036643-nivea-women-black-white-clear-150-ml-antitranspirante-spray-mujer-invisible-beiersdorf-15623) | 2026-12-12 |
+| 4006000085890 | Desodorante Nivea mujer spray Black&White Invisible Ultimate 150 ml | [www.economicplus.cl](https://www.economicplus.cl/products/desodorante-en-aerosol-nivea-black-white-ultimate-150-ml-9012167) | 2026-12-12 |
 | 4005900950925 | Desodorante Nivea mujer spray Derma Protect Clinical 150 ml | [www.farmaciaspehuen.cl](https://www.farmaciaspehuen.cl/tienda/4005900950925-nivea-clinical-derma-protect-96h-150-ml-antitranspirante-spray-mujer-clinical-beiersdorf-43191) | 2026-12-12 |
 | 4005808231065 | Desodorante Nivea mujer spray Double Effect 48 h 150 ml | [farmaciaelquimico.cl](https://farmaciaelquimico.cl/products/nivea-desodorante-mujer-spray-double-effect) | 2026-12-12 |
 | 7506339349030 | Desodorante Old Spice Pure Sport 150 ml | [www.economicplus.cl](https://www.economicplus.cl/products/desodorante-spray-old-spice-pure-sport-verde) | 2026-12-12 |
@@ -404,6 +436,7 @@ Foto del producto exacto publicada por una tienda (supermercado o farmacia), nor
 | 7509546063706 | Desodorante Speed Stick Xtreme Ultra 150 ml | [www.economicplus.cl](https://www.economicplus.cl/products/desodorante-spray-speed-stick-xtreme-ultra) | 2026-12-12 |
 | 7509546060460 | Desodorante en barra Lady Speed Stick | [www.farmaciaspehuen.cl](https://www.farmaciaspehuen.cl/tienda/7509546060460-lady-speed-stick-power-fresh-45-g-antitranspirante-barra-mujer-colgate-palmolive-43064) | 2026-12-12 |
 | 7506339390230 | Desodorante en barra Old Spice Leña 50 g | [farmaciaelquimico.cl](https://farmaciaelquimico.cl/products/old-spice-desodorante-hombre-barra-lena) | 2026-12-12 |
+| 75029982 | Desodorante en barra Rexona Active Emotion 50 g | [perfumerialamundial.cl](https://perfumerialamundial.cl/products/desodorante-barra-rexona-women-powder-dry-50g-copy) | 2026-12-12 |
 | 75053475 | Desodorante en barra Rexona Invisible 50 g | [www.economicplus.cl](https://www.economicplus.cl/products/desodorante-en-barra-rexona-mujer-invisible-72h-50-g-9012186) | 2026-12-12 |
 | 75028978 | Desodorante en barra Rexona Men Invisible 72 h 45 g | [www.farmaciascurie.cl](https://www.farmaciascurie.cl/products/rexona-desodorante-hombre-barra-invisible) | 2026-12-12 |
 | 75024956 | Desodorante en barra Rexona V8 50 g | [farmaciaelquimico.cl](https://farmaciaelquimico.cl/products/rexona-desodorante-hombre-barra-v8) | 2026-12-12 |
@@ -417,8 +450,10 @@ Foto del producto exacto publicada por una tienda (supermercado o farmacia), nor
 | 7804900632452 | Desodorante en crema Etiquet Women Clásico 60 g | [farmaciaelquimico.cl](https://farmaciaelquimico.cl/products/etiquet-desodorante-mujer-crema-clasico) | 2026-12-12 |
 | 7509546061504 | Desodorante en gel Speed Stick Stress Defense 85 g | [farmaciaelquimico.cl](https://farmaciaelquimico.cl/products/speed-stick-desodorante-hombre-gel-dry-control) | 2026-12-12 |
 | 7509546052816 | Desodorante en gel Speed Stick X5 85 g | [farmaciaelquimico.cl](https://farmaciaelquimico.cl/products/speed-stick-desodorante-hombre-gel-x5) | 2026-12-12 |
+| 7509546688220 | Desodorante en spray Lady Speed Stick Carbón Absorb | [perfumerialamundial.cl](https://perfumerialamundial.cl/products/desodorante-spray-lady-speed-stick-carbon-absorb-150ml) | 2026-12-12 |
 | 7509546067919 | Desodorante en spray Lady Speed Stick Dermo Aclarando | [farmaciaelquimico.cl](https://farmaciaelquimico.cl/products/lady-speed-stick-desodorante-mujer-spray) | 2026-12-12 |
 | 7509546071534 | Desodorante en spray Lady Speed Stick Dermo Nutre | [farmaciaelquimico.cl](https://farmaciaelquimico.cl/products/lady-speed-stick-desodorante-mujer-spray-derma-aloe) | 2026-12-12 |
+| 7509546067902 | Desodorante en spray Lady Speed Stick Dermo Renueva | [www.economicplus.cl](https://www.economicplus.cl/products/desodorante-en-aerosol-lady-speed-stick-omega-3-150-ml-9012177) | 2026-12-12 |
 | 7509546063843 | Desodorante en spray Lady Speed Stick Power Fresh | [perfumerialamundial.cl](https://perfumerialamundial.cl/products/desodorante-spray-lady-speed-stick-powder-fresh-150ml) | 2026-12-12 |
 | 7509546063515 | Desodorante en spray Lady Speed Stick Pro 5 | [perfumerialamundial.cl](https://perfumerialamundial.cl/products/pack-x-3-desodorante-spray-lady-speed-stick-pro-5-en-1-91gr) | 2026-12-12 |
 | 7804902007227 | Desodorante en spray Pino Colbert 120 ml | [farmaciaelquimico.cl](https://farmaciaelquimico.cl/products/pino-colbert-desodorante) | 2026-12-12 |
@@ -482,22 +517,31 @@ Foto del producto exacto publicada por una tienda (supermercado o farmacia), nor
 | 7804656850209 | Termómetro digital Recovery 1 unidad | [farmaciaelquimico.cl](https://farmaciaelquimico.cl/products/termometro-digital-2) | 2026-12-12 |
 | 7804676070007 | Test de embarazo Helsetest lápiz 2 unidades | [farmaciaelquimico.cl](https://farmaciaelquimico.cl/products/helsetest-test-de-embarazo) | 2026-12-12 |
 | 7500435160544 | Detergente Ariel 1,8 L | [www.economicplus.cl](https://www.economicplus.cl/products/detergente-liquido-ariel-concentrado-1-8-l) | 2026-12-12 |
+| 7791290791466 | Detergente concentrado Omo para piel sensible | [super.lider.cl](https://super.lider.cl/ip/detergentes/00779129079146) | 2026-12-12 |
 | 7500435237215 | Detergente en polvo Ariel 700 g | [www.economicplus.cl](https://www.economicplus.cl/products/detergente-ariel-polvo-con-downy-700-grs) | 2026-12-12 |
 | 7804920280343 | Fuzol Color Plus 1 L | [www.economicplus.cl](https://www.economicplus.cl/products/suavizante-de-ropa-fuzol-color-plus-9010203) | 2026-12-12 |
 | 7805045001080 | Jabón Popeye hipoalergénico 170 g | [dimercplus.dimerc.cl](https://dimercplus.dimerc.cl/products/jabon-popeye-super-blanco-170-gr) | 2026-12-12 |
+| 7702626214931 | Quitamanchas líquido Vanish Pink doypack 450 ml | [www.economicplus.cl](https://www.economicplus.cl/products/desmanchador-de-ropa-vanish-color-450-ml) | 2026-12-12 |
 | 7804920280572 | Suavizante Fuzol 1 L | [www.economicplus.cl](https://www.economicplus.cl/products/suavizante-de-ropa-fuzol-clasico-1-l-901025) | 2026-12-12 |
 | P-CAVA-SUAVIZANTE-LIQUIDO-CAVA-ACTIVE-PLUS | Suavizante líquido Cava Active Plus Aroma en Flor | [comercialcava.cl](https://comercialcava.cl/web/index.php/producto/suavizante-liquido-active-plus-aroma-en-flor-3-litros/) | 2026-12-12 |
+| 7804920280879 | Lavalozas Fuzol 1 L | [www.jumbo.cl](https://www.jumbo.cl/lavalozas-fuzol-doypack-1-l-vinagre-2/p?idsku=7877) | 2026-12-12 |
 | 7790990003664 | Lavalozas Magistral 500 ml | [perfumerialamundial.cl](https://perfumerialamundial.cl/products/lavalozas-magistral-limon-500ml) | 2026-12-12 |
 | 7805040002136 | Lavalozas Virginia 1 L | [vapohouse.cl](https://vapohouse.cl/products/lavalozas-limon-citrus-doypack-1l-virginia-1) | 2026-12-12 |
 | 7804609730459 | Crema multiusos Wyn 750 g | [www.economicplus.cl](https://www.economicplus.cl/products/limpiador-crema-con-bicarbonato-wyn-750-ml-9012061) | 2026-12-12 |
 | 7805040000552 | Desodorante ambiental Arom frutilla crema 225 g | [www.economicplus.cl](https://www.economicplus.cl/products/desodorante-ambiental-frutilla-arom) | 2026-12-12 |
+| 7805040000576 | Desodorante ambiental Arom jardín de lavanda 225 g | [dimercplus.dimerc.cl](https://dimercplus.dimerc.cl/products/desodorante-amb-360-cc-arom-jardin-lavand-arom) | 2026-12-12 |
+| 7805040000620 | Desodorante ambiental Arom vainilla en flor 225 g | [perfumerialamundial.cl](https://perfumerialamundial.cl/products/pack-x-3-aromatizante-spray-arom-vainilla-en-flor-225gr) | 2026-12-12 |
 | 7791290794221 | Limpiador Cif Original 500 ml | [www.economicplus.cl](https://www.economicplus.cl/products/limpiador-crema-cif-750-grs-500-ml) | 2026-12-12 |
 | 7501058716552 | Limpiador de baño Harpic extra fuerte 200 ml | [dimercplus.dimerc.cl](https://dimercplus.dimerc.cl/products/limpiador-wc-power-extra-fuerte-200-ml) | 2026-12-12 |
+| 7791130008730 | Limpiador de pisos Lysol lavanda 900 ml | [dimercplus.dimerc.cl](https://dimercplus.dimerc.cl/products/limp-multiuso-diluible-lavanda-900ml-lysol) | 2026-12-12 |
 | 7791130008716 | Limpiador de pisos Lysol limón 900 ml | [dimercplus.dimerc.cl](https://dimercplus.dimerc.cl/products/limp-multiuso-diluible-limon-900ml-lysol) | 2026-12-12 |
 | 7791130008709 | Limpiador de pisos Lysol marina 900 ml | [dimercplus.dimerc.cl](https://dimercplus.dimerc.cl/products/limp-multiuso-diluible-marina-900ml-lysol) | 2026-12-12 |
 | 7805020002491 | Limpiavidrios Excell 500 ml | [dimercplus.dimerc.cl](https://dimercplus.dimerc.cl/products/limpiavidrios-250-cc-doypack) | 2026-12-12 |
+| 7805010003590 | Limpiavidrios Glassex doypack 420 ml | [dimercplus.dimerc.cl](https://dimercplus.dimerc.cl/products/limpia-vidrios-rec-economica-doypack-420ml) | 2026-12-12 |
 | 7751851559300 | Limpiavidrios Sapolio Multiusos | [www.economicplus.cl](https://www.economicplus.cl/products/limpia-vidrios-sapolio-gatillo-500-ml) | 2026-12-12 |
 | P-VIRGINIA-LUSTRAMUEBLES-VIRGINIA-T-932142 | Lustramuebles Virginia Tradicional | [www.tottus.cl](https://www.tottus.cl/tottus-cl/articulo/110609855/lustramuebles-virginia-tradicional-500-m/110609856) | 2026-12-12 |
+| 7791130003544 | Pastilla para inodoro Harpic lavanda 1 unidad | [dimercplus.dimerc.cl](https://dimercplus.dimerc.cl/products/pastilla-para-inodoros-lavanda-20-gr) | 2026-12-12 |
+| 7791130003582 | Pastilla para inodoro Harpic pino 1 unidad | [dimercplus.dimerc.cl](https://dimercplus.dimerc.cl/products/pastilla-para-inodoros-pino-20-gr) | 2026-12-12 |
 | 7790520020802 | Purificador Pato con aplicador | [dimercplus.dimerc.cl](https://dimercplus.dimerc.cl/products/discos-activos-citrico-aparato-36ml-lysoform) | 2026-12-12 |
 | 7809558102609 | Endulzante Daily stevia 100 % 180 ml | [farmaciaelquimico.cl](https://farmaciaelquimico.cl/products/daily-stevia-100) | 2026-12-12 |
 | 7809558101947 | Endulzante Daily stevia 180 ml | [dimercplus.dimerc.cl](https://dimercplus.dimerc.cl/products/endulzante-stevia-gotas-180-ml-daily) | 2026-12-12 |
@@ -589,6 +633,7 @@ Foto del producto exacto publicada por una tienda (supermercado o farmacia), nor
 | 7804671180800 | Probióticos Vitaenergy 30 gomitas | [www.farmaciaspehuen.cl](https://www.farmaciaspehuen.cl/tienda/7804671180800-vitaenergy-libre-de-azucar-sabor-berries-30-gomitas-probioticos-44129) | 2026-12-12 |
 | 9300000000309 | Spray de propóleo Propolab-C Kids 30 ml | [farmaciaelquimico.cl](https://farmaciaelquimico.cl/products/propoleo-spray) | 2026-12-12 |
 | 7502268541644 | Suero hidratante Electrolit frutilla 625 ml | [www.farmaciaspehuen.cl](https://www.farmaciaspehuen.cl/tienda/7502268541644-electrolit-frutilla-625-ml-bebida-isotonica-hidratacion-40926) | 2026-12-12 |
+| 7502268541651 | Suero hidratante Electrolit uva 625 ml | [www.jumbo.cl](https://www.jumbo.cl/bebida-hidrat-electrolit-uva-625ml-1938698/p) | 2026-12-12 |
 | 7803501003890 | Suplemento Artrosome C+D 30 sobres | [farmaciaelquimico.cl](https://farmaciaelquimico.cl/products/artrosomo-c-d-sobres) | 2026-12-12 |
 | 7804671180176 | Suplemento B Complex German 20 comprimidos efervescentes | [farmaciaelquimico.cl](https://farmaciaelquimico.cl/products/b-complex-comprimidos-efervescentes) | 2026-12-12 |
 | 7800007809599 | Suplemento Cartilar Flex 30 cápsulas | [www.farmaciascurie.cl](https://www.farmaciascurie.cl/products/cartilar-flex-30-capsulas) | 2026-12-12 |

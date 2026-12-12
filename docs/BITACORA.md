@@ -25,6 +25,11 @@ Plan de 6 fases pedido por el dueño el 2026-12-10 (rama `fase-22-catalogo-y-ofe
 
 ## Decisiones
 
+### 2026-12-12 (tarde): «Precios de distribuidora» y fotos recuperadas (rama `fase-26-precios-y-fotos`)
+- **Dueño:** seguir puliendo la portada y que se note que hay muchos productos a buen precio. **Claude:** franja «Precios de distribuidora» (tras los Relámpagos): cuatro tramos «Hasta $990 / $1.990 / $2.990 / $4.990», cada uno un tramo de góndola con fotos reales del rango y el conteo acumulado de productos con stock; enlaza al catálogo filtrado (`precio_max` + `disponible`). Sin tabaquería (`adIds`). Se quitó «con boleta» del texto: la tienda aún no emite boleta electrónica.
+- **Fotos, ronda 5:** Codex buscó 696 productos (668 sin foto + 28 propias del local) y encontró solo 9: son los que ya fallaron dos veces (marcas chicas, códigos internos de la caja que no son códigos de barras). Rinde poco seguir pidiéndole lo mismo.
+- **Franja lateral de Jumbo:** muchas fotos se habían descartado por la franja de texto que la tienda pega a la derecha del producto. `datos/recortar-franja.cjs` busca la columna blanca entre producto y franja, recorta y renormaliza; si no hay corte limpio, no toca la foto. Claude revisó cada resultado: 41 recortadas, 37 aplicadas (rechazadas: una con marca de agua, una de marca dudosa y dos donde el corte mordió el envase). Con las 8 de Codex: **+45 fotos** (681 con foto, 623 pendientes).
+
 ### 2026-12-12: Relámpagos con cuenta regresiva y auditoría del panel (rama `fase-25-relampagos`)
 - **Dueño:** cuenta regresiva en los Relámpagos y un lugar del panel para manejarlos. **Claude:** fecha de término real en la base (`sale_ends_at`); al vencer, el precio normal vuelve solo y queda auditado. Panel `/admin/relampagos`. Los 4 Relámpagos de la semana 1 quedaron con término a 7 días (calendario semanal), con `datos/relampagos-termino.mts`.
 - **Dueño:** productos más grandes y «¿Qué necesitas hoy?» con más color, que ofrezca. **Claude:** letreros de color de marca con «Desde $X» real (el más barato con stock) y menos margen alrededor de las fotos.

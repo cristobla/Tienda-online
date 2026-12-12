@@ -60,6 +60,8 @@ Proyecto: e-commerce para Chile (higiene personal, cuidado personal, aseo del ho
 - `src/modules/catalog/flash.ts`: `startFlashSale` (SKU o código de barras; el «antes» = precio normal real, también al relanzar), `endFlashSale`, `endExpiredSales` (tarea de cada minuto y `npm run jobs`; auditado como `variant.flash_expire` con usuario nulo), `listFlashSales`. Panel `/admin/relampagos` (`catalog:write`): activar con duración 24 h/48 h/3 días/7 días/sin término, terminar, afiche.
 - `CuentaRegresiva` (cliente): sin JS muestra la fecha; luego cuenta por segundos. En el héroe, tarjetas y ficha, solo con término real.
 - Portada: letreros de colección con color de marca (agua, kraft, tinta, agua clara), fleje «Desde» con el precio más bajo con stock y productos más grandes; menos relleno alrededor de las fotos en tarjetas y héroe.
+- Portada: franja «Precios de distribuidora» (`TramosPrecio` en portada.tsx): tramos hasta $990/$1.990/$2.990/$4.990 con fotos reales del rango y conteo acumulado con stock; enlaza a `/productos?precio_max=…&disponible=1`.
+- Fotos: `datos/recortar-franja.cjs` quita la franja lateral que Jumbo pega a sus fotos (corta en la columna blanca; si no la hay, no toca nada); revisar cada resultado antes de aplicar.
 - Panel (auditoría 2026-12-12): «Duplicar» producto (borrador oculto, sin stock, sin fotos, SKU `-COPIA`); si el producto tuvo stock o ventas la ficha ofrece «Ocultar de la tienda» en vez de un «Eliminar» que fallaba; producto nuevo nace oculto; sin botón de afiche en tabaquería; `onRequestError` ignora cargas cortadas por el navegador. Pruebas: `tests/flash.test.ts`.
 
 ## Decisiones visuales a conservar (identidad «la góndola del barrio, impecable», rama `rediseno-visual`)
