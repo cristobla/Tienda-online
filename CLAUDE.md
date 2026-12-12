@@ -50,6 +50,7 @@ Proyecto: e-commerce para Chile (higiene personal, cuidado personal, aseo del ho
   - Cada diapositiva es un afiche (`portada.tsx`, servidor): `Slide` + `Spot` (producto en círculo blanco con su `Fleje`), `Gondola` (tres productos sobre la repisa) o `Letrero` (el local).
   - Orden: Relámpagos reales (rayo `Rayo`, solo con precio anterior real), `ESTRELLAS` (SKU elegidos por el dueño, en `page.tsx`), Botiquín, Aseo y Retiro en el local.
 - **Resto de la portada:** destacados en `Rail` (fila deslizable), `Coleccion` (cuatro subcategorías con productos en abanico; en el celular, una fila), pasillos 2 × 2 con el total, banda «Quiénes somos» con datos calculados y el mapa, recién llegados (solo con foto) y `listTopBrands(adIds, 18)`.
+- **Fondos:** `Slide` acepta `bg` (imagen de `src/assets/portada/`, generada por Codex sin productos) con un velo del color de la diapositiva (`SCRIMS`): arriba en el celular, a la izquierda en pantallas anchas. Los pasillos llevan su foto de ambiente ya desenfocada (`AISLE_PHOTOS`) bajo un velo `/70`.
 - **Mapa:** `MapaLocal` (`mapa-local.tsx`) es un plano dibujado hasta el clic; recién ahí carga el `iframe` de Google Maps (`frame-src https://www.google.com` en la CSP).
 - `Scope.skus` (catalog/queries): filtra por SKU exacto de una variante activa.
 - La portada nunca muestra la tabaquería: ni sus marcas ni su pasillo.

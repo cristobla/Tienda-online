@@ -1,4 +1,14 @@
+import type { StaticImageData } from "next/image";
+import Image from "next/image";
 import Link from "next/link";
+import fondoBotiquin from "@/assets/portada/heroe-botiquin.webp";
+import fondoHogar from "@/assets/portada/heroe-hogar.webp";
+import fondoLocal from "@/assets/portada/heroe-local.webp";
+import fondoRelampago from "@/assets/portada/heroe-relampago.webp";
+import pasilloAccesorios from "@/assets/portada/pasillo-accesorios.webp";
+import pasilloBotiquin from "@/assets/portada/pasillo-botiquin.webp";
+import pasilloHigiene from "@/assets/portada/pasillo-higiene.webp";
+import pasilloHogar from "@/assets/portada/pasillo-hogar.webp";
 import { Icon, type IconName } from "@/components/icons";
 import { Carousel, Rail } from "@/components/store/carrusel";
 import { JsonLd } from "@/components/store/json-ld";
@@ -17,11 +27,19 @@ import { listShippingRates } from "@/modules/shipping";
 
 // Fondo de cada pasillo (categoría raíz) según su orden en el panel.
 const AISLE_TINTS = ["bg-agua", "bg-leaf-soft", "bg-arena", "bg-mist"];
+// Foto de ambiente de cada pasillo (ya desenfocada al procesarla) y el velo de su color para que el texto se lea.
+const AISLE_PHOTOS: Record<string, StaticImageData> = {
+  "higiene-personal": pasilloHigiene,
+  "aseo-del-hogar": pasilloHogar,
+  accesorios: pasilloAccesorios,
+  "botiquin-y-bienestar": pasilloBotiquin,
+};
+const AISLE_SCRIMS = ["bg-agua/70", "bg-leaf-soft/70", "bg-arena/70", "bg-mist/70"];
 
 // Productos estrella del héroe, elegidos por el dueño (2026-12-11). Van después de los Relámpagos reales, si los hay;
 // si uno deja de estar publicado, sin stock o sin foto, su diapositiva no aparece. Los textos solo dicen lo del envase.
-const ESTRELLAS: { sku: string; tone: Tone; kicker: string; title: string; sub: string; text: string }[] = [
-  { sku: "7804918453247", tone: "ink", kicker: "Precio Barak", title: "Creatina", sub: "Infor Pro Sport · 300 g", text: "Monohidrato micronizada en pote de 300 g, a precio de distribuidora." },
+const ESTRELLAS: { sku: string; tone: Tone; bg?: StaticImageData; kicker: string; title: string; sub: string; text: string }[] = [
+  { sku: "7804918453247", tone: "ink", bg: fondoRelampago, kicker: "Precio Barak", title: "Creatina", sub: "Infor Pro Sport · 300 g", text: "Monohidrato micronizada en pote de 300 g, a precio de distribuidora." },
   { sku: "7800038046307", tone: "barak", kicker: "Temporada de verano", title: "Repelente", sub: "Repelex Forte en spray", text: "Spray de 165 ml para el patio, el parque o las vacaciones." },
 ];
 
@@ -89,6 +107,7 @@ export default async function Home() {
           offer
           first={first}
           tone="ink"
+          bg={fondoRelampago}
           kicker={
             <span className="inline-flex items-center gap-1.5 rounded-full bg-oferta px-3 py-1 text-white">
               <Rayo className="size-3.5" />
@@ -116,6 +135,7 @@ export default async function Home() {
           <Slide
             first={first}
             tone={e.tone}
+            bg={e.bg}
             kicker={
               <>
                 <Destello className="size-3.5" />
@@ -143,6 +163,7 @@ export default async function Home() {
         <Slide
           first={first}
           tone="hoja"
+          bg={fondoBotiquin}
           kicker={`Pasillo ${aisle(bi)} · nuevo`}
           title="Botiquín"
           sub="y bienestar"
@@ -163,13 +184,14 @@ export default async function Home() {
       render: (first) => (
         <Slide
           first={first}
-          tone="agua"
+          tone="barak"
+          bg={fondoHogar}
           kicker={`Pasillo ${aisle(ai)}`}
           title="Aseo"
           sub="del hogar"
           text="Lavalozas, cloro, limpiadores y detergentes, con el precio por litro o kilo a la vista."
           actions={
-            <Link href={`/categoria/${roots[ai]!.slug}`} className={heroButton("agua")}>
+            <Link href={`/categoria/${roots[ai]!.slug}`} className={heroButton("barak")}>
               Ver el pasillo {arrow}
             </Link>
           }
@@ -184,6 +206,7 @@ export default async function Home() {
         <Slide
           first={first}
           tone="arena"
+          bg={fondoLocal}
           kicker={pickup ? "Compra en línea" : "Nuestro local"}
           title={pickup ? "Retiro gratis" : "Visítanos"}
           sub={st.storeCommune ? `en ${st.storeCommune}` : undefined}
@@ -345,6 +368,12 @@ export default async function Home() {
           <ul className="grid grid-cols-1 gap-4 md:grid-cols-2">
             {roots.map((c, i) => (
               <li key={c.id} className={`revelar group relative isolate flex min-h-[16rem] flex-col overflow-hidden rounded-[1.75rem] p-6 sm:min-h-[22rem] sm:p-8 ${AISLE_TINTS[i % AISLE_TINTS.length]}`}>
+                {AISLE_PHOTOS[c.slug] && (
+                  <>
+                    <Image src={AISLE_PHOTOS[c.slug]!} alt="" fill placeholder="blur" sizes="(min-width: 768px) 50vw, 100vw" className="-z-20 scale-110 object-cover transition-transform duration-700 ease-out group-hover:scale-[1.16]" />
+                    <div aria-hidden className={`absolute inset-0 -z-10 ${AISLE_SCRIMS[i % AISLE_SCRIMS.length]}`} />
+                  </>
+                )}
                 <span aria-hidden className="rotulo calado text-[clamp(5rem,10vw,7.5rem)] leading-[0.8] text-ink/80 group-hover:relleno">
                   {aisle(i)}
                 </span>

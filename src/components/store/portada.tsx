@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
 import { Icon } from "@/components/icons";
 import type { ProductCard } from "@/modules/catalog/queries";
@@ -10,7 +10,8 @@ import { Destello } from "./shell";
 /*
  * Piezas de la portada (servidor). El héroe es un afiche por diapositiva, con el mismo lenguaje que los afiches para
  * redes (catalog/poster.tsx): producto real, fleje con el precio vigente, destello y textos grandes. Nada se dibuja
- * con IA: las fotos son las del catálogo.
+ * con IA: las fotos de producto son las del catálogo. Los fondos (`src/assets/portada`) son dirección de arte sin
+ * productos ni textos, encargada a Codex (2026-12-12).
  */
 
 /** Rayo de los Relámpagos: acompaña solo ofertas reales (con precio anterior verdadero). */
@@ -31,6 +32,15 @@ const TONES = {
 } as const;
 export type Tone = keyof typeof TONES;
 const isDark = (t: Tone) => t === "ink" || t === "barak";
+// Velo sobre el fondo fotográfico: del color de la diapositiva, denso bajo el texto (arriba en el celular, a la izquierda
+// en pantallas anchas) y transparente bajo el producto. Así el texto se lee sin importar la foto.
+const SCRIMS: Record<Tone, string> = {
+  ink: "from-ink via-ink/80 to-ink/10",
+  barak: "from-barak via-barak/80 to-barak/10",
+  agua: "from-agua via-agua/80 to-agua/10",
+  arena: "from-arena via-arena/75 to-arena/0",
+  hoja: "from-leaf-soft via-leaf-soft/75 to-leaf-soft/0",
+};
 
 /** Clases de los botones del héroe según el fondo (blanco sobre oscuro, tinta sobre claro). */
 export function heroButton(tone: Tone, primary = true) {
@@ -51,6 +61,7 @@ export function Slide({
   visual,
   offer = false,
   first = false,
+  bg,
 }: {
   tone: Tone;
   kicker: React.ReactNode;
@@ -61,11 +72,19 @@ export function Slide({
   visual: React.ReactNode;
   offer?: boolean;
   first?: boolean;
+  /** Fondo fotográfico opcional; sin él, las ondas de agua de siempre. */
+  bg?: StaticImageData;
 }) {
   const dark = isDark(tone);
   return (
     <article className={`relative isolate flex w-full overflow-hidden ${TONES[tone]} ${dark ? "[&_:focus-visible]:outline-menta" : ""}`}>
-      <div aria-hidden className={`ondas absolute inset-0 -z-10 [--ondas-x:76%] [--ondas-y:46%] ${dark ? "[--ondas-color:rgb(255_255_255/0.13)]" : ""}`} />
+      {bg && (
+        <>
+          <Image src={bg} alt="" fill priority={first} placeholder="blur" sizes="100vw" className="-z-20 object-cover object-right" />
+          <div aria-hidden className={`absolute inset-0 -z-10 bg-linear-to-b md:bg-linear-to-r md:via-40% md:to-75% ${SCRIMS[tone]}`} />
+        </>
+      )}
+      <div aria-hidden className={`${bg ? "hidden" : "ondas"} absolute inset-0 -z-10 [--ondas-x:76%] [--ondas-y:46%] ${dark ? "[--ondas-color:rgb(255_255_255/0.13)]" : ""}`} />
       {offer && <Rayo className="absolute -right-[4%] top-1/2 -z-10 h-[150%] w-auto -translate-y-1/2 text-oferta/30" />}
       {/* pb: espacio para los controles del carrusel, que van encima del borde inferior. */}
       <div className="mx-auto grid w-full max-w-7xl grid-cols-1 content-center items-center gap-6 px-4 pb-[5.5rem] pt-7 sm:gap-8 sm:pb-24 sm:pt-12 md:grid-cols-[1.05fr_0.95fr] md:gap-10 lg:pt-14">
