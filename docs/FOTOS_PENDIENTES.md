@@ -1,6 +1,6 @@
 # Productos publicados sin foto válida (generado el 2026-12-12)
 
-**668** productos muestran el envase dibujado: no se encontró una foto del producto exacto (`AGENTS.md` §4.3).
+**623** productos muestran el envase dibujado: no se encontró una foto del producto exacto (`AGENTS.md` §4.3).
 
 ## Cómo sacar la foto en el local (la opción más rápida)
 1. **Fondo:** una cartulina blanca doblada en curva (pared y piso), junto a una ventana con luz de día, sin sol directo.
@@ -82,15 +82,11 @@
 | GAVA-789352 | Peine para piojos plástico con mango 12 unidades | — | Cepillos y peines |
 | GAVA-112543 | Peineta chica de colores 12 unidades | — | Cepillos y peines |
 | GAVA-235648 | Peineta grande de colores 6 unidades | — | Cepillos y peines |
-| 7805010003569 | Antigrasa Glassex limón doypack 420 ml | Glassex | Cocina |
 | GAVA-233654 | Brochetas de 30 cm, 48 unidades | — | Cocina |
 | 6986596345630 | Brochetas de 50 cm, 48 unidades | — | Cocina |
 | 7804920003058 | Acondicionador Ballerina Acción Anti-Frizz 750 ml | Ballerina | Cuidado capilar |
-| 7804920007469 | Acondicionador Ballerina Carbón Detox 750 ml | Ballerina | Cuidado capilar |
-| 7804920003218 | Acondicionador Ballerina Hidratación Intensa 750 ml | Ballerina | Cuidado capilar |
 | 7804920003232 | Acondicionador Ballerina Hidratación y Suavidad | Ballerina | Cuidado capilar |
 | 7804920007445 | Acondicionador Ballerina carbón menta 750 ml | Ballerina | Cuidado capilar |
-| 7804920002525 | Acondicionador Ballerina manzanilla 750 ml | Ballerina | Cuidado capilar |
 | 7804920002587 | Acondicionador Ballerina palta almendra 750 ml | Ballerina | Cuidado capilar |
 | 7891150103825 | Acondicionador Dove Hidratación 650 ml | Dove | Cuidado capilar |
 | 7891150017337 | Acondicionador Dove Nutrición + Fusión Óleos 400 ml | Dove | Cuidado capilar |
@@ -101,16 +97,13 @@
 | 7702031293439 | Acondicionador Johnson's Baby Original 400 ml | Johnson's | Cuidado capilar |
 | 7501007457826 | Acondicionador Pantene Brillo Extremo 400 ml | Pantene | Cuidado capilar |
 | 7500435128650 | Acondicionador Pantene Micelar 400 ml | Pantene | Cuidado capilar |
-| 7501006721317 | Acondicionador Pantene Restauración | Pantene | Cuidado capilar |
 | 7791293046464 | Acondicionador Sedal Colágeno + Vitamina C 340 ml | Sedal | Cuidado capilar |
 | 7702006301572 | Acondicionador Sedal Células Madre 340 ml | Sedal | Cuidado capilar |
 | 7791293046426 | Acondicionador Sedal Hialurónico + Vita A 400 ml | Sedal | Cuidado capilar |
 | 7791293049762 | Acondicionador Sedal Prebióticos + Biotina 340 ml | Sedal | Cuidado capilar |
 | 7804947004588 | Agua oxigenada Kadus 10 volúmenes | Kadus | Cuidado capilar |
-| 7804918453452 | Cera capilar OMG en barra 75 g | OMG | Cuidado capilar |
 | 7898610078396 | Crema Corpo Dourado Liso 1 kg | Corpo Dourado | Cuidado capilar |
 | 7509552859119 | Crema para peinar Elvive Mascarilla Nutritiva 300 g | Elvive | Cuidado capilar |
-| 7509552876635 | Crema para peinar Garnier Hair Food Piña Anti-quiebre | Garnier | Cuidado capilar |
 | 7509552796216 | Crema para peinar Garnier Manteca Caco 350 ml | Garnier | Cuidado capilar |
 | 7506309840628 | Crema para peinar Pantene Anti Frizz 300 ml | Pantene | Cuidado capilar |
 | 7500435155915 | Crema para peinar Pantene Nutre y Crece | Pantene | Cuidado capilar |
@@ -124,27 +117,19 @@
 | 7808718200711 | Gel fijador extra fuerte | — | Cuidado capilar |
 | 7804947601190 | Laca fijadora Duo fuerte para pelo dañado 330 ml | Duo | Cuidado capilar |
 | 7804947601183 | Laca fijadora Duo fuerte para todo tipo de pelo 330 ml | Duo | Cuidado capilar |
-| 7509552889598 | Mascarilla L'Oréal Paris Elvive Fuerza 300 g | L'Oréal Paris | Cuidado capilar |
 | 7804947000580 | Mousse capilar Rizzo 320 ml | Rizzo | Cuidado capilar |
 | 7793008001928 | Polvo decolorante | — | Cuidado capilar |
 | 7804920003416 | Shampoo Ballerina Acción Anti-Frizz 750 ml | Ballerina | Cuidado capilar |
 | 7804920007452 | Shampoo Ballerina Detox 750 ml | Ballerina | Cuidado capilar |
-| 7804920003225 | Shampoo Ballerina Hidratación y Suavidad 750 ml | Ballerina | Cuidado capilar |
-| 7804920018779 | Shampoo Ballerina Natural 750 ml | Ballerina | Cuidado capilar |
 | 7804920007155 | Shampoo Ballerina Onda y Rizos | Ballerina | Cuidado capilar |
 | 7804920008206 | Shampoo Ballerina Volumen y Nutrición 750 ml | Ballerina | Cuidado capilar |
 | 7804920007438 | Shampoo Ballerina carbón menta 750 ml | Ballerina | Cuidado capilar |
 | 7804920009869 | Shampoo Ballerina frutilla 750 ml | Ballerina | Cuidado capilar |
-| 7891150084124 | Shampoo Dove Hidra-Liso + Hidroli 400 ml | Dove | Cuidado capilar |
 | 7509552848007 | Shampoo Elvive Reparación Extrema Total 370 ml | Elvive | Cuidado capilar |
 | 7804945062962 | Shampoo Familand algas 750 ml | Familand | Cuidado capilar |
 | 7500435020077 | Shampoo Head & Shoulders Alivio Refrescante 180 ml | Head & Shoulders | Cuidado capilar |
 | 7500435148061 | Shampoo Head & Shoulders Dermo Sensitive 375 ml | Head & Shoulders | Cuidado capilar |
 | 7500435019958 | Shampoo Head & Shoulders Limpieza Renovadora 180 ml | Head & Shoulders | Cuidado capilar |
-| 7500435019873 | Shampoo Head & Shoulders Manzana Fresh 180 ml | Head & Shoulders | Cuidado capilar |
-| 7500435138000 | Shampoo Head & Shoulders Purificación Capilar 375 ml | Head & Shoulders | Cuidado capilar |
-| 7500435138017 | Shampoo Head & Shoulders Purificación Capilar con carbón | Head & Shoulders | Cuidado capilar |
-| 7509552964189 | Shampoo L'Oréal Paris Elvive Glycolic Cristal 370 ml | L'Oréal Paris | Cuidado capilar |
 | 7501007457796 | Shampoo Pantene Pro-V Brillo Extremo | Pantene | Cuidado capilar |
 | 7501006721119 | Shampoo Pantene Pro-V Restauración 200 ml | Pantene | Cuidado capilar |
 | 7501001169091 | Shampoo Pantene Pro-V Rizos Definidos 200 ml | Pantene | Cuidado capilar |
@@ -156,7 +141,6 @@
 | 7791293045696 | Shampoo Sedal Rizos Definidos 190 ml | Sedal | Cuidado capilar |
 | 7791293046419 | Shampoo Sedal colágeno + vitamina C 650 ml | Sedal | Cuidado capilar |
 | 7791293046372 | Shampoo Sedal hialurónico + vitamina A 340 ml | Sedal | Cuidado capilar |
-| 7791293046389 | Shampoo Sedal hialurónico + vitamina A 650 ml | Sedal | Cuidado capilar |
 | 7791293049731 | Shampoo Sedal prebióticos + biotina 340 ml | Sedal | Cuidado capilar |
 | 650240066153 | Shampoo Tío Nacho anticaída 950 ml | Tío Nacho | Cuidado capilar |
 | 7804945062689 | Shampoo cherry y ginkgo 750 ml | — | Cuidado capilar |
@@ -175,7 +159,6 @@
 | GAVA-763643 | Cortauñas chico genérico 12 unidades | — | Cuidado corporal |
 | 7804916000283 | Crema Arensburg suave 55 ml | Arensburg | Cuidado corporal |
 | 7898610079324 | Crema Corpo Dourado rosa mosqueta 1 kg | Corpo Dourado | Cuidado corporal |
-| 8410190585997 | Crema Lacto Urea reparadora 500 ml | Lactourea | Cuidado corporal |
 | 7800004003013 | Crema Lechuga Creme 150 ml | Lechuga | Cuidado corporal |
 | 7800004000951 | Crema Lechuga Soft 110 ml + 55 ml | Lechuga | Cuidado corporal |
 | 7800004000968 | Crema Lechuga Soft 55 ml, 2 unidades | Lechuga | Cuidado corporal |
@@ -198,9 +181,6 @@
 | 7800004006168 | Estuche de cremas Lechuga nutrición e hidratación intensiva | Lechuga | Cuidado corporal |
 | 4006000062181 | Glicerina Nivea con aceites esenciales | Nivea | Cuidado corporal |
 | 78978987987879879879789 | Jabones Nivea glicerina 3 unidades de 90 g | Nivea | Cuidado corporal |
-| 7805040005854 | Jabón Arom frutos del sur doypack 750 ml | Arom | Cuidado corporal |
-| 7805040005847 | Jabón Arom paraíso floral doypack 750 ml | Arom | Cuidado corporal |
-| 7804920230232 | Jabón Ballerina Doble Humectación almendra 750 ml | Ballerina | Cuidado corporal |
 | 7804920010421 | Jabón Ballerina hipoalergénico doypack 650 ml | Ballerina | Cuidado corporal |
 | 7804920010155 | Jabón Ballerina piel sensible doypack 450 ml | Ballerina | Cuidado corporal |
 | 7804920010438 | Jabón Ballerina vainilla y coco doypack 650 ml | Ballerina | Cuidado corporal |
@@ -253,7 +233,6 @@
 | 8512154152525 | Cepillo dental Crown Kids | Crown | Cuidado dental |
 | 4987176136503 | Cepillo dental Oral-B Complete Clean | Oral-B | Cuidado dental |
 | 7794640172502 | Cepillo dental Sensodyne Limpieza Profunda suave 1 unidad | Sensodyne | Cuidado dental |
-| 7804925543283 | Cepillos Dento duros 2 unidades | Dento | Cuidado dental |
 | 7804900000633 | Cepillos dentales Aquafresh Clean & Flex suaves 3 unidades | Aquafresh | Cuidado dental |
 | 7804900000879 | Cepillos dentales Aquafresh suaves de 0 a 7 años 3 unidades | Aquafresh | Cuidado dental |
 | 8935236000031 | Cepillos dentales Colgate Premier Clean 12 unidades | Colgate | Cuidado dental |
@@ -269,13 +248,10 @@
 | 4987176129369 | Cepillos dentales Oral-B Complete Clean | Oral-B | Cuidado dental |
 | 4987176228000 | Cepillos dentales Oral-B Kids extrasuaves 12 unidades | Oral-B | Cuidado dental |
 | 4987176226532 | Cepillos dentales Oral-B niños 3 unidades | Oral-B | Cuidado dental |
-| 7804900000404 | Cepillos dentales Sensodyne Protección Completa 3 unidades | Sensodyne | Cuidado dental |
 | 7804900000381 | Cepillos dentales Sensodyne Repara & Protege 3 unidades | Sensodyne | Cuidado dental |
 | 8901571011018 | Cepillos dentales Sensodyne Sensitive 3 unidades | Sensodyne | Cuidado dental |
 | 12356 | Corega | Corega | Cuidado dental |
 | 454524515 | Corega 70 g | Corega | Cuidado dental |
-| 7702031976387 | Enjuague bucal Listerine Anticaries Frescura Extra 180 ml | Listerine | Cuidado dental |
-| 7702035432506 | Enjuague bucal Listerine Cool Mint Frescura Intensiva 1 L | Listerine | Cuidado dental |
 | 7800004005673 | Enjuague bucal Oral Fresh Whitening menta fresca sin alcohol 250 ml | Oral Fresh | Cuidado dental |
 | 657878979764564563213216879879874654654654 | Enjuague bucal Oral Fresh Zero sin alcohol 250 ml | Oral Fresh | Cuidado dental |
 | 7800004000340 | Enjuague bucal Oral Fresh menta fresca con alcohol 500 ml | Oral Fresh | Cuidado dental |
@@ -326,7 +302,6 @@
 | 7791293020297 | Desodorante Axe spray Apollo 72 h 152 ml | Axe | Desodorantes |
 | 7791293028774 | Desodorante Axe spray Black 72 h 152 ml | Axe | Desodorantes |
 | 7791293025889 | Desodorante Axe spray Dark Temptation 72 h 152 ml | Axe | Desodorantes |
-| 75076696 | Desodorante Dove Care Comfort Protection 45 g | Dove | Desodorantes |
 | 7791293048475 | Desodorante Dove Go Fresh | Dove | Desodorantes |
 | 7791293048529 | Desodorante Dove Invisible Dry | Dove | Desodorantes |
 | 78927254 | Desodorante Dove Men roll-on Comfort Protection 50 ml | Dove | Desodorantes |
@@ -337,26 +312,19 @@
 | 7804900632506 | Desodorante Etiquet Women crema clásico 30 g | Etiquet | Desodorantes |
 | 7500435214605 | Desodorante Gillette gel Sport Peak 82 g | Gillette | Desodorantes |
 | 827854002680 | Desodorante Lady Speed Stick Zero lavanda 60 g | Lady Speed Stick | Desodorantes |
-| 7501035908925 | Desodorante Lady Speed barra Invisible Floral 45 g | Lady Speed | Desodorantes |
 | 7509546067940 | Desodorante Lady Speed barra Omega 3 45 g | Lady Speed | Desodorantes |
 | 90909090909099008 | Desodorante Nivea Black & White 72 horas | Nivea | Desodorantes |
 | 2323333313133313024 | Desodorante Nivea Black & White en barra 72 horas | Nivea | Desodorantes |
-| 4005900618979 | Desodorante Nivea Black & White spray 150 ml | Nivea | Desodorantes |
 | 4005900919571 | Desodorante Nivea Dry Comfort 54 g | Nivea | Desodorantes |
 | 7856378456785675264 | Desodorante Nivea Dry Comfort 72 horas en barra | Nivea | Desodorantes |
 | 34534534567876867867 | Desodorante Nivea Men Active Dry Silver 72 horas | Nivea | Desodorantes |
 | 425234523532523532532 | Desodorante Nivea Men Deep Dark Wood 72 horas | Nivea | Desodorantes |
-| 4005900919557 | Desodorante Nivea Men Deep Darkwood en barra | Nivea | Desodorantes |
 | 4006000090849 | Desodorante Nivea Men Deep Extreme spray 150 ml | Nivea | Desodorantes |
 | 4005808663798 | Desodorante Nivea Men Derma Control 150 ml | Nivea | Desodorantes |
 | 4005808257621 | Desodorante Nivea Men roll-on Derma Control 50 ml | Nivea | Desodorantes |
 | 4005900495709 | Desodorante Nivea Men spray Deep Darwood 150 ml | Nivea | Desodorantes |
 | 6787687687687686787876 | Desodorante Nivea Pearl & Beauty en barra 72 horas | Nivea | Desodorantes |
 | 4005900919601 | Desodorante Nivea Tono Natural Extra 54 g | Nivea | Desodorantes |
-| 4006000087061 | Desodorante Nivea mujer barra Black&White Invisible Toque de Seda 54 g | Nivea | Desodorantes |
-| 4006000069517 | Desodorante Nivea mujer barra Pearl&Beauty 54 g | Nivea | Desodorantes |
-| 4005900542557 | Desodorante Nivea mujer roll-on Black&White Invisible Toque de Seda 50 ml | Nivea | Desodorantes |
-| 4006000085890 | Desodorante Nivea mujer spray Black&White Invisible Ultimate 150 ml | Nivea | Desodorantes |
 | 7500435156882 | Desodorante Old Spice Sudor Defense spray 150 ml | Old Spice | Desodorantes |
 | 7500435156875 | Desodorante Old Spice barra Sudor Defense 50 g | Old Spice | Desodorantes |
 | 7506309839202 | Desodorante Old Spice barra Wolfthorn 50 g | Old Spice | Desodorantes |
@@ -372,7 +340,6 @@
 | 7509546688206 | Desodorante Speed Stick Carbón Absorb 150 ml | Speed Stick | Desodorantes |
 | 7509546693132 | Desodorante Speed Stick Energy X2FRAN | Speed Stick | Desodorantes |
 | 7509546678115 | Desodorante Speed Stick Zero | Speed Stick | Desodorantes |
-| 75029982 | Desodorante en barra Rexona Active Emotion 50 g | Rexona | Desodorantes |
 | GAVA-239970 | Desodorante en barra Rexona Clinical mujer Extra Dry 48 g | Rexona | Desodorantes |
 | GAVA-498898 | Desodorante en barra Rexona Clinical mujer Stress Control 48 g | Rexona | Desodorantes |
 | 75076337 | Desodorante en barra Rexona Men V8 72 h 45 g | Rexona | Desodorantes |
@@ -381,8 +348,6 @@
 | 7891150096790 | Desodorante en crema Dove 50 g | Dove | Desodorantes |
 | 7509546015545 | Desodorante en gel Lady Speed Stick 60 g | Lady Speed Stick | Desodorantes |
 | 7791293048505 | Desodorante en spray Dove Go Fresh 87 g | Dove | Desodorantes |
-| 7509546688220 | Desodorante en spray Lady Speed Stick Carbón Absorb | Lady Speed Stick | Desodorantes |
-| 7509546067902 | Desodorante en spray Lady Speed Stick Dermo Renueva | Lady Speed Stick | Desodorantes |
 | 7509546076300 | Desodorante en spray Lady Speed Stick Dynamic | Lady Speed Stick | Desodorantes |
 | 7509546678122 | Desodorante en spray Lady Speed Stick Zero | Lady Speed Stick | Desodorantes |
 | 7791293044453 | Desodorante en spray Rexona Efficient Fresh 153 ml | Rexona | Desodorantes |
@@ -474,7 +439,6 @@
 | 7791290792890 | Detergente Drive Evolution 2,7 L | Drive | Lavado de ropa |
 | 7891150067707 | Detergente Omo 3 L | Omo | Lavado de ropa |
 | 7805000323677 | Detergente concentrado Omo Ultra Power 400 ml | Omo | Lavado de ropa |
-| 7791290791466 | Detergente concentrado Omo para piel sensible | Omo | Lavado de ropa |
 | 7805000313715 | Detergente en polvo Omo 800 g | Omo | Lavado de ropa |
 | 7804920280596 | Fuzol Primavera 1 L | Fuzol | Lavado de ropa |
 | 8000798056281 | Perro de ropa de madera 24 unidades | — | Lavado de ropa |
@@ -482,17 +446,13 @@
 | 7702626218670 | Quitamanchas Vanish para ropa de color 100 g | Vanish | Lavado de ropa |
 | 7805010001169 | Quitamanchas en polvo Vanish Pink + Blanco 30 g, tira de 24 unidades | Vanish | Lavado de ropa |
 | 7702626218687 | Quitamanchas en polvo Vanish para ropa blanca 100 g | Vanish | Lavado de ropa |
-| 7702626214931 | Quitamanchas líquido Vanish Pink doypack 450 ml | Vanish | Lavado de ropa |
 | 7702626214948 | Quitamanchas líquido Vanish blanco doypack 450 ml | Vanish | Lavado de ropa |
 | 7702626216768 | Quitamanchas líquido Vanish para ropa blanca 300 g | Vanish | Lavado de ropa |
 | 7702626216751 | Quitamanchas líquido Vanish para ropa de color 300 g | Vanish | Lavado de ropa |
 | 7500435160087 | Suavizante Downy 450 ml | Downy | Lavado de ropa |
-| 7804920280879 | Lavalozas Fuzol 1 L | Fuzol | Lavalozas |
 | 7804920010483 | Lavalozas Fuzol 700 ml | Fuzol | Lavalozas |
 | 7808304316536 | Lavalozas Teddy 500 ml | Teddy | Lavalozas |
 | 7804920010537 | Antigrasa Fuzol 700 ml | Fuzol | Limpiadores |
-| 7805040000576 | Desodorante ambiental Arom jardín de lavanda 225 g | Arom | Limpiadores |
-| 7805040000620 | Desodorante ambiental Arom vainilla en flor 225 g | Arom | Limpiadores |
 | 6902023112484 | Discos Aileda 20 unidades | Aileda | Limpiadores |
 | 6902023112514 | Discos Aileda Lavanda 20 unidades | Aileda | Limpiadores |
 | 7750243064545 | Limpiador Poett Sapolio aroma bebé 900 ml | — | Limpiadores |
@@ -500,10 +460,6 @@
 | 7750243064521 | Limpiador Poett Sapolio aroma limón 900 ml | — | Limpiadores |
 | 7750243064514 | Limpiador Poett Sapolio aroma manzana 900 ml | — | Limpiadores |
 | 7751851024006 | Limpiador de inodoro Sapolio WC | Sapolio | Limpiadores |
-| 7791130008730 | Limpiador de pisos Lysol lavanda 900 ml | Lysol | Limpiadores |
-| 7805010003590 | Limpiavidrios Glassex doypack 420 ml | Glassex | Limpiadores |
-| 7791130003544 | Pastilla para inodoro Harpic lavanda 1 unidad | Harpic | Limpiadores |
-| 7791130003582 | Pastilla para inodoro Harpic pino 1 unidad | Harpic | Limpiadores |
 | 6971801577005 | Pastillas para inodoro 4 unidades | — | Limpiadores |
 | 7790520020819 | Purificador Pato Floral 38 g | Pato | Limpiadores |
 | 7809558104870 | Endulzante Daily stevia ingredientes orgánicos 180 ml | Daily | Línea natural y endulzantes |
@@ -603,7 +559,6 @@
 | 7502268541675 | Suero hidratante Electrolit frutilla-kiwi 625 ml | Electrolit | Suplementos y vitaminas |
 | 7502268549305 | Suero hidratante Electrolit maracuyá 625 ml | Electrolit | Suplementos y vitaminas |
 | 7502268541668 | Suero hidratante Electrolit naranja 625 ml | Electrolit | Suplementos y vitaminas |
-| 7502268541651 | Suero hidratante Electrolit uva 625 ml | Electrolit | Suplementos y vitaminas |
 | 7803501004569 | Suplemento Actioval 30 cápsulas | Actioval | Suplementos y vitaminas |
 | 9300000000507 | Suplemento Calciolab con vitamina D3 800 UI 60 cápsulas | Calciolab | Suplementos y vitaminas |
 | 7804686600201 | Suplemento Massano biotina 30 cápsulas | Massano | Suplementos y vitaminas |

@@ -14,7 +14,7 @@ import { Carousel, Rail } from "@/components/store/carrusel";
 import { CuentaRegresiva } from "@/components/store/cuenta-regresiva";
 import { JsonLd } from "@/components/store/json-ld";
 import { MapaLocal } from "@/components/store/mapa-local";
-import { Coleccion, Gondola, heroButton, Letrero, Rayo, Slide, Spot, type Tone } from "@/components/store/portada";
+import { Coleccion, Gondola, heroButton, Letrero, Rayo, Slide, Spot, type Tone, TramosPrecio } from "@/components/store/portada";
 import { ProductGrid, ProductCard as ProductTile } from "@/components/store/product-card";
 import { aisle, Destello } from "@/components/store/shell";
 import { env } from "@/lib/env";
@@ -79,7 +79,9 @@ export default async function Home() {
   const collections = COLECCIONES.map((slug) => bySlug.get(slug)).filter((n): n is CategoryNode => !!n && inAds(n).length > 0);
   const starSkus = ESTRELLAS.map((e) => e.sku);
 
-  const [featured, latest, brands, st, sale, stars, rates, aisles, cols, cheapest] = await Promise.all([
+  // Tramos «Precios de distribuidora»: fotos de cada rango (sin repetir entre tramos) y conteo acumulado con stock.
+  const TRAMOS = [990, 1990, 2990, 4990];
+  const [featured, latest, brands, st, sale, stars, rates, aisles, cols, cheapest, ranges] = await Promise.all([
     listProducts(scope, { featured: true }, { pageSize: 14 }),
     listProducts(scope, { inStock: true }, { sort: "nuevos", pageSize: 30 }),
     listTopBrands(adIds, 18),
@@ -91,7 +93,11 @@ export default async function Home() {
     Promise.all(collections.map((c) => listProducts({ categoryIds: inAds(c) }, {}, { pageSize: 12 }))),
     // «Desde»: el precio real más bajo con stock de cada colección.
     Promise.all(collections.map((c) => listProducts({ categoryIds: inAds(c) }, { inStock: true }, { sort: "precio_asc", pageSize: 1 }))),
+    Promise.all(TRAMOS.map((max, i) => listProducts(scope, { inStock: true, minPrice: i ? TRAMOS[i - 1]! + 1 : undefined, maxPrice: max }, { pageSize: 3 }))),
   ]);
+  let acc = 0;
+  const tramos = TRAMOS.map((max, i) => ({ max, total: (acc += ranges[i]!.total), products: ranges[i]!.items.filter((p) => p.imageUrl) }))
+    .filter((t) => t.products.length === 3);
 
   const place = storeAddressLine(st);
   const pickup = pickupAvailable(st);
@@ -338,6 +344,25 @@ export default async function Home() {
         <section aria-labelledby="ofertas" className="mt-16 sm:mt-20">
           <SectionTitle id="ofertas" kicker="Ofertas mientras dure el stock" title="Relámpagos" href="/ofertas" link={sale.total > 4 ? `Ver los ${sale.total} relámpagos` : "Ver relámpagos"} />
           <ProductGrid products={sale.items.slice(0, 4)} wide />
+        </section>
+      )}
+
+      {tramos.length > 1 && (
+        <section aria-labelledby="precios" className="bleed relative isolate mt-16 overflow-hidden bg-barak py-14 text-white sm:mt-20 sm:py-16 [&_:focus-visible]:outline-white">
+          {/* Las ondas llevan máscara propia: van en una capa aparte para no enmascarar el contenido. */}
+          <div aria-hidden className="ondas absolute inset-0 -z-10 [--ondas-color:rgb(255_255_255/0.09)] [--ondas-x:92%] [--ondas-y:20%]" />
+          <div className="mx-auto max-w-7xl">
+            <div className="revelar mb-10 flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
+              <div>
+                <p className="etiqueta text-menta">Todo con stock y precio a la vista</p>
+                <h2 id="precios" className="rotulo mt-2 text-display">
+                  Precios de distribuidora
+                </h2>
+              </div>
+              <p className="max-w-sm text-white/85">Elige cuánto quieres gastar y ve todo lo que alcanza. Sin registrarte ni mínimo de compra.</p>
+            </div>
+            <TramosPrecio tramos={tramos} />
+          </div>
         </section>
       )}
 
