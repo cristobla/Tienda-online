@@ -10,8 +10,15 @@ Todo lo que se haga debe servir a este propósito:
 2. **Mediano plazo:** construir la marca y hacer contenido en redes sociales que empuje la venta.
 3. **Largo plazo:** traer productos novedosos y virales y comprar al por mayor. La identidad de la marca nace de tres cosas: **precio, volumen y viralidad**.
 
-**Qué vendemos hoy:** higiene personal, cuidado personal, aseo del hogar y accesorios (cepillos, esponjas, paños, guantes, cuidado del calzado y del auto).
-**Qué NO vendemos:** medicamentos (tampoco los de venta libre ni las cremas medicadas), suplementos y vitaminas, alimentos, bebidas, artículos médicos (gasas, vendas, jeringas, tests, termómetros), preservativos ni lubricantes. El local también vende parte de esto, pero queda fuera de la tienda online.
+**Qué vendemos hoy:**
+- higiene y cuidado personal;
+- aseo del hogar;
+- accesorios: cepillos, esponjas, paños, guantes, cuidado del calzado y del auto, y tabaquería;
+- desde el 2026-12-10, por decisión del dueño: **botiquín y bienestar**, es decir, primeros auxilios, insumos médicos, salud sexual, suplementos y línea natural (proveedor: Droguería Gava).
+
+**Qué NO vendemos:** medicamentos (tampoco los de venta libre ni las cremas medicadas) ni alimentos o bebidas, salvo la línea natural aprobada el 2026-12-10 (endulzantes e hierbas en bolsitas). Los artículos de bazar (pilas, globos, hilos, guateros, aromatizantes) quedan en borrador hasta que el dueño decida si se crea una categoría para ellos.
+
+**Tabaquería:** se vende, pero **nunca** se publicita. No entra en ofertas, afiches, publicidad flotante, redes ni correos, porque la Ley del Tabaco prohíbe su publicidad. Es solo para mayores de 18 años.
 
 ## 2. Público (los cuatro, en este orden de cercanía)
 | Segmento | Qué busca | Qué le ofrecemos |
@@ -34,7 +41,9 @@ Todo lo que se haga debe servir a este propósito:
    2. fotos propias del local;
    3. bancos con licencia comercial libre (Unsplash, Pexels) **solo** para banners o ambiente, **nunca** como foto principal de un producto.
 
-   **Nunca** fotos de tiendas de terceros (supermercados, farmacias, marketplaces). El origen y la licencia de cada imagen quedan en `docs/FOTOS.md`; lo que no tiene foto válida va a `docs/FOTOS_PENDIENTES.md`. Formato: cuadrada 1:1, mínimo 1200 px, WebP, fondo limpio y texto alternativo descriptivo.
+   4. fotos de tiendas chilenas (supermercados o farmacias) del producto exacto. Se permiten desde el 2026-12-10 por decisión del dueño, que asume el riesgo de un reclamo por derechos de autor: si alguien reclama, se retiran. Nunca fotos de usuarios de marketplaces, miniaturas de buscadores ni imágenes con marca de agua.
+
+   El origen de cada imagen queda en `docs/FOTOS.md`; lo que no tiene foto válida va a `docs/FOTOS_PENDIENTES.md`. Formato: cuadrada 1:1, mínimo 1200 px, WebP, fondo limpio y texto alternativo descriptivo.
 4. **Margen mínimo: 20 %** (dueño, 2026-12-10). Se calcula sobre el precio sin IVA:
    `margen = (precio ÷ 1,19 − costo neto − comisión del medio de pago − despacho que absorbe la tienda − publicidad asignada) ÷ (precio ÷ 1,19)`.
    Ninguna oferta queda bajo el 20 %. Los costos reales están en la exportación de la caja (carpeta `/datos/`, fuera de git) y **nunca** se publican ni se suben al repositorio.
@@ -48,6 +57,9 @@ Todo lo que se haga debe servir a este propósito:
 - Accesorios › Cepillos y peines · Cuidado del auto · Cuidado del calzado · Esponjas y paños · Guantes
 
 Una categoría nueva solo se crea con el visto bueno de Claude y se anota aquí.
+
+- Botiquín y bienestar › Primeros auxilios · Insumos médicos · Salud sexual · Suplementos y vitaminas · Línea natural y endulzantes (creada 2026-12-10)
+- Accesorios › Tabaquería (creada 2026-12-10; sin publicidad)
 
 **Etiquetas comerciales** (se combinan con la categoría; definidas 2026-12-10):
 | Etiqueta | Cuándo se usa |

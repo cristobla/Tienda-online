@@ -10,7 +10,7 @@ Plan de 6 fases pedido por el dueño el 2026-12-10 (rama `fase-22-catalogo-y-ofe
 |---|---|---|
 | 0. Fuente única de verdad | ✅ | — |
 | 1. Auditoría | ✅ | Se regenera tras cada corrección (`datos/auditoria.mts`) |
-| 2. Corrección del catálogo | 🟡 | Hecho: textos de 545 productos, contenido neto de 382 y 44 fotos oficiales. Falta: fotos propias de 493 productos (`FOTOS_PENDIENTES.md`), etiquetas en la tienda (`IDEAS.md` #1) y las 51 fotos propias bajo 1200 px |
+| 2. Corrección del catálogo | 🟡 | Hecho: textos de todo lo publicado, contenido neto, y fotos revisadas una a una (542 de 1.304 publicados tienen foto; 6 fotos propias bajo el estándar ya reemplazadas). En curso: más fotos por código de barras (Farmacias Pehuén) y versiones más grandes de 130 fotos chicas. Falta: etiquetas comerciales (esperan OK en `IDEAS.md`) y fotos propias o de Gava para lo que no aparezca |
 | 3. Encargo a Antigravity (precios) | 🟡 | Encargo listo; el dueño lo pega en Antigravity. Falta validar lo que devuelva |
 | 4. Estrategia de ofertas | 🟡 | Borrador con costos reales y calendario de 4 semanas; falta confirmarlo contra la competencia y la tasa real de Mercado Pago |
 | 5. Base de marca | ✅ | Se mantiene Destello Barak; `PRODUCTOS_VIRALES.md` listo |
@@ -24,6 +24,43 @@ Plan de 6 fases pedido por el dueño el 2026-12-10 (rama `fase-22-catalogo-y-ofe
 - Textos legales revisados por un abogado.
 
 ## Decisiones
+
+### 2026-12-11: fotos por código de barras y limpieza del catálogo
+- **Claude:** las farmacias y perfumerías chilenas que usan Shopify (y Farmacias Pehuén, con Odoo) permiten buscar un producto por su código de barras. `datos/fotos-shopify.mts` toma la foto solo si el código de la variante coincide exacto, y elige la imagen más grande entre las tiendas.
+  - Primera tanda: 533 encontradas, 410 con tamaño suficiente, **335 aprobadas** en la revisión visual. La hicieron subagentes con hojas de 12 fotos a la vista (sin marca de agua, sin textos ni banners encima, un solo producto, fondo limpio).
+  - Claude revisó una hoja completa y corrigió un error de la tienda de origen: tenía cruzadas las fotos del citrato de magnesio Massano de 30 y 60 cápsulas.
+  - Se aplicaron 333; 6 reemplazaron fotos propias del local que estaban bajo el estándar.
+- **Claude:** los programas que descargan fotos se identifican con un nombre genérico; no envían el nombre del negocio a sitios externos.
+- **Claude:** productos repetidos. Solo 3 tenían el nombre idéntico: a la stevia Daily y a los pañales tutos Bambino se les agregó el dato que los distingue, y se ocultó la ficha de Gava del acondicionador Ballerina porque la caja lo vende más barato. Las 65 parejas de la caja con códigos inventados quedan en `datos/repetidos-para-revisar.md`: decide el dueño cuál queda y a qué precio.
+- **Gava, segunda tanda:** 194 productos nuevos, 178 publicados. Unos 98 de bazar siguen en borrador, sin categoría (`IDEAS.md` #11).
+
+### 2026-12-10 (tarde): catálogo de Droguería Gava
+- **Dueño:** se agregan los productos de la lista de Droguería Gava que no son medicamentos.
+  - **Grupos:** perfumería, insumos médicos, suplementos y línea natural, y tabaquería.
+  - **Precio:** costo neto + el recargo que eligió el dueño + IVA, redondeado hacia arriba para que termine en 90. Cumple el margen mínimo de 20 % también pagando con Mercado Pago. El recargo exacto queda en `/datos/gava/`: este repositorio es público y con él se calcularía el costo de cada producto.
+  - **Stock:** de demostración (10), igual que el resto.
+
+  Claude avisó del riesgo legal de la tabaquería: la Ley del Tabaco prohíbe su publicidad y la venta a menores. Se publica, pero queda fuera de toda publicidad.
+- **Dueño:** se permiten fotos de tiendas chilenas del producto exacto, con la fuente registrada. El dueño asume el riesgo de reclamo; si alguien reclama, la foto se retira.
+- **Claude:** categoría raíz nueva «Botiquín y bienestar» (Primeros auxilios, Insumos médicos, Salud sexual, Suplementos y vitaminas, Línea natural y endulzantes) y «Accesorios › Tabaquería».
+- **Claude:** las tiendas grandes (supermercados y cadenas de farmacias) no tienen una búsqueda pública por código de barras que sirva. Las fotos las busca Codex, primero por código de barras (ver 2026-12-11: sí funciona en farmacias y perfumerías con Shopify).
+- **Proveedor:** la lista de Gava se guarda en `/datos/gava/`, con sus costos y el contacto del vendedor; nunca va al repositorio.
+- **Claude:** la tabaquería no se publicita en la tienda.
+  - Queda fuera de la portada, los Relámpagos, la vitrina flotante, los afiches y el feed de Google y Meta: `adIds` en `loadCategories`, con la lista `NO_ADS_SLUGS`.
+  - Sigue visible en su pasillo, con la frase «Venta solo a mayores de 18 años.».
+- **Claude:** Codex redactó las fichas de Gava (nombre claro, categoría, textos y contenido) y excluyó con criterio conservador: medicamentos, cremas con principio activo, hierbas de uso laxante o medicinal, preservativos con agente retardante o espermicida, vendas de yeso y medias antiembólicas.
+
+  Los artículos de bazar (pilas, globos, hilos, guateros, aromatizantes, pegamento) quedan en borrador, porque no calzan en ninguna categoría; pregunta abierta al dueño (`IDEAS.md` #11).
+- **Claude:** los nombres que Codex dejó en minúscula se corrigieron con el servicio del panel. Se unieron dos marcas duplicadas (Family Set → Familyset, Lacto Urea → Lactourea).
+- **Claude:** **vitrina flotante** a la derecha (`Vitrina`).
+  - Muestra 3 productos reales con foto y stock: primero los Relámpagos, si no, los destacados.
+  - Solo aparece en pantallas de 1680 px o más y 720 px de alto, porque ahí cabe en el margen sin tapar el catálogo.
+  - Se cierra por un día (cookie `vitrina`) y no aparece en carrito, checkout, pedido ni seguimiento.
+- **Claude:** **afiches para redes** (`/admin/afiches/<sku>` y `datos/afiches.mts`), en 1080 × 1350.
+  - Llevan la foto REAL del producto sobre la repisa, su precio vigente en el fleje y el logo. El «antes» solo aparece si el producto tiene un precio anterior real.
+  - Codex genera los fondos de marca, sin productos ni texto; los productos no los dibuja una IA.
+  - Las fuentes son instancias estáticas de Archivo (OFL), en `src/assets/fuentes/`.
+- **Claude:** las 47 fotos propias del local están bajo el estándar (menos de 1200 px o no cuadradas). Entran en la búsqueda de fotos para reemplazarlas.
 
 ### 2026-12-10
 - **44 fotos oficiales de marca publicadas** (Claude):

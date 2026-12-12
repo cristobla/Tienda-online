@@ -14,3 +14,4 @@ Cada idea sirve a la misión (`AGENTS.md` §1) y necesita trabajo de código o u
 | 8 | **Guías de limpieza en `/guias`**: las 5 que redactó Codex, con fuentes oficiales y enlace a los productos | Google y redes | Medio | Bajo-medio | Revisión de las 4 guías pendientes |
 | 9 | **«Repetir mi pedido»** desde el comprobante o el correo | Hogares y oficinas (compra recurrente) | Medio | Bajo | — |
 | 10 | **Precio por unidad en packs y pañales** («$140 c/u») | Hogares | Bajo-medio | Bajo (se apoya en el contenido neto) | Contenido neto cargado (Fase 2) |
+| 11 | **Pasillo «Bazar»** para los artículos de Gava que hoy quedan en borrador: pilas Duracell y Panasonic, aromatizantes Air Wick, guateros, hilos, globos y pegamento | Almacenes y hogares (compra de paso) | Medio | Bajo (categoría nueva + publicar) | OK del dueño: ¿entra en la misión «higiene, aseo y accesorios»? |

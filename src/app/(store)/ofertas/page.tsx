@@ -10,11 +10,11 @@ export const metadata: Metadata = {
 
 /** Productos cuya variante más barata tiene precio anterior mayor (se marca en la ficha del producto, «Precio anterior»). */
 export default async function OffersPage({ searchParams }: { searchParams: Promise<SP> }) {
-  const { visibleIds } = await loadCategories();
+  const { adIds } = await loadCategories();
   return (
     <CatalogView
       path="/ofertas"
-      scope={{ categoryIds: visibleIds, onSale: true }}
+      scope={{ categoryIds: adIds, onSale: true }}
       searchParams={await searchParams}
       header={<CatalogTitle crumbs={[{ name: "Inicio", href: "/" }, { name: "Relámpagos" }]} title="Relámpagos" description="Productos con precio rebajado, mientras dure el stock." />}
     />

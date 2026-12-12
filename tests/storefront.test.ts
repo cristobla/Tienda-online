@@ -3,7 +3,8 @@ import { beforeEach, describe, expect, it } from "vitest";
 import { db } from "@/db";
 import * as s from "@/db/schema";
 import { addToCart } from "@/modules/cart";
-import { listProducts } from "@/modules/catalog/queries";
+import { listProducts, listShowcase } from "@/modules/catalog/queries";
+import { loadCategories } from "@/modules/categories/queries";
 import { createOrderFromCart, findOrderId, normalizeOrderNumber, orderInputSchema } from "@/modules/orders";
 import { makeCommune, makeVariant, resetDb } from "./helpers";
 
@@ -67,5 +68,33 @@ describe("navegación sin categorías ni marcas vacías", () => {
     expect(cats.navIds.has(vacia!.id)).toBe(false);
     expect(cats.visibleIds).toContain(vacia!.id); // sigue existiendo (página, validación)
     expect((await listBrandsInUse()).map((b) => b.name)).toEqual(["Con producto"]);
+  });
+});
+
+describe("publicidad", () => {
+  it("la tabaquería y sus subcategorías quedan fuera de adIds (portada, Relámpagos, vitrina y feed)", async () => {
+    const [acc] = await db.insert(s.categories).values({ name: "Accesorios", slug: "accesorios-t" }).returning();
+    const [tab] = await db.insert(s.categories).values({ name: "Tabaquería", slug: "tabaqueria", parentId: acc!.id }).returning();
+    const [sub] = await db.insert(s.categories).values({ name: "Encendedores", slug: "encendedores-t", parentId: tab!.id }).returning();
+    const { visibleIds, adIds } = await loadCategories();
+    expect(visibleIds).toEqual(expect.arrayContaining([acc!.id, tab!.id, sub!.id]));
+    expect(adIds).toContain(acc!.id);
+    expect(adIds).not.toContain(tab!.id);
+    expect(adIds).not.toContain(sub!.id);
+  });
+
+  it("la vitrina pone primero las ofertas con foto y stock, y solo se titula Relámpagos si todas lo son", async () => {
+    const offer = await makeVariant(5);
+    const plain = await makeVariant(5);
+    await makeVariant(5); // sin foto: no entra
+    const noStock = await makeVariant(0);
+    await db.update(s.products).set({ active: true });
+    await db.update(s.productVariants).set({ compareAtPrice: 1500 }).where(eq(s.productVariants.id, offer.id));
+    for (const v of [offer, plain, noStock]) await db.insert(s.productImages).values({ productId: v.productId, url: "/media/x.webp", alt: "Prod" });
+    const ids = (await db.select({ id: s.categories.id }).from(s.categories)).map((c) => c.id);
+    const mixed = await listShowcase(ids);
+    expect(mixed.items.map((p) => p.variantId)).toEqual([offer.id, plain.id]);
+    expect(mixed.offers).toBe(false);
+    expect(await listShowcase(ids, 1)).toMatchObject({ offers: true });
   });
 });

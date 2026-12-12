@@ -317,6 +317,15 @@
 }
 
 @layer components {
+  /* Vitrina flotante: solo donde cabe en el margen derecho del contenido (max-w-7xl) sin tapar nada. */
+  .vitrina {
+    display: none;
+  }
+  @media (min-width: 1680px) and (min-height: 720px) {
+    .vitrina {
+      display: block;
+    }
+  }
   /* Comprar: menta con texto tinta y un borde de repisa (sombra dura) que se hunde al presionar. */
   .btn-buy {
     display: inline-flex;

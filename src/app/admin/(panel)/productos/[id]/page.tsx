@@ -36,6 +36,17 @@ export default async function EditProductPage({ params, searchParams }: Props) {
     <>
       <PageHeader title={product.name} back={{ href: "/admin/productos", label: "Productos" }}>
         {product.active && <ButtonLink href={`/producto/${product.slug}`} variant="plain">Ver en la tienda ↗</ButtonLink>}
+        {product.active && variants[0] && (
+          // <a> y no Link: es una imagen PNG, no una página.
+          <a
+            href={`/admin/afiches/${encodeURIComponent((variants.find((v) => v.isDefault) ?? variants[0]).sku)}`}
+            target="_blank"
+            rel="noopener"
+            className="inline-flex items-center gap-2 rounded-md border border-line bg-white px-4 py-2 text-sm font-semibold hover:border-leaf hover:text-leaf"
+          >
+            Afiche para redes ↗
+          </a>
+        )}
         <ButtonLink href={`/admin/auditoria?tipo=product&id=${product.id}`} variant="plain">Historial</ButtonLink>
       </PageHeader>
       {(await searchParams).creado && (
