@@ -14,7 +14,7 @@ import { Carousel, Rail } from "@/components/store/carrusel";
 import { CuentaRegresiva } from "@/components/store/cuenta-regresiva";
 import { JsonLd } from "@/components/store/json-ld";
 import { MapaLocal } from "@/components/store/mapa-local";
-import { Coleccion, Gondola, heroButton, Letrero, Rayo, Slide, Spot, type Tone, TramosPrecio } from "@/components/store/portada";
+import { Coleccion, Gondola, heroButton, Letrero, Rayo, Slide, Spot, LetreroRelampago, type Tone, TramosPrecio } from "@/components/store/portada";
 import { ProductGrid, ProductCard as ProductTile } from "@/components/store/product-card";
 import { aisle, Destello } from "@/components/store/shell";
 import { env } from "@/lib/env";
@@ -83,10 +83,11 @@ export default async function Home() {
   const TRAMOS = [990, 1990, 2990, 4990];
   const [featured, latest, brands, st, sale, stars, rates, aisles, cols, cheapest, ranges] = await Promise.all([
     listProducts(scope, { featured: true }, { pageSize: 14 }),
-    listProducts(scope, { inStock: true }, { sort: "nuevos", pageSize: 30 }),
+    listProducts({ ...scope, withImage: true }, { inStock: true }, { sort: "nuevos", pageSize: 12 }),
     listTopBrands(adIds, 18),
     getSettings(),
-    listProducts({ ...scope, onSale: true }, { inStock: true }, { pageSize: 8 }),
+    // La portada muestra solo productos con foto; los Relámpagos sin foto siguen en /ofertas.
+    listProducts({ ...scope, onSale: true, withImage: true }, { inStock: true }, { pageSize: 8 }),
     listProducts({ ...scope, skus: starSkus }, { inStock: true }, { pageSize: starSkus.length }),
     listShippingRates(),
     Promise.all(roots.map((r) => listProducts({ categoryIds: inAds(r) }, {}, { pageSize: 8 }))),
@@ -263,7 +264,7 @@ export default async function Home() {
     regions > 0 && { value: String(regions), label: regions === 1 ? "región con despacho" : "regiones con despacho" },
     pickup && { value: "Gratis", label: "retiro en el local" },
   ].filter((f): f is { value: string; label: string } => !!f);
-  const latestWithPhoto = latest.items.filter((p) => p.imageUrl).slice(0, 12);
+  const latestWithPhoto = latest.items;
   const collectionKicker = (c: CategoryNode) => {
     const root = pathTo(c, parentOf)[0]!; // pathTo siempre incluye la categoría misma
     const i = roots.findIndex((r) => r.id === root.id);
@@ -342,8 +343,8 @@ export default async function Home() {
 
       {sale.items.length > 0 && (
         <section aria-labelledby="ofertas" className="mt-16 sm:mt-20">
-          <SectionTitle id="ofertas" kicker="Ofertas mientras dure el stock" title="Relámpagos" href="/ofertas" link={sale.total > 4 ? `Ver los ${sale.total} relámpagos` : "Ver relámpagos"} />
-          <ProductGrid products={sale.items.slice(0, 4)} wide />
+          <SectionTitle id="ofertas" kicker="Ofertas mientras dure el stock" title="Relámpagos" href="/ofertas" link="Ver todos los relámpagos" />
+          <ProductGrid products={sale.items.slice(0, 4)} wide fill={<LetreroRelampago />} />
         </section>
       )}
 
