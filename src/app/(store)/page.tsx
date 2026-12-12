@@ -517,12 +517,12 @@ export default async function Home() {
       {brands.length > 0 && (
         <section aria-labelledby="marcas" className="mt-20 sm:mt-24">
           <SectionTitle id="marcas" kicker="Encuentra tu marca" title="Marcas" href="/productos" link="Ver todas en el catálogo" />
-          <ul className="revelar flex flex-wrap gap-3">
+          <ul className="revelar flex flex-wrap gap-2 sm:gap-3">
             {brands.map((b) => (
               <li key={b.id}>
                 <Link
                   href={`/marca/${b.slug}`}
-                  className="rotulo inline-block rounded-full border-[1.5px] border-ink/15 px-5 py-2.5 text-xl uppercase tracking-wide transition-colors hover:border-ink hover:bg-ink hover:text-white sm:text-2xl"
+                  className="rotulo inline-block rounded-full border-[1.5px] border-ink/15 px-4 py-2 text-base uppercase tracking-wide sm:px-5 sm:py-2.5 transition-colors hover:border-ink hover:bg-ink hover:text-white sm:text-2xl"
                 >
                   {b.name}
                 </Link>

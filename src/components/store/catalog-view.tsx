@@ -31,12 +31,15 @@ function hrefWithout(path: string, sp: SP, key: string, value?: string) {
 }
 
 export function Breadcrumbs({ items }: { items: { name: string; href?: string }[] }) {
+  // En el celular una ruta larga ocupaba tres líneas: ahí se muestra solo «‹ padre».
+  const compact = items.length > 2;
+  const parent = items.length - 2;
   return (
     <nav aria-label="Ruta" className="mb-4 text-sm text-muted">
       <ol className="flex flex-wrap items-center gap-1">
         {items.map((it, i) => (
-          <li key={i} className="flex items-center gap-1">
-            {i > 0 && <Icon name="chevron" className="size-3.5 opacity-60" />}
+          <li key={i} className={`${compact && i !== parent ? "hidden sm:flex" : "flex"} items-center gap-1`}>
+            {i > 0 && <Icon name="chevron" className={`size-3.5 opacity-60 ${compact && i === parent ? "max-sm:rotate-180" : ""}`} />}
             {it.href ? (
               <Link href={it.href} className="inline-block py-2 transition-colors hover:text-leaf-dark hover:underline">
                 {it.name}
@@ -162,8 +165,12 @@ export async function CatalogView({
             {!scope.brandId && facets.brands.length > 0 && (
               <fieldset className={group}>
                 <legend className={legend}>Marca</legend>
-                <ul className="clear-both space-y-2.5">
-                  {facets.brands.map((b) => (
+                {/* Las 10 marcas con más productos (y las elegidas) a la vista; el resto, plegado. Sin JS: <details> nativo. */}
+                {(() => {
+                  const top = new Set([...facets.brands].sort((a, b) => b.count - a.count).slice(0, 10).map((b) => b.id));
+                  const shown = facets.brands.filter((b) => top.has(b.id) || checked("marca", b.slug));
+                  const rest = facets.brands.filter((b) => !shown.includes(b));
+                  const item = (b: (typeof facets.brands)[number]) => (
                     <li key={b.id}>
                       <label className="flex items-center gap-2.5">
                         <input type="checkbox" name="marca" value={b.slug} defaultChecked={checked("marca", b.slug)} className={box} />
@@ -171,8 +178,22 @@ export async function CatalogView({
                         <span className="rounded-full bg-mist px-2 text-xs text-muted">{b.count}</span>
                       </label>
                     </li>
-                  ))}
-                </ul>
+                  );
+                  return (
+                    <>
+                      <ul className="clear-both space-y-2.5">{shown.map(item)}</ul>
+                      {rest.length > 0 && (
+                        <details className="group/marcas mt-3">
+                          <summary className="inline-flex min-h-10 cursor-pointer list-none items-center gap-1.5 font-semibold text-leaf-dark hover:text-ink [&::-webkit-details-marker]:hidden">
+                            <span className="group-open/marcas:hidden">Ver todas las marcas ({facets.brands.length})</span>
+                            <span className="hidden group-open/marcas:inline">Ver menos marcas</span>
+                          </summary>
+                          <ul className="mt-2 max-h-80 space-y-2.5 overflow-y-auto pr-1">{rest.map(item)}</ul>
+                        </details>
+                      )}
+                    </>
+                  );
+                })()}
               </fieldset>
             )}
 
@@ -374,11 +395,12 @@ export function CatalogTitle({
 export function SubcategoryLinks({ items }: { items: { id: string; slug: string; name: string }[] }) {
   if (!items.length) return null;
   return (
-    <ul className="mt-6 flex flex-wrap gap-2">
+    // En el celular, una sola fila deslizable: once subcategorías en cuatro filas empujaban los productos fuera de la pantalla.
+    <ul className="-mx-4 mt-6 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0">
       {items.map((c) => (
-        <li key={c.id}>
+        <li key={c.id} className="shrink-0">
           {/* Mismo catálogo: las tarjetas se reacomodan (no se anima la página entera). */}
-          <CatalogLink href={`/categoria/${c.slug}`} scroll={false} className="inline-block rounded-full border-[1.5px] border-ink/15 bg-white px-3.5 py-1.5 text-sm font-semibold transition-colors hover:border-ink">
+          <CatalogLink href={`/categoria/${c.slug}`} scroll={false} className="inline-flex min-h-10 items-center whitespace-nowrap rounded-full border-[1.5px] border-ink/15 bg-white px-3.5 py-1.5 text-sm font-semibold transition-colors hover:border-ink">
             {c.name}
           </CatalogLink>
         </li>
