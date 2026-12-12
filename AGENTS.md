@@ -49,6 +49,7 @@ Todo lo que se haga debe servir a este propósito:
    Ninguna oferta queda bajo el 20 %. Los costos reales están en la exportación de la caja (carpeta `/datos/`, fuera de git) y **nunca** se publican ni se suben al repositorio.
 5. **Ante la duda:** si equivocarse sale caro o es difícil de deshacer, se pregunta al dueño antes. Si es menor, se decide y se anota en `docs/BITACORA.md`.
 6. **Pasos chicos y comprobados:** nada está «terminado» sin revisarlo (abrir la página, mirarla en el celular y correr las pruebas y el build si hubo código).
+7. **Estándar de calidad** (dueño, 2026-12-11): todo lo que se entregue tiene que verse y funcionar mejor que las tiendas de referencia del rubro (por ejemplo laoferta.cl). Se usan todas las herramientas disponibles, también otras nuevas si suman, y nada se da por bueno sin mirarlo terminado en pantalla. Vale para Claude, Codex y Antigravity.
 
 ## 5. Taxonomía
 **Categorías** (las únicas válidas; un producto publicado siempre tiene una):

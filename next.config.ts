@@ -11,6 +11,7 @@ const extra = (k: "script" | "connect" | "img") => (ga?.[k] ?? "") + (meta?.[k] 
  * ajenos ni formularios hacia otros sitios.
  * - script-src 'unsafe-inline': Next inyecta scripts en línea (datos de la página) y sin nonce los necesita;
  *   los scripts externos siguen bloqueados. En desarrollo, además eval y websockets (recarga en caliente).
+ * - frame-src: solo el mapa de Google Maps del local (portada), que se carga recién cuando la persona lo pide.
  * - form-action 'self': al implementar una pasarela que reciba el formulario (p. ej. Webpay por POST), agregar su
  *   dominio aquí (docs/PAGOS.md §9). Analytics o píxeles de redes también requieren sumar sus dominios.
  */
@@ -21,6 +22,7 @@ const csp = [
   `img-src 'self' data: blob:${extra("img")}`,
   "font-src 'self'",
   `connect-src 'self'${dev ? " ws: wss:" : ""}${extra("connect")}`,
+  "frame-src https://www.google.com",
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",

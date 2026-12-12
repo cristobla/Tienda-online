@@ -17,6 +17,20 @@ export const listBrandsInUse = cache(() =>
     .orderBy(asc(brands.name)),
 );
 
+/**
+ * Marcas de la portada: las que tienen más productos publicados con foto dentro de las categorías dadas
+ * (la portada pasa `adIds`: las marcas de tabaquería no se muestran, porque no se publicitan).
+ */
+export function listTopBrands(categoryIds: string[], limit: number) {
+  const inScope = sql`p."active" AND p."brand_id" = "brands"."id" AND p."category_id" = ANY(${sql.param(categoryIds)}::uuid[])`;
+  return db
+    .select()
+    .from(brands)
+    .where(and(eq(brands.active, true), sql`EXISTS (SELECT 1 FROM "products" p WHERE ${inScope})`))
+    .orderBy(sql`(SELECT count(*) FROM "products" p WHERE ${inScope} AND EXISTS (SELECT 1 FROM "product_images" i WHERE i."product_id" = p."id")) DESC`, asc(brands.name))
+    .limit(limit);
+}
+
 export async function getBrandBySlug(slug: string): Promise<Brand | null> {
   return (await listBrands()).find((b) => b.slug === slug) ?? null;
 }

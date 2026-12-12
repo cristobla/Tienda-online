@@ -15,7 +15,7 @@ type AttrValue = string | number | boolean;
 
 /** Qué se está mirando: categoría (o todo lo visible), marca y texto buscado. Las facetas se calculan sobre esto. */
 /** `onSale`: solo productos cuya variante mostrada tiene precio anterior mayor (página /ofertas). */
-export type Scope = { categoryIds: string[]; brandId?: string; q?: string; onSale?: boolean };
+export type Scope = { categoryIds: string[]; brandId?: string; q?: string; onSale?: boolean; skus?: string[] };
 /** Lo que el cliente va acotando dentro del alcance. */
 export type Filters = {
   brandIds?: string[];
@@ -75,6 +75,7 @@ function scopeConditions(scope: Scope): SQL[] {
   const c: SQL[] = [sql`p.active`, sql`p.category_id = ANY(${uuids(scope.categoryIds)})`];
   if (scope.brandId) c.push(sql`p.brand_id = ${scope.brandId}`);
   if (scope.onSale) c.push(sql`v.compare_at_price > v.price`);
+  if (scope.skus) c.push(sql`EXISTS (SELECT 1 FROM product_variants sv WHERE sv.product_id = p.id AND sv.active AND sv.sku = ANY(${sql.param(scope.skus)}::text[]))`);
   if (scope.q) {
     const q = scope.q;
     const contains = sql`'%' || f_unaccent(lower(${likeEscape(q)})) || '%'`;

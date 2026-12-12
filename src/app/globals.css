@@ -317,6 +317,21 @@
 }
 
 @layer components {
+  /* Carruseles (héroe y filas de productos): se deslizan con el dedo, la rueda o las flechas, sin barra visible. */
+  .carrusel {
+    scrollbar-width: none;
+  }
+  .carrusel::-webkit-scrollbar {
+    display: none;
+  }
+  /* Plano dibujado del mapa del local (antes de cargar Google Maps): calles blancas sobre agua y una avenida. */
+  .plano {
+    background:
+      linear-gradient(112deg, transparent 46%, rgb(255 255 255 / 0.95) 46% 51%, transparent 51%),
+      repeating-linear-gradient(0deg, transparent 0 3.4rem, rgb(255 255 255 / 0.8) 3.4rem 3.7rem),
+      repeating-linear-gradient(90deg, transparent 0 4.6rem, rgb(255 255 255 / 0.8) 4.6rem 4.9rem),
+      var(--color-agua);
+  }
   /* Vitrina flotante: solo donde cabe en el margen derecho del contenido (max-w-7xl) sin tapar nada. */
   .vitrina {
     display: none;

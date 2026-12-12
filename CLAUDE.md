@@ -45,6 +45,16 @@ Proyecto: e-commerce para Chile (higiene personal, cuidado personal, aseo del ho
   - La búsqueda la hace Codex (`Barak-investigacion/fotos-2/`, cola `Barak-investigacion/cola/cola.sh`, que se detiene si Codex informa límite de uso).
   - El programa `datos/fotos-oficiales.mts` descarga y normaliza; Codex verifica con la imagen; solo se aplica lo que coincide.
 
+## Fase 24 — portada nueva y local real (rama `fase-24-portada`)
+- **Héroe** = `Carousel` (`carrusel.tsx`, cliente): scroll-snap que funciona sin JS; con JS suma flechas, puntos, avance cada 7 s y pausa (mouse, foco, pestaña oculta, «reducir movimiento», toque y botón de pausa).
+  - Cada diapositiva es un afiche (`portada.tsx`, servidor): `Slide` + `Spot` (producto en círculo blanco con su `Fleje`), `Gondola` (tres productos sobre la repisa) o `Letrero` (el local).
+  - Orden: Relámpagos reales (rayo `Rayo`, solo con precio anterior real), `ESTRELLAS` (SKU elegidos por el dueño, en `page.tsx`), Botiquín, Aseo y Retiro en el local.
+- **Resto de la portada:** destacados en `Rail` (fila deslizable), `Coleccion` (cuatro subcategorías con productos en abanico; en el celular, una fila), pasillos 2 × 2 con el total, banda «Quiénes somos» con datos calculados y el mapa, recién llegados (solo con foto) y `listTopBrands(adIds, 18)`.
+- **Fondos:** `Slide` acepta `bg` (imagen de `src/assets/portada/`, generada por Codex sin productos) con un velo del color de la diapositiva (`SCRIMS`): arriba en el celular, a la izquierda en pantallas anchas. Los pasillos llevan su foto de ambiente ya desenfocada (`AISLE_PHOTOS`) bajo un velo `/70`.
+- **Mapa:** `MapaLocal` (`mapa-local.tsx`) es un plano dibujado hasta el clic; recién ahí carga el `iframe` de Google Maps (`frame-src https://www.google.com` en la CSP).
+- `Scope.skus` (catalog/queries): filtra por SKU exacto de una variante activa.
+- La portada nunca muestra la tabaquería: ni sus marcas ni su pasillo.
+
 ## Decisiones visuales a conservar (identidad «la góndola del barrio, impecable», rama `rediseno-visual`)
 - Tokens en `src/app/globals.css` (`@theme`), compartidos con el panel (no renombrar; si cambian valores, revisar el panel): `ink` #102a33 tinta petróleo (texto, franja, pie, banda oscura), `leaf` eucalipto (marca, enlaces, foco), `menta` SOLO para comprar (siempre con texto tinta), fondos de pasillo `agua`/`leaf-soft`/`arena`/`mist`/`paper`, `fleje` amarillo SOLO para el precio, `oferta` rojo SOLO para ofertas/alertas. Una sola sombra (`shadow-lift`, tarjetas al levantar). Sin gradientes violeta ni vidrio.
 - Firma: tarjeta = tramo de góndola (producto sobre su fondo de color, repisa tinta y el `Fleje` colgando de ella; en el DOM el nombre va antes que el precio, `order` solo cambia la vista); categorías raíz = pasillos numerados 01/02/03 (`aisle()` en `shell.tsx`) con cifras caladas que se rellenan al pasar el mouse; ondas de agua (`ondas`) en héroe, títulos de listado, pedido y 404; borde de espuma sobre el pie.

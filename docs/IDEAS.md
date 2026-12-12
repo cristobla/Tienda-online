@@ -15,3 +15,28 @@ Cada idea sirve a la misión (`AGENTS.md` §1) y necesita trabajo de código o u
 | 9 | **«Repetir mi pedido»** desde el comprobante o el correo | Hogares y oficinas (compra recurrente) | Medio | Bajo | — |
 | 10 | **Precio por unidad en packs y pañales** («$140 c/u») | Hogares | Bajo-medio | Bajo (se apoya en el contenido neto) | Contenido neto cargado (Fase 2) |
 | 11 | **Pasillo «Bazar»** para los artículos de Gava que hoy quedan en borrador: pilas Duracell y Panasonic, aromatizantes Air Wick, guateros, hilos, globos y pegamento | Almacenes y hogares (compra de paso) | Medio | Bajo (categoría nueva + publicar) | OK del dueño: ¿entra en la misión «higiene, aseo y accesorios»? |
+| 12 | **Portada editable desde el panel:** elegir los productos estrella, su texto y el orden del carrusel sin tocar código (hoy están fijos en `src/app/(store)/page.tsx`) | Todos; el dueño cambia la portada cada semana con los Relámpagos | Medio | Medio (tabla nueva + página del panel) | — |
+
+## Integraciones posibles (2026-12-11)
+
+Estado: ✅ hecho · 🟡 listo en el código, falta un dato o una cuenta del dueño · ⏳ por hacer.
+
+| Integración | Para qué | Estado |
+|---|---|---|
+| Google Maps en la portada | Que se vea dónde está el local; se carga al tocarlo | ✅ |
+| Perfil de Empresa de Google | Ficha en Maps y en el buscador con número, horario, fotos, reseñas y enlace a la web | ⏳ La crea el dueño (Google la verifica); Antigravity prepara textos y pasos (encargo 06) |
+| Search Console y sitemap | Que Google indexe las 1.300 fichas | 🟡 Necesita la tienda publicada con dominio |
+| Merchant Center (Google Shopping) | Productos con precio en Google, gratis | 🟡 El feed ya existe (`/feed/productos.xml`); falta dominio |
+| Google Analytics 4 | Visitas, ventas y de dónde llegan | 🟡 Falta `GA_ID`; respeta el aviso de cookies |
+| Píxel y catálogo de Meta (Facebook e Instagram) | Publicidad y etiquetas de compra en Instagram | 🟡 Falta `META_PIXEL_ID`; el mismo feed sirve de catálogo |
+| WhatsApp Business | Botón fijo, consultas por producto y catálogo de WhatsApp | 🟡 El botón ya existe; falta el número en `/admin/tienda` |
+| Mercado Pago | Tarjetas y transferencia en línea | 🟡 Espera la validación de la cuenta y el token de prueba |
+| Webpay (Transbank) o Khipu | Otros medios de pago chilenos | ⏳ |
+| Boleta y factura electrónica (SII) | Emitir el documento de cada venta (proveedores como Bsale, OpenFactura o LibreDTE) | ⏳ Elegir proveedor; algunos traen caja y stock |
+| Couriers (Shipit, Envíame, Blue Express, Chilexpress, Starken) | Cotizar el despacho real y emitir etiquetas | ⏳ Hoy las tarifas son fijas por región |
+| PedidosYa, Rappi y Uber Eats | Vender el local por delivery en San Bernardo | ⏳ Cuenta comercial del dueño |
+| Mercado Libre | Otro canal de venta con el mismo catálogo | ⏳ Exige stock real sincronizado (#7) |
+| Correo de marketing (Brevo o Mailchimp) | Boletín con los Relámpagos de la semana | ⏳ Los correos de pedidos ya existen (Resend) |
+| Reseñas de Google | Pedir la reseña al entregar el pedido | 🟡 Falta el enlace «Pedir reseñas» del Perfil de Empresa |
+| Fotos del local | Galería en la portada y en Contacto para que se vea real | ⏳ Las toma el dueño |
+

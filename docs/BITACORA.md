@@ -10,7 +10,7 @@ Plan de 6 fases pedido por el dueño el 2026-12-10 (rama `fase-22-catalogo-y-ofe
 |---|---|---|
 | 0. Fuente única de verdad | ✅ | — |
 | 1. Auditoría | ✅ | Se regenera tras cada corrección (`datos/auditoria.mts`) |
-| 2. Corrección del catálogo | 🟡 | Hecho: textos de todo lo publicado, contenido neto, y fotos revisadas una a una (542 de 1.304 publicados tienen foto; 6 fotos propias bajo el estándar ya reemplazadas). En curso: más fotos por código de barras (Farmacias Pehuén) y versiones más grandes de 130 fotos chicas. Falta: etiquetas comerciales (esperan OK en `IDEAS.md`) y fotos propias o de Gava para lo que no aparezca |
+| 2. Corrección del catálogo | 🟡 | Hecho: textos de todo lo publicado, contenido neto, y fotos revisadas una a una (636 de 1.304 publicados tienen foto; 12 fotos propias bajo el estándar ya reemplazadas). Falta: etiquetas comerciales (esperan OK en `IDEAS.md`) y fotos propias o de Gava para lo que no aparezca |
 | 3. Encargo a Antigravity (precios) | 🟡 | Encargo listo; el dueño lo pega en Antigravity. Falta validar lo que devuelva |
 | 4. Estrategia de ofertas | 🟡 | Borrador con costos reales y calendario de 4 semanas; falta confirmarlo contra la competencia y la tasa real de Mercado Pago |
 | 5. Base de marca | ✅ | Se mantiene Destello Barak; `PRODUCTOS_VIRALES.md` listo |
@@ -24,6 +24,22 @@ Plan de 6 fases pedido por el dueño el 2026-12-10 (rama `fase-22-catalogo-y-ofe
 - Textos legales revisados por un abogado.
 
 ## Decisiones
+
+### 2026-12-11 (noche): portada nueva y el local de San Bernardo (rama `fase-24-portada`)
+- **Dueño:** el local está en **Diego Rivera 3085 H, San Bernardo**. Claude lo cargó en «Datos de la tienda» y activó el retiro gratis (se apaga en `/admin/tienda`). Faltan teléfono o WhatsApp y horario: no se inventan.
+- **Dueño:** la portada debe tener más productos, ofertas que atrapen y textos grandes, al nivel de laoferta.cl o mejor. Ver la regla 7 de `AGENTS.md`.
+- **Claude, fondos de la portada (2026-12-12):** Codex generó 8 fondos sin productos, textos ni personas (`Barak-diseno/portada/`, encargo `encargo-portada.md`). Van en `src/assets/portada/` como WebP: relámpago (ofertas y creatina), espuma de agua (Aseo, que pasa a tono agua oscuro), menta (Botiquín) y kraft con cajas (el local); los 4 de pasillo, reducidos y ya desenfocados, detrás de cada pasillo con un velo de su color. Son dirección de arte, nunca foto de producto (AGENTS.md §4.3).
+- **Dueño (aprobado):** Relámpagos de la semana 1 activos en la demo con `datos/relampagos.mts` (servicio `updateVariant`, auditado): Omo 3 L $3.990 → $3.090, Magistral 500 ml $2.500 → $1.890, Clorinda 1 kg $1.500 → $1.190, Sapolio WC $2.500 → $1.890. El «antes» es el precio vigente que tenían; todos sobre el margen mínimo (cálculo en `/datos/`). Sin fecha de término: se quitan a mano.
+- **Claude, portada:**
+  - Héroe en carrusel de afiches. Van primero los Relámpagos reales (con precio anterior verdadero y el rayo; hoy no hay ninguno). Siguen las dos estrellas que nombró el dueño (creatina Infor Pro Sport y Repelex Forte en spray), el pasillo nuevo de botiquín, el de aseo y el retiro en el local.
+  - El rayo solo acompaña ofertas reales; sin ofertas, las estrellas dicen «Precio Barak».
+  - Debajo: fila de destacados, cuatro colecciones con productos en abanico, los pasillos, una banda «Quiénes somos» con datos reales (productos, pasillos, regiones con despacho, retiro) y el mapa del local, recién llegados (solo con foto) y las 18 marcas con más productos con foto.
+- **Claude:** los 6 destacados anteriores se reemplazaron por 14 productos con foto limpia, con la acción masiva del panel (queda en la auditoría).
+- **Claude, corrección de publicidad:** la portada mostraba el pasillo Tabaquería entre los de Accesorios y sus marcas en «Marcas». Ahora las marcas salen de `listTopBrands(adIds)` y los pasillos filtran por `adIds` (prueba en `tests/storefront.test.ts`).
+- **Claude, mapa:** Google Maps se carga recién cuando la persona toca «Ver el mapa»: Google no recibe nada antes y la página no se pone lenta. Por eso la CSP permite `frame-src https://www.google.com`.
+- **Claude, fotos (tanda 4):** de 139 fotos, 100 aprobadas y aplicadas; 6 reemplazaron fotos propias del local. Hoy 636 de 1.304 publicados tienen foto.
+- **Encargos nuevos para Antigravity:** `06-local-google-y-presencia.md` (ficha de Google del local y presencia local) y `07-precios-productos-estrella.md` (precios de la competencia de 45 productos estrella).
+- **Codex:** fondos de escenario para el héroe y los pasillos, sin productos ni textos; las fotos de producto son siempre las reales.
 
 ### 2026-12-11: fotos por código de barras y limpieza del catálogo
 - **Claude:** las farmacias y perfumerías chilenas que usan Shopify (y Farmacias Pehuén, con Odoo) permiten buscar un producto por su código de barras. `datos/fotos-shopify.mts` toma la foto solo si el código de la variante coincide exacto, y elige la imagen más grande entre las tiendas.

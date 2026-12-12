@@ -2,6 +2,7 @@ import { eq } from "drizzle-orm";
 import { beforeEach, describe, expect, it } from "vitest";
 import { db } from "@/db";
 import * as s from "@/db/schema";
+import { listTopBrands } from "@/modules/brands/queries";
 import { addToCart } from "@/modules/cart";
 import { listProducts, listShowcase } from "@/modules/catalog/queries";
 import { loadCategories } from "@/modules/categories/queries";
@@ -81,6 +82,20 @@ describe("publicidad", () => {
     expect(adIds).toContain(acc!.id);
     expect(adIds).not.toContain(tab!.id);
     expect(adIds).not.toContain(sub!.id);
+  });
+
+  it("portada: las estrellas se buscan por SKU y ni ellas ni las marcas de la tabaquería se publicitan", async () => {
+    const tabaco = await makeVariant(5);
+    const hogar = await makeVariant(5, "7800000000001");
+    const [tab] = await db.insert(s.categories).values({ name: "Tabaquería", slug: "tabaqueria" }).returning();
+    const [encendedor] = await db.insert(s.brands).values({ name: "Encendedor", slug: "encendedor-t" }).returning();
+    const [limpio] = await db.insert(s.brands).values({ name: "Limpio", slug: "limpio-t" }).returning();
+    await db.update(s.products).set({ active: true, categoryId: tab!.id, brandId: encendedor!.id }).where(eq(s.products.id, tabaco.productId));
+    await db.update(s.products).set({ active: true, brandId: limpio!.id }).where(eq(s.products.id, hogar.productId));
+    const { adIds } = await loadCategories();
+    expect((await listTopBrands(adIds, 10)).map((b) => b.name)).toEqual(["Limpio"]);
+    const stars = await listProducts({ categoryIds: adIds, skus: ["7800000000001", tabaco.sku] });
+    expect(stars.items.map((p) => p.sku)).toEqual(["7800000000001"]);
   });
 
   it("la vitrina pone primero las ofertas con foto y stock, y solo se titula Relámpagos si todas lo son", async () => {
