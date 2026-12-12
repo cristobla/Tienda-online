@@ -1,31 +1,33 @@
 import Link from "next/link";
 import { Icon, type IconName } from "@/components/icons";
+import { Carousel, Rail } from "@/components/store/carrusel";
 import { JsonLd } from "@/components/store/json-ld";
-import { Fleje, ProductGrid, ProductImage } from "@/components/store/product-card";
-import { aisle, Destello, SearchBar } from "@/components/store/shell";
+import { MapaLocal } from "@/components/store/mapa-local";
+import { Coleccion, Gondola, heroButton, Letrero, Rayo, Slide, Spot, type Tone } from "@/components/store/portada";
+import { ProductGrid, ProductCard as ProductTile } from "@/components/store/product-card";
+import { aisle, Destello } from "@/components/store/shell";
 import { env } from "@/lib/env";
 import { formatPhone, mapsLink, pickupAvailable, socialLinks, storeAddressLine, whatsappUrl } from "@/lib/site";
-import { listBrandsInUse } from "@/modules/brands/queries";
-import { listProducts, type ProductCard } from "@/modules/catalog/queries";
-import { loadCategories } from "@/modules/categories/queries";
+import { listTopBrands } from "@/modules/brands/queries";
+import { discountPercent } from "@/modules/catalog/pricing";
+import { listProducts } from "@/modules/catalog/queries";
+import { type CategoryNode, loadCategories, pathTo, subtreeIds } from "@/modules/categories/queries";
 import { getSettings } from "@/modules/settings";
+import { listShippingRates } from "@/modules/shipping";
 
 // Fondo de cada pasillo (categoría raíz) según su orden en el panel.
-const AISLE_TINTS = ["bg-agua", "bg-leaf-soft", "bg-arena"];
+const AISLE_TINTS = ["bg-agua", "bg-leaf-soft", "bg-arena", "bg-mist"];
 
-const BENEFITS: { icon: IconName; title: string; text: string }[] = [
-  { icon: "shield", title: "Compra segura", text: "Pago con medios chilenos reconocidos." },
-  { icon: "truck", title: "Despacho a todo Chile", text: "Costo y plazo según tu comuna, antes de pagar." },
-  { icon: "grid", title: "Todo en un lugar", text: "Higiene, aseo y accesorios en un solo pedido." },
-  { icon: "chat", title: "Atención cercana", text: "Te ayudamos con tu pedido antes y después." },
+// Productos estrella del héroe, elegidos por el dueño (2026-12-11). Van después de los Relámpagos reales, si los hay;
+// si uno deja de estar publicado, sin stock o sin foto, su diapositiva no aparece. Los textos solo dicen lo del envase.
+const ESTRELLAS: { sku: string; tone: Tone; kicker: string; title: string; sub: string; text: string }[] = [
+  { sku: "7804918453247", tone: "ink", kicker: "Precio Barak", title: "Creatina", sub: "Infor Pro Sport · 300 g", text: "Monohidrato micronizada en pote de 300 g, a precio de distribuidora." },
+  { sku: "7800038046307", tone: "barak", kicker: "Temporada de verano", title: "Repelente", sub: "Repelex Forte en spray", text: "Spray de 165 ml para el patio, el parque o las vacaciones." },
 ];
 
-// Cómo se compra: solo lo que la tienda ya hace (precio por litro o kilo, despacho por comuna, avisos por correo).
-const STEPS = [
-  { title: "Elige tus productos", text: "Compara por formato y por precio por litro o kilo antes de agregarlos al carrito." },
-  { title: "Ingresa tu comuna", text: "Ves el costo del despacho antes de pagar, junto al total con IVA incluido." },
-  { title: "Paga y listo", text: "Te avisamos por correo cuando confirmemos el pago y cuando despachemos tu pedido." },
-];
+// Colecciones de la portada: subcategorías de pasillos distintos con buenas fotos (el título es su nombre real).
+const COLECCIONES = ["bebe", "cuidado-capilar", "suplementos-y-vitaminas", "limpiadores"];
+const COLLECTION_TINTS = ["bg-agua", "bg-arena", "bg-leaf-soft", "bg-mist"];
 
 function SectionTitle({ id, kicker, title, href, link }: { id: string; kicker: string; title: string; href?: string; link?: string }) {
   return (
@@ -48,42 +50,184 @@ function SectionTitle({ id, kicker, title, href, link }: { id: string; kicker: s
   );
 }
 
-/** Producto destacado real como vitrina del héroe (no hay imágenes de campaña): en una "gota", con su fleje. */
-function Spotlight({ p }: { p: ProductCard }) {
-  return (
-    <Link href={`/producto/${p.slug}`} className="group relative mx-auto block w-full max-w-[27rem] animate-rise [animation-delay:200ms]">
-      <span className="etiqueta absolute right-3 top-3 z-10 rounded-full bg-white px-3 py-1.5 text-leaf-dark ring-1 ring-line sm:right-6 sm:top-6">Producto destacado</span>
-      <div className="relative aspect-square overflow-hidden rounded-full ring-1 ring-ink/10">
-        <div className="absolute inset-0 transition-[scale] duration-700 ease-out group-hover:scale-[1.04]">
-          <ProductImage url={p.imageUrl} alt="" brand={p.brandName} label={p.variantName} sizes="(min-width: 1024px) 27rem, 90vw" priority />
-        </div>
-      </div>
-      <div className="absolute bottom-16 left-0 w-40 -rotate-3 transition-transform duration-500 ease-spring group-hover:rotate-0 sm:-left-4 sm:w-48">
-        <Fleje v={p} from={p.maxPrice > p.price} muted={!p.inStock} />
-      </div>
-      {/* Destellos de la marca alrededor del producto (decorativos; se apagan con «reducir movimiento»). */}
-      <Destello className="absolute left-[8%] top-[12%] size-7 animate-destello text-white" />
-      <Destello className="absolute bottom-[34%] right-[4%] size-5 animate-destello text-menta [animation-delay:1.1s]" />
-      <p className="mt-5 text-center">
-        {p.brandName && <span className="etiqueta block text-white/80">{p.brandName}</span>}
-        <span className="mt-1 block text-lg font-bold leading-snug transition-colors group-hover:text-menta">{p.name}</span>
-      </p>
-    </Link>
-  );
-}
+const arrow = <Icon name="arrow" className="size-4" />;
 
 export default async function Home() {
-  const { nav: roots, adIds } = await loadCategories();
+  const { nav: roots, adIds, bySlug, parentOf } = await loadCategories();
+  const ads = new Set(adIds);
+  // Solo lo que se puede publicitar (la tabaquería nunca aparece en la portada).
+  const inAds = (n: CategoryNode) => subtreeIds(n).filter((id) => ads.has(id));
   const scope = { categoryIds: adIds };
-  const [featured, latest, brands, st, sale] = await Promise.all([
-    listProducts(scope, { featured: true }, { pageSize: 8 }),
-    listProducts(scope, { inStock: true }, { sort: "nuevos", pageSize: 4 }),
-    listBrandsInUse(),
+  const collections = COLECCIONES.map((slug) => bySlug.get(slug)).filter((n): n is CategoryNode => !!n && inAds(n).length > 0);
+  const starSkus = ESTRELLAS.map((e) => e.sku);
+
+  const [featured, latest, brands, st, sale, stars, rates, aisles, cols] = await Promise.all([
+    listProducts(scope, { featured: true }, { pageSize: 14 }),
+    listProducts(scope, { inStock: true }, { sort: "nuevos", pageSize: 30 }),
+    listTopBrands(adIds, 18),
     getSettings(),
-    listProducts({ ...scope, onSale: true }, { inStock: true }, { pageSize: 4 }),
+    listProducts({ ...scope, onSale: true }, { inStock: true }, { pageSize: 8 }),
+    listProducts({ ...scope, skus: starSkus }, { inStock: true }, { pageSize: starSkus.length }),
+    listShippingRates(),
+    Promise.all(roots.map((r) => listProducts({ categoryIds: inAds(r) }, {}, { pageSize: 8 }))),
+    Promise.all(collections.map((c) => listProducts({ categoryIds: inAds(c) }, {}, { pageSize: 3 }))),
   ]);
-  const spotlight = featured.items[0];
+
   const place = storeAddressLine(st);
+  const pickup = pickupAvailable(st);
+  const rootIndex = (slug: string) => roots.findIndex((r) => r.slug === slug);
+  // Góndolas del héroe: productos con foto que no sean ya una estrella (no repetir el mismo producto en dos diapositivas).
+  const shelf = (i: number) => (i < 0 ? [] : aisles[i]!.items.filter((p) => p.imageUrl && !starSkus.includes(p.sku)).slice(0, 3));
+
+  // Héroe: primero los Relámpagos reales, luego las estrellas, el pasillo nuevo, el de aseo y el local.
+  const slides: { title: string; render: (first: boolean) => React.ReactNode }[] = [];
+  for (const p of sale.items.filter((x) => x.imageUrl).slice(0, 3))
+    slides.push({
+      title: `Relámpago: ${p.name}`,
+      render: (first) => (
+        <Slide
+          offer
+          first={first}
+          tone="ink"
+          kicker={
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-oferta px-3 py-1 text-white">
+              <Rayo className="size-3.5" />
+              Relámpago
+            </span>
+          }
+          title={`−${discountPercent(p)} %`}
+          sub={p.name}
+          text="Precio rebajado mientras dure el stock."
+          actions={
+            <Link href={`/producto/${p.slug}`} className={heroButton("ink")}>
+              Ver la oferta {arrow}
+            </Link>
+          }
+          visual={<Spot p={p} priority={first} />}
+        />
+      ),
+    });
+  for (const e of ESTRELLAS) {
+    const p = stars.items.find((x) => x.sku === e.sku);
+    if (p?.imageUrl)
+      slides.push({
+        title: `${e.title}: ${e.sub}`,
+        render: (first) => (
+          <Slide
+            first={first}
+            tone={e.tone}
+            kicker={
+              <>
+                <Destello className="size-3.5" />
+                {e.kicker}
+              </>
+            }
+            title={e.title}
+            sub={e.sub}
+            text={e.text}
+            actions={
+              <Link href={`/producto/${p.slug}`} className={heroButton(e.tone)}>
+                Ver producto {arrow}
+              </Link>
+            }
+            visual={<Spot p={p} priority={first} />}
+          />
+        ),
+      });
+  }
+  const bi = rootIndex("botiquin-y-bienestar");
+  if (shelf(bi).length === 3)
+    slides.push({
+      title: "Botiquín y bienestar",
+      render: (first) => (
+        <Slide
+          first={first}
+          tone="hoja"
+          kicker={`Pasillo ${aisle(bi)} · nuevo`}
+          title="Botiquín"
+          sub="y bienestar"
+          text={`Primeros auxilios, insumos médicos, salud sexual, suplementos y línea natural: ${aisles[bi]!.total.toLocaleString("es-CL")} productos.`}
+          actions={
+            <Link href={`/categoria/${roots[bi]!.slug}`} className={heroButton("hoja")}>
+              Ver el pasillo {arrow}
+            </Link>
+          }
+          visual={<Gondola products={shelf(bi)} priority={first} />}
+        />
+      ),
+    });
+  const ai = rootIndex("aseo-del-hogar");
+  if (shelf(ai).length === 3)
+    slides.push({
+      title: "Aseo del hogar",
+      render: (first) => (
+        <Slide
+          first={first}
+          tone="agua"
+          kicker={`Pasillo ${aisle(ai)}`}
+          title="Aseo"
+          sub="del hogar"
+          text="Lavalozas, cloro, limpiadores y detergentes, con el precio por litro o kilo a la vista."
+          actions={
+            <Link href={`/categoria/${roots[ai]!.slug}`} className={heroButton("agua")}>
+              Ver el pasillo {arrow}
+            </Link>
+          }
+          visual={<Gondola products={shelf(ai)} priority={first} />}
+        />
+      ),
+    });
+  if (place && st.storeAddress)
+    slides.push({
+      title: pickup ? "Retiro gratis en el local" : "Nuestro local",
+      render: (first) => (
+        <Slide
+          first={first}
+          tone="arena"
+          kicker={pickup ? "Compra en línea" : "Nuestro local"}
+          title={pickup ? "Retiro gratis" : "Visítanos"}
+          sub={st.storeCommune ? `en ${st.storeCommune}` : undefined}
+          text={pickup ? `Elige «Retiro en el local» al pagar y pasa a buscar tu pedido a ${st.storeAddress}.` : `Te esperamos en ${place}.`}
+          actions={
+            <>
+              <a href={mapsLink(st)!} target="_blank" rel="noopener" className={heroButton("arena")}>
+                <Icon name="pin" className="size-4" />
+                Cómo llegar
+              </a>
+              {/* En el celular sobra (todo el sitio es el catálogo) y obligaba a dos filas de botones. */}
+              <Link href="/productos" className={`${heroButton("arena", false)} max-sm:hidden`}>
+                Ver el catálogo
+              </Link>
+            </>
+          }
+          visual={<Letrero address={st.storeAddress!} place={[st.storeCommune, st.storeRegion].filter(Boolean).join(" · ")} />}
+        />
+      ),
+    });
+
+  const regions = rates.filter((r) => r.cost != null).length;
+  const benefits: { icon: IconName; title: string; text: string }[] = [
+    pickup
+      ? { icon: "store", title: "Retiro gratis", text: `En nuestro local${st.storeCommune ? ` de ${st.storeCommune}` : ""}.` }
+      : { icon: "chat", title: "Atención cercana", text: "Te ayudamos con tu pedido antes y después." },
+    { icon: "truck", title: regions > 0 && regions === rates.length ? "Despacho a todo Chile" : "Despacho a domicilio", text: "Costo y plazo según tu comuna, antes de pagar." },
+    { icon: "tag", title: "Precio por litro o kilo", text: "Compara formatos y elige el que te conviene." },
+    { icon: "shield", title: "Compra segura", text: "Pago con medios chilenos reconocidos." },
+  ];
+  const total = aisles.reduce((n, a) => n + a.total, 0);
+  const facts = [
+    { value: total.toLocaleString("es-CL"), label: "productos en la tienda" },
+    { value: String(roots.length), label: roots.length === 1 ? "pasillo" : "pasillos" },
+    regions > 0 && { value: String(regions), label: regions === 1 ? "región con despacho" : "regiones con despacho" },
+    pickup && { value: "Gratis", label: "retiro en el local" },
+  ].filter((f): f is { value: string; label: string } => !!f);
+  const latestWithPhoto = latest.items.filter((p) => p.imageUrl).slice(0, 12);
+  const collectionKicker = (c: CategoryNode) => {
+    const root = pathTo(c, parentOf)[0]!; // pathTo siempre incluye la categoría misma
+    const i = roots.findIndex((r) => r.id === root.id);
+    return i >= 0 ? `Pasillo ${aisle(i)} · ${root.name}` : root.name;
+  };
+
   // Para buscadores: la tienda (con sus redes, cuando existan), el local físico (si hay dirección) y el buscador interno.
   // El local usa los mismos nombre, dirección y teléfono que la ficha de Google Maps (deben coincidir).
   const siteLd = [
@@ -127,41 +271,20 @@ export default async function Home() {
   return (
     <>
       <JsonLd data={siteLd} />
-      {/* Franja agua de Barak (Destello Barak): texto blanco (4,9:1) y ondas claras. */}
-      <section className="bleed relative -mt-8 overflow-hidden bg-barak text-white [&_:focus-visible]:outline-menta">
-        <div aria-hidden className="ondas absolute inset-0 [--ondas-color:rgb(255_255_255/0.16)] [--ondas-x:80%] [--ondas-y:42%]" />
-        <div className="relative mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 py-12 sm:py-16 lg:grid-cols-[1.15fr_1fr] lg:py-20">
-          <div>
-            <p className="etiqueta animate-rise text-white/90">Precio de distribuidora · cariño de barrio</p>
-            <h1 className="rotulo mt-5 animate-rise text-hero [animation-delay:90ms]">
-              ¿Qué te falta <span className="text-menta">en casa?</span>
-            </h1>
-            <p className="mt-6 max-w-xl animate-rise text-lg text-white/90 [animation-delay:180ms]">
-              Higiene personal, aseo del hogar y limpieza a precio claro: compara por formato y precio por litro o kilo antes de elegir.
-            </p>
-            <div className="mt-8 max-w-xl animate-rise [animation-delay:270ms]">
-              <SearchBar id="buscar-inicio" placeholder="Lavalozas, shampoo, papel higiénico…" large />
-            </div>
-            <ul aria-label="Pasillos" className="mt-5 flex animate-rise flex-wrap gap-2 [animation-delay:360ms]">
-              {roots.map((c, i) => (
-                <li key={c.id}>
-                  <Link href={`/categoria/${c.slug}`} className="inline-flex min-h-11 items-center gap-2 rounded-full border-[1.5px] border-white bg-white px-4 py-2 text-sm font-semibold text-ink transition-colors hover:border-menta hover:bg-menta">
-                    <span aria-hidden className="etiqueta text-[0.6rem] text-leaf">
-                      {aisle(i)}
-                    </span>
-                    {c.name}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-          {spotlight && <Spotlight p={spotlight} />}
+      <h1 className="sr-only">{st.name}: precio de distribuidora, cariño de barrio</h1>
+
+      {/* Héroe a todo el ancho (sin el relleno de `bleed`: cada diapositiva centra su propio contenido). */}
+      {slides.length > 0 && (
+        <div className="-mt-8 mx-[calc(50%-50cqw)]">
+          <Carousel label="Ofertas y novedades de la tienda" titles={slides.map((s) => s.title)}>
+            {slides.map((s, i) => s.render(i === 0))}
+          </Carousel>
         </div>
-      </section>
+      )}
 
       <section aria-label="Beneficios" className="bleed border-b border-line bg-white">
         <ul className="mx-auto grid max-w-7xl grid-cols-2 gap-x-4 lg:grid-cols-4 lg:gap-x-0 lg:divide-x lg:divide-line">
-          {BENEFITS.map((b) => (
+          {benefits.map((b) => (
             <li key={b.title} className="flex flex-col gap-2.5 py-5 sm:flex-row sm:items-start sm:gap-3.5 lg:px-6 lg:first:pl-0">
               <span className="grid size-11 shrink-0 place-items-center rounded-full bg-menta/25 text-leaf-dark">
                 <Icon name={b.icon} />
@@ -175,23 +298,63 @@ export default async function Home() {
         </ul>
       </section>
 
+      {sale.items.length > 0 && (
+        <section aria-labelledby="ofertas" className="mt-16 sm:mt-20">
+          <SectionTitle id="ofertas" kicker="Ofertas mientras dure el stock" title="Relámpagos" href="/ofertas" link={sale.total > 4 ? `Ver los ${sale.total} relámpagos` : "Ver relámpagos"} />
+          <ProductGrid products={sale.items.slice(0, 4)} wide />
+        </section>
+      )}
+
+      {featured.items.length > 0 && (
+        <section aria-labelledby="destacados" className="mt-16 sm:mt-20">
+          <SectionTitle id="destacados" kicker="Elegidos por la tienda" title="Destacados" href="/productos" link="Ver todo el catálogo" />
+          <Rail label="Productos destacados">
+            {featured.items.map((p, i) => (
+              <ProductTile key={p.id} p={p} index={i} />
+            ))}
+          </Rail>
+        </section>
+      )}
+
+      {cols.some((c) => c.total > 0) && (
+        <section aria-labelledby="colecciones" className="mt-20 sm:mt-24">
+          <SectionTitle id="colecciones" kicker="Busca por categoría" title="¿Qué necesitas hoy?" />
+          {/* En el celular, una fila que se desliza (cuatro letreros apilados eran una pared); desde sm, grilla. */}
+          <ul className="carrusel -mx-4 grid snap-x snap-mandatory scroll-px-4 auto-cols-[82%] grid-flow-col gap-3 overflow-x-auto px-4 pb-2 sm:mx-0 sm:grid-flow-row sm:grid-cols-2 sm:gap-4 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-4 [&>li]:snap-start">
+            {collections.map(
+              (c, i) =>
+                cols[i]!.total > 0 && (
+                  <Coleccion
+                    key={c.id}
+                    href={`/categoria/${c.slug}`}
+                    kicker={collectionKicker(c)}
+                    title={c.name}
+                    total={cols[i]!.total}
+                    products={cols[i]!.items}
+                    tint={COLLECTION_TINTS[i % COLLECTION_TINTS.length]!}
+                  />
+                ),
+            )}
+          </ul>
+        </section>
+      )}
+
       {roots.length > 0 && (
-        <section aria-labelledby="pasillos" className="mt-16 sm:mt-20">
+        <section aria-labelledby="pasillos" className="mt-20 sm:mt-24">
           <SectionTitle id="pasillos" kicker="Recorre la tienda" title="Elige tu pasillo" href="/productos" link="Ver todo el catálogo" />
           <ul className="grid grid-cols-1 gap-4 md:grid-cols-2">
             {roots.map((c, i) => (
-              <li
-                key={c.id}
-                className={`revelar group relative flex min-h-64 flex-col overflow-hidden rounded-[1.75rem] p-6 sm:p-8 ${AISLE_TINTS[i % AISLE_TINTS.length]} ${i === 0 ? "md:row-span-2 md:min-h-[30rem]" : ""}`}
-              >
-                <span aria-hidden className={`rotulo calado leading-[0.8] text-ink/80 group-hover:relleno ${i === 0 ? "text-[clamp(6rem,14vw,11rem)]" : "text-[clamp(5rem,10vw,7.5rem)]"}`}>
+              <li key={c.id} className={`revelar group relative isolate flex min-h-[16rem] flex-col overflow-hidden rounded-[1.75rem] p-6 sm:min-h-[22rem] sm:p-8 ${AISLE_TINTS[i % AISLE_TINTS.length]}`}>
+                <span aria-hidden className="rotulo calado text-[clamp(5rem,10vw,7.5rem)] leading-[0.8] text-ink/80 group-hover:relleno">
                   {aisle(i)}
                 </span>
                 <span aria-hidden className="absolute right-6 top-6 grid size-12 place-items-center rounded-full bg-ink text-white transition-transform duration-500 ease-spring group-hover:-rotate-45 sm:right-8 sm:top-8">
                   <Icon name="arrow" />
                 </span>
                 <div className="mt-auto pt-8">
-                  <p className="etiqueta text-ink/75">Pasillo {aisle(i)}</p>
+                  <p className="etiqueta text-ink/75">
+                    Pasillo {aisle(i)} · {aisles[i]!.total.toLocaleString("es-CL")} productos
+                  </p>
                   <h3 className="rotulo mt-2 text-title">
                     {/* Enlace estirado: todo el letrero lleva a la categoría; las subcategorías van encima (z-10). */}
                     <Link href={`/categoria/${c.slug}`} className="after:absolute after:inset-0 after:content-['']">
@@ -200,13 +363,15 @@ export default async function Home() {
                   </h3>
                   {c.children.length > 0 && (
                     <ul className="relative z-10 mt-5 flex flex-wrap gap-2">
-                      {c.children.map((sub) => (
-                        <li key={sub.id}>
-                          <Link href={`/categoria/${sub.slug}`} className="inline-flex min-h-10 items-center rounded-full bg-white/75 px-3.5 py-1.5 text-sm font-medium transition-colors hover:bg-ink hover:text-white">
-                            {sub.name}
-                          </Link>
-                        </li>
-                      ))}
+                      {c.children
+                        .filter((sub) => ads.has(sub.id))
+                        .map((sub) => (
+                          <li key={sub.id}>
+                            <Link href={`/categoria/${sub.slug}`} className="inline-flex min-h-10 items-center rounded-full bg-white/75 px-3.5 py-1.5 text-sm font-medium transition-colors hover:bg-ink hover:text-white">
+                              {sub.name}
+                            </Link>
+                          </li>
+                        ))}
                     </ul>
                   )}
                 </div>
@@ -216,50 +381,73 @@ export default async function Home() {
         </section>
       )}
 
-      {sale.items.length > 0 && (
-        <section aria-labelledby="ofertas" className="mt-20 sm:mt-24">
-          <SectionTitle id="ofertas" kicker="Ofertas mientras dure el stock" title="Relámpagos" href="/ofertas" link={sale.total > 4 ? `Ver los ${sale.total} relámpagos` : "Ver relámpagos"} />
-          <ProductGrid products={sale.items} wide />
-        </section>
-      )}
-
-      {featured.items.length > 0 && (
-        <section aria-labelledby="destacados" className="mt-20 sm:mt-24">
-          <SectionTitle id="destacados" kicker="Elegidos por la tienda" title="Destacados" href="/productos" link="Ver todos los productos" />
-          <ProductGrid products={featured.items} wide />
-        </section>
-      )}
-
-      <section aria-labelledby="como-comprar" className="bleed mt-20 bg-ink py-16 text-white sm:mt-24 sm:py-20 [&_:focus-visible]:outline-menta">
-        <div className="mx-auto max-w-7xl">
-          <p className="etiqueta text-menta">Así de simple</p>
-          <h2 id="como-comprar" className="rotulo mt-2 max-w-2xl text-display">
-            Tres pasos, <span className="calado text-menta">todo a la vista.</span>
-          </h2>
-          <ol className="mt-12 grid gap-10 md:grid-cols-3 md:gap-8">
-            {STEPS.map((s, i) => (
-              <li key={s.title} className="revelar border-t border-white/20 pt-6">
-                <span aria-hidden className="rotulo block text-6xl leading-none text-menta">
-                  {aisle(i)}
-                </span>
-                <h3 className="mt-4 text-xl font-bold">{s.title}</h3>
-                <p className="mt-2 max-w-sm text-white/75">{s.text}</p>
-              </li>
-            ))}
-          </ol>
+      {/* Quiénes somos y el local: que se note que detrás hay una tienda de verdad. */}
+      <section aria-labelledby="nosotros" className="bleed mt-20 bg-ink py-16 text-white sm:mt-24 sm:py-20 [&_:focus-visible]:outline-menta">
+        <div className={`mx-auto grid max-w-7xl items-center gap-12 ${place ? "lg:grid-cols-[1.05fr_1fr]" : ""}`}>
+          <div>
+            <p className="etiqueta text-menta">Quiénes somos</p>
+            <h2 id="nosotros" className="rotulo mt-2 max-w-2xl text-display">
+              Una distribuidora de barrio, <span className="calado text-menta">también en línea.</span>
+            </h2>
+            <p className="mt-5 max-w-xl text-lg text-white/80">
+              Somos {st.name}
+              {st.storeCommune ? `, con local en ${st.storeCommune}` : ""}. Vendemos higiene personal, aseo del hogar, accesorios y botiquín a precio de distribuidora, con el precio
+              por litro o kilo a la vista para que compares formatos.
+            </p>
+            <dl className="mt-10 grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-4">
+              {facts.map((f) => (
+                <div key={f.label} className="flex flex-col-reverse border-t border-white/20 pt-4">
+                  <dt className="mt-1.5 text-sm text-white/70">{f.label}</dt>
+                  <dd className="rotulo text-4xl leading-none text-white sm:text-5xl">{f.value}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+          {place && (
+            <div className="overflow-hidden rounded-[1.75rem] bg-white text-ink">
+              <div className="relative aspect-[4/3] sm:aspect-[16/10]">
+                <MapaLocal query={`${place}, Chile`} title={`Mapa: ${st.name}, ${place}`} />
+              </div>
+              <div className="flex flex-wrap items-center justify-between gap-4 p-6">
+                <div>
+                  <p className="etiqueta text-leaf-dark">{pickup ? "Retiro gratis en el local" : "Visítanos"}</p>
+                  <p className="mt-1.5 flex items-start gap-2 text-lg font-semibold">
+                    <Icon name="pin" className="mt-1 size-5 shrink-0 text-leaf-dark" />
+                    {place}
+                  </p>
+                  {st.hours && <p className="mt-1 pl-7 text-muted">{st.hours}</p>}
+                </div>
+                <div className="flex flex-wrap gap-3">
+                  <a href={mapsLink(st)!} target="_blank" rel="noopener" className="btn-ink px-5 py-3">
+                    Cómo llegar {arrow}
+                  </a>
+                  {st.whatsapp && (
+                    <a href={whatsappUrl(st.whatsapp)} target="_blank" rel="noopener" className="btn-line px-5 py-3">
+                      <Icon name="chat" />
+                      {formatPhone(st.whatsapp)}
+                    </a>
+                  )}
+                </div>
+              </div>
+            </div>
+          )}
         </div>
       </section>
 
-      {latest.items.length > 0 && (
+      {latestWithPhoto.length >= 4 && (
         <section aria-labelledby="nuevos" className="mt-20 sm:mt-24">
           <SectionTitle id="nuevos" kicker="Lo último en la góndola" title="Recién llegados" href="/productos?orden=nuevos" link="Ver más nuevos" />
-          <ProductGrid products={latest.items} wide />
+          <Rail label="Productos recién llegados">
+            {latestWithPhoto.map((p, i) => (
+              <ProductTile key={p.id} p={p} index={i} />
+            ))}
+          </Rail>
         </section>
       )}
 
       {brands.length > 0 && (
         <section aria-labelledby="marcas" className="mt-20 sm:mt-24">
-          <SectionTitle id="marcas" kicker="Encuentra tu marca" title="Marcas" />
+          <SectionTitle id="marcas" kicker="Encuentra tu marca" title="Marcas" href="/productos" link="Ver todas en el catálogo" />
           <ul className="revelar flex flex-wrap gap-3">
             {brands.map((b) => (
               <li key={b.id}>
@@ -272,38 +460,6 @@ export default async function Home() {
               </li>
             ))}
           </ul>
-        </section>
-      )}
-
-      {place && (
-        <section aria-labelledby="local" className="relative mt-20 overflow-hidden rounded-[1.75rem] bg-leaf-soft px-6 py-10 sm:mt-24 sm:px-10 sm:py-12">
-          <div aria-hidden className="ondas absolute inset-0 [--ondas-x:90%] [--ondas-y:50%]" />
-          <div className="relative grid items-center gap-8 md:grid-cols-[1fr_auto]">
-            <div>
-              <p className="etiqueta text-leaf-dark">{pickupAvailable(st) ? "Compra online, retira gratis" : "También en persona"}</p>
-              <h2 id="local" className="rotulo mt-2 text-display">
-                Visítanos en <span className="calado text-leaf-dark">nuestro local.</span>
-              </h2>
-              <p className="mt-4 flex items-start gap-2 text-lg font-semibold">
-                <Icon name="pin" className="mt-1 size-5 shrink-0 text-leaf-dark" />
-                {place}
-              </p>
-              {st.hours && <p className="mt-1 pl-7 text-muted">{st.hours}</p>}
-              {pickupAvailable(st) && <p className="mt-3 max-w-xl pl-7 text-sm">Elige «Retiro en el local» al finalizar tu compra: sin costo de despacho y te avisamos cuando esté listo.</p>}
-            </div>
-            <div className="flex flex-wrap gap-3 md:flex-col">
-              <a href={mapsLink(st)!} target="_blank" rel="noopener" className="btn-ink px-6 py-3">
-                <Icon name="pin" />
-                Cómo llegar
-              </a>
-              {st.whatsapp && (
-                <a href={whatsappUrl(st.whatsapp)} target="_blank" rel="noopener" className="btn-line px-6 py-3">
-                  <Icon name="chat" />
-                  {formatPhone(st.whatsapp)}
-                </a>
-              )}
-            </div>
-          </div>
         </section>
       )}
     </>

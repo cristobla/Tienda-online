@@ -16,6 +16,7 @@ Con tu investigación vamos a:
 - **Precio de venta al público en Chile, en pesos con IVA incluido** (el que paga el cliente final). Si la tienda muestra precio de oferta y precio normal, anota los dos.
 - **Solo fuentes públicas:** no crees cuentas, no inicies sesión, no completes formularios ni contactes a nadie.
 - **No escribas ni modifiques nada fuera de la carpeta de resultados** indicada abajo.
+- **Estándar de calidad (regla del dueño para todos los agentes):** lo que entregues tiene que servir para quedar mejor que las tiendas de referencia del rubro (por ejemplo laoferta.cl). Usa todas las herramientas que tengas y revisa tu entrega completa antes de darla por terminada.
 
 ## 3. Tarea A: precios de la competencia (los productos de la sección 6)
 Para cada producto, busca su precio en **al menos 3 competidores chilenos** distintos. Prioriza este orden:
