@@ -6,6 +6,7 @@ import type { ProductCard as Card } from "@/modules/catalog/queries";
 import { formatCLP } from "@/modules/chile";
 import { AddToCartForm } from "./cart-forms";
 import { CardTransition } from "./catalog-motion";
+import { CuentaRegresiva } from "./cuenta-regresiva";
 
 /**
  * Precio como fleje de góndola: amarillo, cifra condensada y precio por unidad de medida abajo.
@@ -67,7 +68,7 @@ export function ProductImage({
       // isolate: el multiply se calcula siempre contra el color del producto, aunque la tarjeta se esté animando.
       <div className={`absolute inset-0 isolate ${tint}`}>
         {/* multiply: el fondo blanco de las fotos de proveedor se funde con el color del producto. */}
-        <Image src={url} alt={alt} fill priority={priority} sizes={sizes} className={`object-contain mix-blend-multiply ${large ? "p-8" : thumb ? "p-1.5" : "p-4"}`} />
+        <Image src={url} alt={alt} fill priority={priority} sizes={sizes} className={`object-contain mix-blend-multiply ${large ? "p-4 sm:p-6" : thumb ? "p-1" : "p-2"}`} />
       </div>
     );
   // Miniaturas (carrito, tablas): solo el ícono.
@@ -189,6 +190,7 @@ export function ProductCard({ p, index = 0, staggered = true }: { p: Card; index
           <p className="mt-2">
             <StockBadge available={p.inStock} />
           </p>
+          {off && p.inStock && p.saleEndsAt && <CuentaRegresiva end={p.saleEndsAt} className="mt-1.5 text-xs text-oferta" />}
         </div>
 
         {/* La repisa va sobre el fleje (z-1): el fleje queda "metido" en el borde de la góndola. */}

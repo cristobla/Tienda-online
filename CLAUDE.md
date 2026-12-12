@@ -55,6 +55,13 @@ Proyecto: e-commerce para Chile (higiene personal, cuidado personal, aseo del ho
 - `Scope.skus` (catalog/queries): filtra por SKU exacto de una variante activa.
 - La portada nunca muestra la tabaquería: ni sus marcas ni su pasillo.
 
+## Fase 25 — Relámpagos con término y panel más intuitivo (rama `fase-25-relampagos`)
+- Migración `0013_fin_de_relampagos`: `product_variants.sale_ends_at` + CHECK `variants_sale_end_needs_offer` (sin precio anterior no hay término). `updateVariant` y la importación lo borran al quitar la oferta.
+- `src/modules/catalog/flash.ts`: `startFlashSale` (SKU o código de barras; el «antes» = precio normal real, también al relanzar), `endFlashSale`, `endExpiredSales` (tarea de cada minuto y `npm run jobs`; auditado como `variant.flash_expire` con usuario nulo), `listFlashSales`. Panel `/admin/relampagos` (`catalog:write`): activar con duración 24 h/48 h/3 días/7 días/sin término, terminar, afiche.
+- `CuentaRegresiva` (cliente): sin JS muestra la fecha; luego cuenta por segundos. En el héroe, tarjetas y ficha, solo con término real.
+- Portada: letreros de colección con color de marca (agua, kraft, tinta, agua clara), fleje «Desde» con el precio más bajo con stock y productos más grandes; menos relleno alrededor de las fotos en tarjetas y héroe.
+- Panel (auditoría 2026-12-12): «Duplicar» producto (borrador oculto, sin stock, sin fotos, SKU `-COPIA`); si el producto tuvo stock o ventas la ficha ofrece «Ocultar de la tienda» en vez de un «Eliminar» que fallaba; producto nuevo nace oculto; sin botón de afiche en tabaquería; `onRequestError` ignora cargas cortadas por el navegador. Pruebas: `tests/flash.test.ts`.
+
 ## Decisiones visuales a conservar (identidad «la góndola del barrio, impecable», rama `rediseno-visual`)
 - Tokens en `src/app/globals.css` (`@theme`), compartidos con el panel (no renombrar; si cambian valores, revisar el panel): `ink` #102a33 tinta petróleo (texto, franja, pie, banda oscura), `leaf` eucalipto (marca, enlaces, foco), `menta` SOLO para comprar (siempre con texto tinta), fondos de pasillo `agua`/`leaf-soft`/`arena`/`mist`/`paper`, `fleje` amarillo SOLO para el precio, `oferta` rojo SOLO para ofertas/alertas. Una sola sombra (`shadow-lift`, tarjetas al levantar). Sin gradientes violeta ni vidrio.
 - Firma: tarjeta = tramo de góndola (producto sobre su fondo de color, repisa tinta y el `Fleje` colgando de ella; en el DOM el nombre va antes que el precio, `order` solo cambia la vista); categorías raíz = pasillos numerados 01/02/03 (`aisle()` en `shell.tsx`) con cifras caladas que se rellenan al pasar el mouse; ondas de agua (`ondas`) en héroe, títulos de listado, pedido y 404; borde de espuma sobre el pie.

@@ -105,9 +105,9 @@ export function Slide({
 export function Spot({ p, priority = false }: { p: ProductCard; priority?: boolean }) {
   return (
     <div className="relative mx-auto w-full max-w-[11.5rem] sm:max-w-[20rem] lg:max-w-[25rem]">
-      <div className="relative aspect-square rounded-full bg-white shadow-[0_0_0_0.7rem_rgb(255_255_255/0.12),0_0_0_1.6rem_rgb(255_255_255/0.06)]">
+      <div className="relative aspect-square overflow-hidden rounded-full bg-white shadow-[0_0_0_0.7rem_rgb(255_255_255/0.12),0_0_0_1.6rem_rgb(255_255_255/0.06)]">
         {p.imageUrl && (
-          <Image src={p.imageUrl} alt="" fill priority={priority} sizes="(min-width: 1024px) 25rem, (min-width: 640px) 20rem, 11.5rem" className="object-contain p-[15%]" />
+          <Image src={p.imageUrl} alt="" fill priority={priority} sizes="(min-width: 1024px) 25rem, (min-width: 640px) 20rem, 11.5rem" className="object-contain p-[9%]" />
         )}
       </div>
       <div className="absolute -left-10 bottom-[4%] w-32 -rotate-3 sm:-left-6 sm:w-44">
@@ -129,7 +129,7 @@ export function Gondola({ products, priority = false }: { products: ProductCard[
       <ul className="grid grid-cols-3 items-end gap-2.5 sm:gap-4">
         {items.map((p, i) => (
           <li key={p.id} className={`relative overflow-hidden rounded-t-2xl bg-white ring-1 ring-ink/10 ${i === 1 ? "aspect-[4/5]" : "aspect-[10/11]"}`}>
-            <Image src={p.imageUrl!} alt="" fill priority={priority} sizes="(min-width: 1024px) 11rem, 30vw" className="object-contain p-2.5 sm:p-3.5" />
+            <Image src={p.imageUrl!} alt="" fill priority={priority} sizes="(min-width: 1024px) 11rem, 30vw" className="object-contain p-1.5 sm:p-2" />
           </li>
         ))}
       </ul>
@@ -184,27 +184,50 @@ const FAN = [
   "right-[3%] w-[37%] origin-bottom rotate-[8deg] group-hover:translate-x-1.5 group-hover:rotate-[11deg]",
 ];
 
-/** Colección (subcategoría) en grande, con tres productos reales en abanico. Todo el letrero es un enlace. */
-export function Coleccion({ href, kicker, title, total, products, tint }: { href: string; kicker: string; title: string; total: number; products: ProductCard[]; tint: string }) {
+// Letreros de colección: colores de marca saturados (agua, kraft, tinta, agua clara); nunca menta, fleje ni oferta,
+// que tienen su propio significado (comprar, precio, oferta).
+const COLECCION_TONOS = [
+  { bg: "bg-barak text-white", soft: "text-white/80", ondas: "[--ondas-color:rgb(255_255_255/0.12)]", arrow: "bg-white text-ink" },
+  { bg: "bg-kraft text-ink", soft: "text-ink/75", ondas: "[--ondas-color:rgb(16_42_51/0.08)]", arrow: "bg-ink text-white" },
+  { bg: "bg-ink text-white", soft: "text-white/75", ondas: "[--ondas-color:rgb(255_255_255/0.1)]", arrow: "bg-white text-ink" },
+  { bg: "bg-agua text-ink", soft: "text-ink/75", ondas: "[--ondas-color:rgb(8_113_142/0.12)]", arrow: "bg-ink text-white" },
+];
+
+/**
+ * Colección (subcategoría) como letrero de oferta: color fuerte, título grande, «desde» con el precio real más bajo
+ * con stock (fleje) y tres productos reales en abanico. Todo el letrero es un enlace.
+ */
+export function Coleccion({ href, kicker, title, total, products, from, tone }: { href: string; kicker: string; title: string; total: number; products: ProductCard[]; from: number | null; tone: number }) {
   const items = products.filter((p) => p.imageUrl).slice(0, 3);
+  const t = COLECCION_TONOS[tone % COLECCION_TONOS.length]!;
   return (
-    <li className={`revelar group relative flex min-h-[20rem] flex-col overflow-hidden rounded-[1.75rem] p-6 ${tint}`}>
-      <p className="etiqueta pr-14 text-ink/70">{kicker}</p>
-      <h3 className="rotulo mt-2 max-w-[82%] text-[clamp(2.1rem,1.6rem+1.3vw,2.8rem)] leading-[0.9]">
+    <li className={`revelar group relative isolate flex min-h-[23rem] flex-col overflow-hidden rounded-[1.75rem] p-6 sm:min-h-[26rem] ${t.bg}`}>
+      <div aria-hidden className={`ondas absolute inset-0 -z-10 [--ondas-x:85%] [--ondas-y:20%] ${t.ondas}`} />
+      <Destello className={`absolute -right-6 bottom-24 -z-10 size-40 opacity-10`} />
+      <p className={`etiqueta pr-14 ${t.soft}`}>{kicker}</p>
+      <h3 className="rotulo mt-2 max-w-[85%] text-[clamp(2.2rem,1.6rem+1.6vw,3rem)] leading-[0.88]">
         {/* Enlace estirado: el letrero completo lleva a la colección. */}
         <Link href={href} className="after:absolute after:inset-0 after:z-20 after:content-['']">
           {title}
         </Link>
       </h3>
-      <p className="mt-2 text-sm font-semibold text-ink/70">{total.toLocaleString("es-CL")} productos</p>
-      <div aria-hidden className="relative mt-auto h-40 pt-6">
+      <div className="mt-3 flex items-center gap-3">
+        {from != null && (
+          <span className="-rotate-2 rounded-[3px] bg-fleje px-2.5 pb-1 pt-1.5 leading-none text-ink shadow-[0_2px_0_rgb(16_42_51/0.18)]">
+            <span className="block text-[0.6rem] font-semibold uppercase">Desde</span>
+            <span className="text-2xl font-extrabold tracking-tight [font-stretch:66%]">{formatCLP(from)}</span>
+          </span>
+        )}
+        <span className={`text-sm font-semibold ${t.soft}`}>{total.toLocaleString("es-CL")} productos</span>
+      </div>
+      <div aria-hidden className="relative mt-auto h-44 pt-6 sm:h-48">
         {items.map((p, i) => (
           <div key={p.id} className={`absolute bottom-0 aspect-[4/5] overflow-hidden rounded-2xl bg-white shadow-lift ring-1 ring-ink/10 transition-transform duration-500 ease-out ${FAN[i]}`}>
-            <Image src={p.imageUrl!} alt="" fill sizes="(min-width: 1024px) 9rem, 30vw" className="object-contain p-2" />
+            <Image src={p.imageUrl!} alt="" fill sizes="(min-width: 1024px) 10rem, 30vw" className="object-contain p-1" />
           </div>
         ))}
       </div>
-      <span aria-hidden className="absolute right-5 top-5 grid size-11 place-items-center rounded-full bg-ink text-white transition-transform duration-500 ease-spring group-hover:-rotate-45">
+      <span aria-hidden className={`absolute right-5 top-5 grid size-11 place-items-center rounded-full transition-transform duration-500 ease-spring group-hover:-rotate-45 ${t.arrow}`}>
         <Icon name="arrow" className="size-4" />
       </span>
     </li>

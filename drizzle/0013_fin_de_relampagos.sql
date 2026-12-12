@@ -1,0 +1,2 @@
+ALTER TABLE "product_variants" ADD COLUMN "sale_ends_at" timestamp with time zone;--> statement-breakpoint
+ALTER TABLE "product_variants" ADD CONSTRAINT "variants_sale_end_needs_offer" CHECK ("product_variants"."sale_ends_at" IS NULL OR "product_variants"."compare_at_price" IS NOT NULL);
