@@ -215,7 +215,11 @@ export function ProductCard({ p, index = 0, staggered = true }: { p: Card; index
  * transforma»). Solo una grilla con nombres por página: dos tarjetas con el mismo nombre anularían la transición.
  * Con nombres no se usa la entrada escalonada (la entrada la hace la transición; si no, la tarjeta subiría dos veces).
  */
-export function ProductGrid({ products, wide = false, named = false }: { products: Card[]; wide?: boolean; named?: boolean }) {
+// Columnas que le quedan al relleno de una grilla «wide» incompleta (clases fijas: Tailwind no ve clases armadas).
+const FILL_SPAN = ["", "col-span-1 md:col-span-3", "col-span-2 md:col-span-2", "col-span-1 md:col-span-1"];
+
+/** `fill`: pieza que ocupa el resto de la fila cuando una grilla «wide» trae menos de cuatro productos. */
+export function ProductGrid({ products, wide = false, named = false, fill }: { products: Card[]; wide?: boolean; named?: boolean; fill?: React.ReactNode }) {
   return (
     <ul className={`grid grid-cols-2 gap-x-3 gap-y-5 sm:gap-x-5 sm:gap-y-7 ${wide ? "md:grid-cols-4" : "sm:grid-cols-3 xl:grid-cols-4"}`}>
       {products.map((p, i) =>
@@ -227,6 +231,7 @@ export function ProductGrid({ products, wide = false, named = false }: { product
           <ProductCard key={p.id} p={p} index={i} />
         ),
       )}
+      {fill && wide && products.length > 0 && products.length < 4 && <li className={FILL_SPAN[products.length]}>{fill}</li>}
     </ul>
   );
 }

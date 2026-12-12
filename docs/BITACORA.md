@@ -25,6 +25,11 @@ Plan de 6 fases pedido por el dueño el 2026-12-10 (rama `fase-22-catalogo-y-ofe
 
 ## Decisiones
 
+### 2026-12-12 (noche): portada solo con fotos y fotos de repisa retiradas (rama `fase-27-portada-solo-fotos`)
+- **Dueño:** «aún veo fotos con fondo» y que la portada muestre solo productos con foto. **Claude:** se midió el borde de las 681 fotos; las únicas con fondo eran las 28 «propias del local» (repisa, varias unidades y otros productos; tres mostraban un producto distinto: chupete Simond's → máquinas Schick, esponjas Ultra Clean → discos Aileda, insecticida Killer → Brillex). Se retiraron con `deleteImage` (auditado; 30 fotos con las secundarias); copia en `Tienda-fotos/retiradas-2026-12-12` y originales en `Tienda-fotos/entrada*`.
+- `Scope.withImage` (catalog/queries): la portada pide Relámpagos y Recién llegados solo con foto; los Relámpagos sin foto siguen en `/ofertas`. Si hay menos de cuatro con foto, `LetreroRelampago` completa la fila (regla de la oferta, sin urgencia falsa).
+- Búsqueda por código de barras en tiendas Shopify: 36 coincidencias, 22 de baja resolución; de 14 revisadas a mano se aplicaron 5. Total: 658 con foto, 646 pendientes. Las búsquedas automáticas ya rinden ~1 %: lo que falta sale del banco de fotos de Gava o de fotos propias con fondo blanco.
+
 ### 2026-12-12 (tarde): «Precios de distribuidora» y fotos recuperadas (rama `fase-26-precios-y-fotos`)
 - **Dueño:** seguir puliendo la portada y que se note que hay muchos productos a buen precio. **Claude:** franja «Precios de distribuidora» (tras los Relámpagos): cuatro tramos «Hasta $990 / $1.990 / $2.990 / $4.990», cada uno un tramo de góndola con fotos reales del rango y el conteo acumulado de productos con stock; enlaza al catálogo filtrado (`precio_max` + `disponible`). Sin tabaquería (`adIds`). Se quitó «con boleta» del texto: la tienda aún no emite boleta electrónica.
 - **Fotos, ronda 5:** Codex buscó 696 productos (668 sin foto + 28 propias del local) y encontró solo 9: son los que ya fallaron dos veces (marcas chicas, códigos internos de la caja que no son códigos de barras). Rinde poco seguir pidiéndole lo mismo.

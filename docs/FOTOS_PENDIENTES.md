@@ -1,6 +1,6 @@
 # Productos publicados sin foto válida (generado el 2026-12-12)
 
-**623** productos muestran el envase dibujado: no se encontró una foto del producto exacto (`AGENTS.md` §4.3).
+**646** productos muestran el envase dibujado: no se encontró una foto del producto exacto (`AGENTS.md` §4.3).
 
 ## Cómo sacar la foto en el local (la opción más rápida)
 1. **Fondo:** una cartulina blanca doblada en curva (pared y piso), junto a una ventana con luz de día, sin sol directo.
@@ -12,7 +12,6 @@
 ## Lista (por categoría)
 | SKU | Producto | Marca | Categoría |
 |---|---|---|---|
-| 4005900392602 | Crema de afeitar Nivea Men con aloe vera | Nivea | Afeitado |
 | 7702018980925 | Espuma de afeitar Gillette Original 200 ml | Gillette | Afeitado |
 | 7500435186780 | Espuma de afeitar Gillette Sensitive 312 g | Gillette | Afeitado |
 | 7702018980932 | Espuma de afeitar Gillette sensible 200 ml | Gillette | Afeitado |
@@ -25,6 +24,7 @@
 | 67567567567523423423423 | Máquina de afeitar Schick Quattro Women display | Schick | Afeitado |
 | 7591066711014 | Máquina de afeitar Schick Xtreme 3 Girls | Schick | Afeitado |
 | 7591066721020 | Máquina de afeitar Schick Xtreme 3 Todo Tipo de Piel azul | Schick | Afeitado |
+| P-SCHICK-MAQUINA-DE-AFEITAR-SCHICK-E7ED19 | Máquina de afeitar Schick Xtreme3 Hawaiian Tropic | Schick | Afeitado |
 | GAVA-323013 | Máquinas de afeitar Bic Comfort2 Twin Sensitive 5 unidades | Bic | Afeitado |
 | GAVA-650130 | Máquinas de afeitar Bic Comfort3 Advance Sensitive 2 unidades | Bic | Afeitado |
 | GAVA-230103 | Máquinas de afeitar Bic Sensitive 24 unidades | Bic | Afeitado |
@@ -39,6 +39,7 @@
 | 7804682770236 | Ambientador con aroma citrus | — | Aseo del hogar |
 | 6958816978072 | Chupete Dr Gym con correa | Dr Gym | Bebé |
 | GAVA-665412 | Chupete de repuesto 100 unidades | — | Bebé |
+| P-SIMOND-S-CHUPETE-DE-REPUESTO-SIMO-B9FAE0 | Chupete de repuesto Simond's Baby Boca Ancha Flujo Variable | Simond's | Bebé |
 | 6954971885026 | Chupete de repuesto Topkids 12 unidades | Topkids | Bebé |
 | 7804945020382 | Estuche para recién nacido Simond's | Simond's | Bebé |
 | 6958816993754 | Extractora de leche manual | — | Bebé |
@@ -65,6 +66,7 @@
 | 6958816980310 | Tapones mamarios 30 unidades | — | Bebé |
 | 7806500731184 | Toallitas húmedas Babysec 70 unidades | Babysec | Bebé |
 | 7804603541846 | Toallitas húmedas Emubaby 3 paquetes de 10 unidades | Emubaby | Bebé |
+| P-EMUBABY-TOALLITAS-HUMEDAS-EMUBABY-PREMIU | Toallitas húmedas Emubaby Premium | Emubaby | Bebé |
 | 7804945017399 | Toallitas húmedas Simond's rojas 60 unidades | Simond's | Bebé |
 | 7804995109686 | Tutito Bambino Mickey 3 unidades | Bambino | Bebé |
 | 7804995109693 | Tutito Bambino Minnie 3 unidades | Bambino | Bebé |
@@ -84,8 +86,10 @@
 | GAVA-235648 | Peineta grande de colores 6 unidades | — | Cepillos y peines |
 | GAVA-233654 | Brochetas de 30 cm, 48 unidades | — | Cocina |
 | 6986596345630 | Brochetas de 50 cm, 48 unidades | — | Cocina |
+| P-LA-PALOMA-TOALLITAS-HUMEDAS-DE-COCINA-LA | Toallitas húmedas de cocina La Paloma Limón | La Paloma | Cocina |
 | 7804920003058 | Acondicionador Ballerina Acción Anti-Frizz 750 ml | Ballerina | Cuidado capilar |
 | 7804920003232 | Acondicionador Ballerina Hidratación y Suavidad | Ballerina | Cuidado capilar |
+| 7804920008213 | Acondicionador Ballerina Volumen y Nutrición 750 ml | Ballerina | Cuidado capilar |
 | 7804920007445 | Acondicionador Ballerina carbón menta 750 ml | Ballerina | Cuidado capilar |
 | 7804920002587 | Acondicionador Ballerina palta almendra 750 ml | Ballerina | Cuidado capilar |
 | 7891150103825 | Acondicionador Dove Hidratación 650 ml | Dove | Cuidado capilar |
@@ -200,6 +204,8 @@
 | GAVA-316457 | Jabón Rosa Venus White, 4 unidades | Rosa Venus | Cuidado corporal |
 | 7804945010796 | Jabón de glicerina Simond's | Simond's | Cuidado corporal |
 | 7804945010932 | Jabón de glicerina Simond's 1000 ml | Simond's | Cuidado corporal |
+| P-SIMOND-S-JABON-DE-GLICERINA-SIMOND-S-DER | Jabón de glicerina Simond's Dermo Care Cremoso | Simond's | Cuidado corporal |
+| P-SIMOND-S-JABON-DE-GLICERINA-SIMON-72FB32 | Jabón de glicerina Simond's Dermo Care Jalea Real | Simond's | Cuidado corporal |
 | 8901030832819 | Jabón en barra Dove Protect & Care | Dove | Cuidado corporal |
 | 8999999527563 | Jabón en barra Lux | Lux | Cuidado corporal |
 | 8999999036638 | Jabón en barra Lux amarillo | Lux | Cuidado corporal |
@@ -207,6 +213,7 @@
 | 7501026006661 | Jabón en barra Rosa Venus | Rosa Venus | Cuidado corporal |
 | 8681725027156 | Jabón en barra Teo 90 g | Teo | Cuidado corporal |
 | 7804945012097 | Jabón en espuma Simond's Hygienic 230 ml | Simond's | Cuidado corporal |
+| 8888841051106 | Jabón líquido Cell Skin Cremoso | Cell Skin | Cuidado corporal |
 | 8694965547742 | Jabón líquido Dex azul 400 ml | Dex | Cuidado corporal |
 | 8694965547766 | Jabón líquido Dex rosado 400 ml | Dex | Cuidado corporal |
 | 8694965547759 | Jabón líquido Dex verde 400 ml | Dex | Cuidado corporal |
@@ -224,6 +231,10 @@
 | 7801000120445 | Vaselina sólida 24 g | — | Cuidado corporal |
 | 657897897983121216546587321217987564 | Vaselina sólida blanca 24 g | — | Cuidado corporal |
 | 7805050582734 | Cera en aerosol Kit 339 g | Kit | Cuidado del auto |
+| P-KIT-CERA-PARA-AUTO-KIT-BRILLO-Y-PROTECCI | Cera para auto Kit Brillo y Protección | Kit | Cuidado del auto |
+| P-KIT-SILICONA-PARA-AUTO-KIT-BRILLO-Y-PROT | Silicona para auto Kit Brillo y Protección | Kit | Cuidado del auto |
+| P-AILEDA-CERA-LIQUIDA-PARA-CALZADO-BA4857 | Cera líquida para calzado Aileda Marrón | Aileda | Cuidado del calzado |
+| P-AILEDA-CERA-LIQUIDA-PARA-CALZADO-C1CA8A | Cera líquida para calzado Aileda Negro | Aileda | Cuidado del calzado |
 | 6974724495708 | Toallas para lustrar zapatos 30 unidades | — | Cuidado del calzado |
 | 7794640173660 | Adhesivo para prótesis dental Corega crema Max Fijación & Encías con aloe vera 40 g | Corega | Cuidado dental |
 | 7794640173240 | Adhesivo para prótesis dental Corega crema Max Fijación & Frescura 70 g | Corega | Cuidado dental |
@@ -244,6 +255,7 @@
 | 8413543275118 | Cepillos dentales Crown infantil COD-02 pingüino con tapa 12 unidades | Crown | Cuidado dental |
 | 8512154152518 | Cepillos dentales Crown infantil COD-03 rana con tapa 12 unidades | Crown | Cuidado dental |
 | 8413543278072 | Cepillos dentales Crown infantil COD-07 sin tapa 12 unidades | Crown | Cuidado dental |
+| P-DAILY-CARISTOP-CEPILLOS-DENTALES-5CB472 | Cepillos dentales Daily Caristop Kids Extra Suave | Daily Caristop | Cuidado dental |
 | 4987176202437 | Cepillos dentales Oral-B Cavity Defense 4 unidades | Oral-B | Cuidado dental |
 | 4987176129369 | Cepillos dentales Oral-B Complete Clean | Oral-B | Cuidado dental |
 | 4987176228000 | Cepillos dentales Oral-B Kids extrasuaves 12 unidades | Oral-B | Cuidado dental |
@@ -252,25 +264,29 @@
 | 8901571011018 | Cepillos dentales Sensodyne Sensitive 3 unidades | Sensodyne | Cuidado dental |
 | 12356 | Corega | Corega | Cuidado dental |
 | 454524515 | Corega 70 g | Corega | Cuidado dental |
+| 7800004004621 | Enjuague bucal Oral Fresh Ultra Action Menta Fuerte | Oral Fresh | Cuidado dental |
 | 7800004005673 | Enjuague bucal Oral Fresh Whitening menta fresca sin alcohol 250 ml | Oral Fresh | Cuidado dental |
 | 657878979764564563213216879879874654654654 | Enjuague bucal Oral Fresh Zero sin alcohol 250 ml | Oral Fresh | Cuidado dental |
 | 7800004000340 | Enjuague bucal Oral Fresh menta fresca con alcohol 500 ml | Oral Fresh | Cuidado dental |
 | 7800004000357 | Enjuague bucal Oral Fresh menta fresca con alcohol 500 ml, 2 unidades | Oral Fresh | Cuidado dental |
 | 7800004000371 | Enjuague bucal Oral Fresh menta fuerte con alcohol 500 ml | Oral Fresh | Cuidado dental |
 | 7800004000364 | Enjuague bucal Oral Fresh menta fuerte con alcohol 500 ml, 2 unidades | Oral Fresh | Cuidado dental |
+| P-GELATTI-GEL-DENTAL-GELATTI-FROZEN-D8751A | Gel dental Gelatti Frozen Elsa | Gelatti | Cuidado dental |
+| P-GELATTI-GEL-DENTAL-GELATTI-FROZEN-2C86F7 | Gel dental Gelatti Frozen Elsa y Anna Bubble Fruit | Gelatti | Cuidado dental |
+| P-GELATTI-GEL-DENTAL-GELATTI-MONSTE-9DA8EA | Gel dental Gelatti Monster High Bubble Fruit | Gelatti | Cuidado dental |
+| P-GELATTI-GEL-DENTAL-GELATTI-MONSTE-DC2020 | Gel dental Gelatti Monster High Bubble Mint | Gelatti | Cuidado dental |
 | 987978654654921321654354687 | Oral Fresh Kids 250 ml | Oral Fresh | Cuidado dental |
 | 8901314517999 | Pack de cepillos dentales Colgate Charcoal Ultra Soft 4 unidades | Colgate | Cuidado dental |
 | 8901314525055 | Pack de cepillos dentales Colgate Zig Zag Medium 4 unidades | Colgate | Cuidado dental |
 | 7702010611605 | Pack económico de pasta dental Colgate Triple Acción Xtra Blancura 3 unidades | Colgate | Cuidado dental |
 | 7804900001050 | Pasta dental Aquafresh Triple Protección sabor menta 95 g | Aquafresh | Cuidado dental |
+| P-AQUAFRESH-PASTA-DENTAL-AQUAFRESH-32BF0C | Pasta dental Aquafresh Whitening White & Shine | Aquafresh | Cuidado dental |
 | 7804900000534 | Pasta dental Aquafresh menta 126 g | Aquafresh | Cuidado dental |
 | 7804900000336 | Pasta dental Aquafresh menta 126 g, 3 unidades | Aquafresh | Cuidado dental |
-| 7891024134610 | Pasta dental Colgate Máxima Protección Anti Care 180 g | Colgate | Cuidado dental |
 | 7509546654034 | Pasta dental Colgate Total Antisarro 90 g | Colgate | Cuidado dental |
 | 7509546665603 | Pasta dental Colgate Total Prevención Activa 150 ml | Colgate | Cuidado dental |
 | 7891024135020 | Pasta dental Colgate Total Whitening 90 g | Colgate | Cuidado dental |
 | 7804925856031 | Pasta dental Colgate Triple Acción 3 unidades | Colgate | Cuidado dental |
-| 7804925542231 | Pasta dental Colgate Triple Acción 50 g, 6 unidades | Colgate | Cuidado dental |
 | 8720181040689 | Pasta dental Pepsodent Integral 18 horas carbón blancura y detox 45 g | Pepsodent | Cuidado dental |
 | 7891150098206 | Pasta dental Pepsodent Limpieza Profunda 75 g | Pepsodent | Cuidado dental |
 | 7891150094802 | Pasta dental Pepsodent Triple 90 g | Pepsodent | Cuidado dental |
@@ -293,7 +309,9 @@
 | GAVA-983019 | Encrespador de pestañas Trim Beautycare 1 unidad | Trim | Cuidado facial |
 | GAVA-777853 | Encrespador de pestañas Trim Easyhold 1 unidad | Trim | Cuidado facial |
 | 7804945026421 | Sérum facial Dermocream Dermoboost Defense 30 ml | Dermocream | Cuidado facial |
+| P-IGENIX-CLORO-IGENIX-TRADICIONAL-1-KG | Cloro Igenix Tradicional | Igenix | Desinfectantes y cloro |
 | 7805525091006 | Cloro gel Arcadia 900 ml | Arcadia | Desinfectantes y cloro |
+| P-ARCADIA-CLORO-GEL-ARCADIA-LIMON-900-ML | Cloro gel Arcadia Limón | Arcadia | Desinfectantes y cloro |
 | 8010690012315 | Cloro gel Brillex Tradicional | Brillex | Desinfectantes y cloro |
 | 7808304316581 | Pastilla de cloro 1 unidad | — | Desinfectantes y cloro |
 | 7808304316154 | Toallitas desinfectantes 80 unidades | — | Desinfectantes y cloro |
@@ -356,6 +374,7 @@
 | 7804900000039 | Pack de desodorante Etiquet 50 g | Etiquet | Desodorantes |
 | 7804900630526 | Pack de desodorante Etiquet Women crema clásico 30 g + 100 g | Etiquet | Desodorantes |
 | 781159797705 | Esponjas Lava Más cobre 4 unidades | Lava Más | Esponjas y paños |
+| P-ULTRA-CLEAN-ESPONJAS-ULTRA-CLEAN-81B558 | Esponjas Ultra Clean Suave Oro-Plata | Ultra Clean | Esponjas y paños |
 | 7804670490504 | Esponjas jabonosas Care Up 10 unidades | Care Up | Esponjas y paños |
 | 7804877082526 | Esponjas multiuso Brisol 4 unidades | Brisol | Esponjas y paños |
 | 781159797156 | Set de rollos de acero 6 unidades | — | Esponjas y paños |
@@ -402,6 +421,7 @@
 | 7804877650121 | Cotonitos 200 unidades | — | Higiene personal |
 | 7804877650114 | Cotonitos Reche 270 unidades | Reche | Higiene personal |
 | 5201410663372 | Cotonitos biodegradables 200 unidades | — | Higiene personal |
+| 7805040005274 | Insecticida Killer Casa y Jardín 240 g | Killer | Insecticidas |
 | 7805300053595 | Insecticida Tanax 500 ml | Tanax | Insecticidas |
 | 7805300049987 | Insecticida en aerosol Tanax Casa y Jardín 500 ml | Tanax | Insecticidas |
 | 7804636190004 | Aerocámara Aero-Total universal | Aero-Total | Insumos médicos |
@@ -440,6 +460,7 @@
 | 7891150067707 | Detergente Omo 3 L | Omo | Lavado de ropa |
 | 7805000323677 | Detergente concentrado Omo Ultra Power 400 ml | Omo | Lavado de ropa |
 | 7805000313715 | Detergente en polvo Omo 800 g | Omo | Lavado de ropa |
+| P-MAS-LIMPIO-DETERGENTE-LIQUIDO-MAS-A0FE70 | Detergente líquido Más Limpio Perlado | Más Limpio | Lavado de ropa |
 | 7804920280596 | Fuzol Primavera 1 L | Fuzol | Lavado de ropa |
 | 8000798056281 | Perro de ropa de madera 24 unidades | — | Lavado de ropa |
 | 6935684080106 | Perro de ropa plástico 24 unidades | — | Lavado de ropa |
@@ -451,20 +472,23 @@
 | 7702626216751 | Quitamanchas líquido Vanish para ropa de color 300 g | Vanish | Lavado de ropa |
 | 7500435160087 | Suavizante Downy 450 ml | Downy | Lavado de ropa |
 | 7804920010483 | Lavalozas Fuzol 700 ml | Fuzol | Lavalozas |
+| 7805000322021 | Lavalozas Quix Original | Quix | Lavalozas |
 | 7808304316536 | Lavalozas Teddy 500 ml | Teddy | Lavalozas |
 | 7804920010537 | Antigrasa Fuzol 700 ml | Fuzol | Limpiadores |
 | 6902023112484 | Discos Aileda 20 unidades | Aileda | Limpiadores |
 | 6902023112514 | Discos Aileda Lavanda 20 unidades | Aileda | Limpiadores |
+| P-AILEDA-DISCOS-EN-GEL-PARA-INODORO-C62A62 | Discos en gel para inodoro Aileda Limón | Aileda | Limpiadores |
 | 7750243064545 | Limpiador Poett Sapolio aroma bebé 900 ml | — | Limpiadores |
 | 7750243064484 | Limpiador Poett Sapolio aroma lavanda 900 ml | — | Limpiadores |
 | 7750243064521 | Limpiador Poett Sapolio aroma limón 900 ml | — | Limpiadores |
 | 7750243064514 | Limpiador Poett Sapolio aroma manzana 900 ml | — | Limpiadores |
 | 7751851024006 | Limpiador de inodoro Sapolio WC | Sapolio | Limpiadores |
+| P-TEDDY-LIMPIADOR-DE-INODORO-TEDDY-6212D1 | Limpiador de inodoro Teddy Lavanda | Teddy | Limpiadores |
+| P-VIRUTEX-LIMPIAVIDRIOS-VIRUTEX-BIO-00B785 | Limpiavidrios Virutex Biodegradable | Virutex | Limpiadores |
 | 6971801577005 | Pastillas para inodoro 4 unidades | — | Limpiadores |
 | 7790520020819 | Purificador Pato Floral 38 g | Pato | Limpiadores |
 | 7809558104870 | Endulzante Daily stevia ingredientes orgánicos 180 ml | Daily | Línea natural y endulzantes |
 | 7809558100599 | Endulzante Daily sucralosa 270 ml | Daily | Línea natural y endulzantes |
-| 7809558101091 | Endulzante Daily tradicional 270 ml | Daily | Línea natural y endulzantes |
 | 7800044000300 | Endulzante Valma sacarina 24 mg 300 comprimidos | Valma | Línea natural y endulzantes |
 | 745853995843 | Flor de Jamaica 30 g | — | Línea natural y endulzantes |
 | GAVA-745630 | Flor de Jamaica cartón de 30 unidades | — | Línea natural y endulzantes |
@@ -611,7 +635,6 @@
 | 7804612131892 | Encendedor Ronson Colourlite Football 20 unidades | Ronson | Tabaquería |
 | 7804612131403 | Encendedor Ronson Colourlite Geometry 20 unidades | Ronson | Tabaquería |
 | 7804612131816 | Encendedor Ronson Colourlite Hippie 20 unidades | Ronson | Tabaquería |
-| 5011322654913 | Encendedor Ronson Colourlite motivos 20 unidades | Ronson | Tabaquería |
 | 7804612130956 | Encendedor Ronson Colourlite sólido 20 unidades | Ronson | Tabaquería |
 | 7804612130093 | Encendedor para cocina Ronson de tubo largo 1 unidad | Ronson | Tabaquería |
 | 3057069018122 | Enroladora OCB acrílica 12 unidades | OCB | Tabaquería |

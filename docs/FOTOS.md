@@ -1,6 +1,6 @@
 # Origen y licencia de las fotos (generado el 2026-12-12)
 
-Regla: `AGENTS.md` §4.3. Se genera con `datos/fotos-docs.mts`. Productos publicados con foto: **681** (oficiales de la marca: 53; de tiendas: 600; propias del local: 28).
+Regla: `AGENTS.md` §4.3. Se genera con `datos/fotos-docs.mts`. Productos publicados con foto: **658** (oficiales de la marca: 53; de tiendas: 605; propias del local: 0).
 
 ## Oficiales de la marca o del fabricante
 Tomadas del sitio oficial de la marca, normalizadas (1:1, 1200 px, WebP, fondo blanco) y revisadas una a una: Codex comprobó que muestran el producto exacto. **Licencia:** uso de revendedor sin licencia escrita (decisión del dueño 2026-12-10); si la marca lo pide, se retiran.
@@ -66,6 +66,7 @@ Foto del producto exacto publicada por una tienda (supermercado o farmacia), nor
 
 | SKU | Producto | Fuente | Consultada |
 |---|---|---|---|
+| 4005900392602 | Crema de afeitar Nivea Men con aloe vera | [www.farmaciascurie.cl](https://www.farmaciascurie.cl/products/nivea-crema-de-afeitar-suave-protect-care) | 2026-12-12 |
 | 7804902001133 | Crema de afeitar Williams roja | [farmaciaelquimico.cl](https://farmaciaelquimico.cl/products/williams-crema-de-afeitar-suavizante) | 2026-12-12 |
 | 7804902001140 | Crema de afeitar Williams verde | [farmaciaelquimico.cl](https://farmaciaelquimico.cl/products/williams-crema-de-afeitar-refrescante) | 2026-12-12 |
 | 7702018951185 | Espuma de afeitar Gillette Sensitive 150 g | [farmaciaelquimico.cl](https://farmaciaelquimico.cl/products/gillette-espuma-de-afeitar-sensitive-1) | 2026-12-12 |
@@ -336,6 +337,8 @@ Foto del producto exacto publicada por una tienda (supermercado o farmacia), nor
 | 7804900000558 | Pasta dental Aquafresh menta 95 g, 2 unidades | [farmex.cl](https://farmex.cl/products/aquafresh-triple-proteccon-x-2-unidades-de-95-g) | 2026-12-12 |
 | 7509546683799 | Pasta dental Colgate Carbón Activado 75 ml | [www.farmaciaspehuen.cl](https://www.farmaciaspehuen.cl/tienda/7509546683799-colgate-total-12-carbon-activado-75-ml-pasta-dental-colgate-palmolive-42108) | 2026-12-12 |
 | 7509546651057 | Pasta dental Colgate Luminous White 90 g | [www.farmaciaspehuen.cl](https://www.farmaciaspehuen.cl/tienda/7509546651057-colgate-luminous-white-carbon-activado-90-g-pasta-dental-blanqueadora-colgate-palmolive-42529) | 2026-12-12 |
+| 7891024134610 | Pasta dental Colgate Máxima Protección Anti Care 180 g | [dimercplus.dimerc.cl](https://dimercplus.dimerc.cl/products/pasta-dental-calcio-180-gr) | 2026-12-12 |
+| 7804925542231 | Pasta dental Colgate Triple Acción 50 g, 6 unidades | [dimercplus.dimerc.cl](https://dimercplus.dimerc.cl/products/pasta-dental-triple-accion-pack-6x50-grs) | 2026-12-12 |
 | 7896015527730 | Pasta dental Sensodyne Extra Fresh 90 g | [www.economicplus.cl](https://www.economicplus.cl/products/pasta-dental-sensodyne-extra-fresh-90-g-9012075) | 2026-12-12 |
 | 7896009419294 | Pasta dental Sensodyne Multi Protección 90 g | [www.farmaciaspehuen.cl](https://www.farmaciaspehuen.cl/tienda/7896009419294-sensodyne-multiproteccion-90-g-pasta-dental-gsk-17663) | 2026-12-12 |
 | 7794640173585 | Pasta dental Sensodyne Proesmalte niños 90 g | [www.farmaciaspehuen.cl](https://www.farmaciaspehuen.cl/tienda/7794640173585-sensodyne-proesmalte-berry-twist-6-anos-100-ml-pasta-dental-sensibilidad-infantil-haleon-43181) | 2026-12-12 |
@@ -547,6 +550,7 @@ Foto del producto exacto publicada por una tienda (supermercado o farmacia), nor
 | 7809558101947 | Endulzante Daily stevia 180 ml | [dimercplus.dimerc.cl](https://dimercplus.dimerc.cl/products/endulzante-stevia-gotas-180-ml-daily) | 2026-12-12 |
 | 7809558101725 | Endulzante Daily stevia 270 ml | [dimercplus.dimerc.cl](https://dimercplus.dimerc.cl/products/endulzante-stevia-gotas-270-ml-daily) | 2026-12-12 |
 | 7809558101992 | Endulzante Daily tradicional 180 ml | [farmaciaelquimico.cl](https://farmaciaelquimico.cl/products/daily-tradicional) | 2026-12-12 |
+| 7809558101091 | Endulzante Daily tradicional 270 ml | [dimercplus.dimerc.cl](https://dimercplus.dimerc.cl/products/endulzante-sacarina-mas-sucralosa-270-ml) | 2026-12-12 |
 | 7804653341809 | Papel higiénico Suan 6 unidades | [vapohouse.cl](https://vapohouse.cl/products/papel-higienico-doble-hoja-20m-48-rollos-suan) | 2026-12-12 |
 | 7806500172208 | Pañuelos desechables Elite aloe vera, 6 unidades | [www.economicplus.cl](https://www.economicplus.cl/products/panuelo-desechable-bolsillo-elite-6-unid) | 2026-12-12 |
 | 7806500000228 | Pañuelos desechables Elite, 18 unidades | [perfumerialamundial.cl](https://perfumerialamundial.cl/products/pack-x-3-panuelos-elite-18-paquetes) | 2026-12-12 |
@@ -666,37 +670,11 @@ Foto del producto exacto publicada por una tienda (supermercado o farmacia), nor
 | 7804665350332 | Vitamina C y zinc Vitaenergy 30 gomitas | [www.farmaciascurie.cl](https://www.farmaciascurie.cl/products/gummies-vitamina-c-zinc-30-gomitas) | 2026-12-12 |
 | 7800078000239 | Vitamina E B&B 400 UI 30 cápsulas | [farmaciaelquimico.cl](https://farmaciaelquimico.cl/products/vitamina-e-400ui-capsulas-blandas-1) | 2026-12-12 |
 | 7804686600249 | Vitamina E Massano 60 cápsulas | [farmex.cl](https://farmex.cl/products/vitamina-e-x-60-comprimidos) | 2026-12-12 |
+| 5011322654913 | Encendedor Ronson Colourlite motivos 20 unidades | [vapohouse.cl](https://vapohouse.cl/products/pack-20u-encendedor-colourlite-godersi-1un-ronson) | 2026-12-12 |
 
 ## Propias del local
 Fotos tomadas por el dueño en el local (`Documents/Tienda-fotos/entrada`). **Licencia:** propia. Varias están bajo 1200 px o no son cuadradas (ver `docs/AUDITORIA-productos.md`): conviene rehacerlas con la guía de `docs/FOTOS_PENDIENTES.md`.
 
 | SKU | Producto |
 |---|---|
-| P-SCHICK-MAQUINA-DE-AFEITAR-SCHICK-E7ED19 | Máquina de afeitar Schick Xtreme3 Hawaiian Tropic |
-| P-SIMOND-S-CHUPETE-DE-REPUESTO-SIMO-B9FAE0 | Chupete de repuesto Simond's Baby Boca Ancha Flujo Variable |
-| P-EMUBABY-TOALLITAS-HUMEDAS-EMUBABY-PREMIU | Toallitas húmedas Emubaby Premium |
-| P-LA-PALOMA-TOALLITAS-HUMEDAS-DE-COCINA-LA | Toallitas húmedas de cocina La Paloma Limón |
-| 7804920008213 | Acondicionador Ballerina Volumen y Nutrición 750 ml |
-| P-SIMOND-S-JABON-DE-GLICERINA-SIMOND-S-DER | Jabón de glicerina Simond's Dermo Care Cremoso |
-| P-SIMOND-S-JABON-DE-GLICERINA-SIMON-72FB32 | Jabón de glicerina Simond's Dermo Care Jalea Real |
-| 8888841051106 | Jabón líquido Cell Skin Cremoso |
-| P-KIT-CERA-PARA-AUTO-KIT-BRILLO-Y-PROTECCI | Cera para auto Kit Brillo y Protección |
-| P-KIT-SILICONA-PARA-AUTO-KIT-BRILLO-Y-PROT | Silicona para auto Kit Brillo y Protección |
-| P-AILEDA-CERA-LIQUIDA-PARA-CALZADO-BA4857 | Cera líquida para calzado Aileda Marrón |
-| P-AILEDA-CERA-LIQUIDA-PARA-CALZADO-C1CA8A | Cera líquida para calzado Aileda Negro |
-| P-DAILY-CARISTOP-CEPILLOS-DENTALES-5CB472 | Cepillos dentales Daily Caristop Kids Extra Suave |
-| 7800004004621 | Enjuague bucal Oral Fresh Ultra Action Menta Fuerte |
-| P-GELATTI-GEL-DENTAL-GELATTI-FROZEN-D8751A | Gel dental Gelatti Frozen Elsa |
-| P-GELATTI-GEL-DENTAL-GELATTI-FROZEN-2C86F7 | Gel dental Gelatti Frozen Elsa y Anna Bubble Fruit |
-| P-GELATTI-GEL-DENTAL-GELATTI-MONSTE-9DA8EA | Gel dental Gelatti Monster High Bubble Fruit |
-| P-GELATTI-GEL-DENTAL-GELATTI-MONSTE-DC2020 | Gel dental Gelatti Monster High Bubble Mint |
-| P-AQUAFRESH-PASTA-DENTAL-AQUAFRESH-32BF0C | Pasta dental Aquafresh Whitening White & Shine |
-| P-IGENIX-CLORO-IGENIX-TRADICIONAL-1-KG | Cloro Igenix Tradicional |
-| P-ARCADIA-CLORO-GEL-ARCADIA-LIMON-900-ML | Cloro gel Arcadia Limón |
-| P-ULTRA-CLEAN-ESPONJAS-ULTRA-CLEAN-81B558 | Esponjas Ultra Clean Suave Oro-Plata |
-| 7805040005274 | Insecticida Killer Casa y Jardín 240 g |
-| P-MAS-LIMPIO-DETERGENTE-LIQUIDO-MAS-A0FE70 | Detergente líquido Más Limpio Perlado |
-| 7805000322021 | Lavalozas Quix Original |
-| P-AILEDA-DISCOS-EN-GEL-PARA-INODORO-C62A62 | Discos en gel para inodoro Aileda Limón |
-| P-TEDDY-LIMPIADOR-DE-INODORO-TEDDY-6212D1 | Limpiador de inodoro Teddy Lavanda |
-| P-VIRUTEX-LIMPIAVIDRIOS-VIRUTEX-BIO-00B785 | Limpiavidrios Virutex Biodegradable |
+

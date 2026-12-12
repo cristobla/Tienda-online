@@ -275,3 +275,27 @@ export function TramosPrecio({ tramos }: { tramos: Tramo[] }) {
     </ul>
   );
 }
+
+/** Letrero de los Relámpagos: rellena la fila cuando hay pocas ofertas con foto y explica la regla (sin urgencia falsa). */
+export function LetreroRelampago() {
+  return (
+    <Link href="/ofertas" className="group relative isolate flex h-full min-h-[17rem] flex-col justify-between overflow-hidden rounded-[1.25rem] bg-ink p-6 text-white sm:p-8 [&:focus-visible]:outline-offset-4">
+      <div aria-hidden className="ondas absolute inset-0 -z-10 [--ondas-color:rgb(255_255_255/0.08)] [--ondas-x:85%] [--ondas-y:25%]" />
+      <Rayo className="absolute -right-6 -top-4 -z-10 size-48 rotate-12 text-oferta/25 transition-transform duration-(--mov-panel) ease-(--ease-out) group-hover:rotate-6" />
+      <div>
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-oferta px-3 py-1 text-sm font-semibold">
+          <Rayo className="size-3.5" />
+          Relámpagos
+        </span>
+        <p className="rotulo mt-4 max-w-sm text-[clamp(1.9rem,3vw,2.6rem)] leading-[0.95]">Precio rebajado, con el reloj a la vista</p>
+        <p className="mt-3 max-w-sm text-white/80">Cada Relámpago muestra su precio de antes y cuánto le queda. Cuando se acaba el tiempo o el stock, vuelve a su precio normal.</p>
+      </div>
+      <span className="mt-6 inline-flex items-center gap-2.5 font-semibold">
+        Ver todos los relámpagos
+        <span className="grid size-9 place-items-center rounded-full bg-white text-ink transition-transform duration-(--mov-micro) group-hover:translate-x-1">
+          <Icon name="arrow" className="size-4" />
+        </span>
+      </span>
+    </Link>
+  );
+}
