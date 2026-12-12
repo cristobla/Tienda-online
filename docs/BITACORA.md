@@ -25,6 +25,10 @@ Plan de 6 fases pedido por el dueño el 2026-12-10 (rama `fase-22-catalogo-y-ofe
 
 ## Decisiones
 
+### 2026-12-12 (madrugada): revisión completa del diseño (rama `fase-28-revision-diseno`)
+- **Dueño:** «haz una revisión completa, puntúa el diseño». **Claude:** nota 8/10 (identidad 9, portada 8,5, carrito y checkout 8,5, celular 8,5, ficha 7,5, catálogo 7, fotos 6). Lo que más resta: 646 productos sin foto y descripciones de una línea.
+- Ajustes: subcategorías en una fila deslizable en el celular (eran 4 filas); filtro de marcas con las 10 con más productos + las marcadas y «Ver todas las marcas (N)» en `<details>` (eran 229 seguidas); ruta de navegación del celular reducida a «‹ categoría madre»; marcas de la portada más compactas en el celular.
+
 ### 2026-12-12 (noche): portada solo con fotos y fotos de repisa retiradas (rama `fase-27-portada-solo-fotos`)
 - **Dueño:** «aún veo fotos con fondo» y que la portada muestre solo productos con foto. **Claude:** se midió el borde de las 681 fotos; las únicas con fondo eran las 28 «propias del local» (repisa, varias unidades y otros productos; tres mostraban un producto distinto: chupete Simond's → máquinas Schick, esponjas Ultra Clean → discos Aileda, insecticida Killer → Brillex). Se retiraron con `deleteImage` (auditado; 30 fotos con las secundarias); copia en `Tienda-fotos/retiradas-2026-12-12` y originales en `Tienda-fotos/entrada*`.
 - `Scope.withImage` (catalog/queries): la portada pide Relámpagos y Recién llegados solo con foto; los Relámpagos sin foto siguen en `/ofertas`. Si hay menos de cuatro con foto, `LetreroRelampago` completa la fila (regla de la oferta, sin urgencia falsa).
