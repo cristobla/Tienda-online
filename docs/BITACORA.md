@@ -25,6 +25,11 @@ Plan de 6 fases pedido por el dueño el 2026-12-10 (rama `fase-22-catalogo-y-ofe
 
 ## Decisiones
 
+### 2026-12-12: Relámpagos con cuenta regresiva y auditoría del panel (rama `fase-25-relampagos`)
+- **Dueño:** cuenta regresiva en los Relámpagos y un lugar del panel para manejarlos. **Claude:** fecha de término real en la base (`sale_ends_at`); al vencer, el precio normal vuelve solo y queda auditado. Panel `/admin/relampagos`. Los 4 Relámpagos de la semana 1 quedaron con término a 7 días (calendario semanal), con `datos/relampagos-termino.mts`.
+- **Dueño:** productos más grandes y «¿Qué necesitas hoy?» con más color, que ofrezca. **Claude:** letreros de color de marca con «Desde $X» real (el más barato con stock) y menos margen alrededor de las fotos.
+- **Auditoría del panel** (agente, solo lectura): corregido: eliminar que fallaba → «Ocultar de la tienda»; «Duplicar»; producto nuevo oculto por omisión; afiche oculto en tabaquería; ruido en `app_errors`. Pendientes en `IDEAS.md` (n.º 13).
+
 ### 2026-12-11 (noche): portada nueva y el local de San Bernardo (rama `fase-24-portada`)
 - **Dueño:** el local está en **Diego Rivera 3085 H, San Bernardo**. Claude lo cargó en «Datos de la tienda» y activó el retiro gratis (se apaga en `/admin/tienda`). Faltan teléfono o WhatsApp y horario: no se inventan.
 - **Dueño:** la portada debe tener más productos, ofertas que atrapen y textos grandes, al nivel de laoferta.cl o mejor. Ver la regla 7 de `AGENTS.md`.

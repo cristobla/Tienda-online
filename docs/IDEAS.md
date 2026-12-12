@@ -17,6 +17,13 @@ Cada idea sirve a la misión (`AGENTS.md` §1) y necesita trabajo de código o u
 | 11 | **Pasillo «Bazar»** para los artículos de Gava que hoy quedan en borrador: pilas Duracell y Panasonic, aromatizantes Air Wick, guateros, hilos, globos y pegamento | Almacenes y hogares (compra de paso) | Medio | Bajo (categoría nueva + publicar) | OK del dueño: ¿entra en la misión «higiene, aseo y accesorios»? |
 | 12 | **Portada editable desde el panel:** elegir los productos estrella, su texto y el orden del carrusel sin tocar código (hoy están fijos en `src/app/(store)/page.tsx`) | Todos; el dueño cambia la portada cada semana con los Relámpagos | Medio | Medio (tabla nueva + página del panel) | — |
 
+## 13. Pendientes de la auditoría del panel (2026-12-12)
+- Ficha de producto de solo lectura para Ventas y Bodega (hoy exige `catalog:write`; el aviso «Reponer pronto» los manda ahí).
+- Desmarcar las casillas tras una acción masiva; filtro «sin foto» y «oculto/borrador» en el listado.
+- Ingreso de mercadería en lote (CSV «SKU; cantidad» → `adjustStock` PURCHASE) para recibir una factura de proveedor.
+- Edición rápida de precio en el listado; vista previa de un borrador; ordenar fotos arrastrando.
+- Tienda: «Boleta o factura» en el checkout (razón social, giro), «Volver a pedir» desde el comprobante, sugerencias al buscar, precio por cantidad y packs por mayor.
+
 ## Integraciones posibles (2026-12-11)
 
 Estado: ✅ hecho · 🟡 listo en el código, falta un dato o una cuenta del dueño · ⏳ por hacer.

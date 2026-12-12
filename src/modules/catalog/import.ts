@@ -608,7 +608,10 @@ export async function applyImport(
       if (want("categoria") && categoryId) pSet.categoryId = categoryId;
       if (want("publicar") && r.publicar !== null) pSet.active = r.publicar;
       // Un precio anterior que ya no es mayor que el nuevo precio dejaría de ser oferta válida (CHECK de la base).
-      if (vSet.price !== undefined && vBefore!.compareAtPrice !== null && vBefore!.compareAtPrice <= vSet.price) vSet.compareAtPrice = null;
+      if (vSet.price !== undefined && vBefore!.compareAtPrice !== null && vBefore!.compareAtPrice <= vSet.price) {
+        vSet.compareAtPrice = null;
+        vSet.saleEndsAt = null;
+      }
       const [vAfter] = Object.keys(vSet).length ? await tx.update(s.productVariants).set(vSet).where(eq(s.productVariants.id, vBefore!.id)).returning() : [vBefore];
       const [pAfter] = Object.keys(pSet).length ? await tx.update(s.products).set(pSet).where(eq(s.products.id, pBefore!.id)).returning() : [pBefore];
       await audit(tx, {

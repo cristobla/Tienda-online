@@ -11,11 +11,12 @@ import { listAllBrands } from "@/modules/brands/admin";
 import { getAdminProduct } from "@/modules/catalog/admin";
 import { loadAttributeDefinitions } from "@/modules/catalog/queries";
 import { listCategoryTree } from "@/modules/categories/admin";
+import { loadCategories } from "@/modules/categories/queries";
 import { formatCLP } from "@/modules/chile";
-import { deleteImageAction, deleteProductAction, makeImagePrimaryAction, updateImageAction, updateProductAction, uploadImagesAction } from "../actions";
+import { deleteImageAction, deleteProductAction, duplicateProductAction, hideProductAction, makeImagePrimaryAction, updateImageAction, updateProductAction, uploadImagesAction } from "../actions";
 import { UploadForm } from "./upload-form";
 
-type Props = { params: Promise<{ id: string }>; searchParams: Promise<{ creado?: string }> };
+type Props = { params: Promise<{ id: string }>; searchParams: Promise<{ creado?: string; copia?: string }> };
 
 async function load(id: string) {
   return z.uuid().safeParse(id).success ? getAdminProduct(id) : null;
@@ -29,14 +30,15 @@ export default async function EditProductPage({ params, searchParams }: Props) {
   await requireStaffPage("catalog:write");
   const data = await load((await params).id);
   if (!data) notFound();
-  const { product, variants, images } = data;
-  const [categories, brands, defs] = await Promise.all([listCategoryTree(), listAllBrands(), loadAttributeDefinitions()]);
+  const { product, variants, images, locked } = data;
+  const [categories, brands, defs, { adIds }] = await Promise.all([listCategoryTree(), listAllBrands(), loadAttributeDefinitions(), loadCategories()]);
+  const ads = new Set(adIds);
 
   return (
     <>
       <PageHeader title={product.name} back={{ href: "/admin/productos", label: "Productos" }}>
         {product.active && <ButtonLink href={`/producto/${product.slug}`} variant="plain">Ver en la tienda ↗</ButtonLink>}
-        {product.active && variants[0] && (
+        {product.active && variants[0] && ads.has(product.categoryId ?? "") && (
           // <a> y no Link: es una imagen PNG, no una página.
           <a
             href={`/admin/afiches/${encodeURIComponent((variants.find((v) => v.isDefault) ?? variants[0]).sku)}`}
@@ -48,10 +50,18 @@ export default async function EditProductPage({ params, searchParams }: Props) {
           </a>
         )}
         <ButtonLink href={`/admin/auditoria?tipo=product&id=${product.id}`} variant="plain">Historial</ButtonLink>
+        <form action={duplicateProductAction.bind(null, product.id)}>
+          <button className="inline-flex items-center gap-2 rounded-md border border-line bg-white px-4 py-2 text-sm font-semibold hover:border-leaf hover:text-leaf">Duplicar</button>
+        </form>
       </PageHeader>
       {(await searchParams).creado && (
         <p role="status" className="mb-6 rounded-md border border-leaf/40 bg-white px-4 py-3 text-sm font-medium text-leaf-dark">
           Producto creado. Agrega fotos y, si corresponde, más formatos.
+        </p>
+      )}
+      {(await searchParams).copia && (
+        <p role="status" className="mb-6 rounded-md border border-leaf/40 bg-white px-4 py-3 text-sm font-medium text-leaf-dark">
+          Copia creada como borrador (oculta). Cambia el nombre, el SKU y el código de barras del formato, sube su foto y márcala «Visible en la tienda».
         </p>
       )}
 
@@ -136,14 +146,28 @@ export default async function EditProductPage({ params, searchParams }: Props) {
           <UploadForm action={uploadImagesAction.bind(null, product.id)} />
         </Section>
 
-        <Section title="Eliminar producto">
-          <p className="mb-3 text-sm text-muted">
-            Solo es posible si nunca tuvo stock ni ventas. Para sacarlo de la tienda sin perder historial, desmarca «Visible en la tienda».
-          </p>
-          <DangerButton action={deleteProductAction.bind(null, product.id)} confirm={`¿Eliminar «${product.name}» definitivamente?`}>
-            Eliminar producto
-          </DangerButton>
-        </Section>
+        {locked ? (
+          <Section title="Sacar de la tienda">
+            <p className="mb-3 text-sm text-muted">
+              Este producto tuvo stock o ventas, así que no se elimina (se perdería el historial de inventario y pedidos). Ocultarlo lo saca de la
+              tienda y se puede deshacer cuando quieras.
+            </p>
+            {product.active ? (
+              <DangerButton action={hideProductAction.bind(null, product.id)} confirm={`¿Ocultar «${product.name}» de la tienda?`}>
+                Ocultar de la tienda
+              </DangerButton>
+            ) : (
+              <Badge tone="off">Oculto: no aparece en la tienda</Badge>
+            )}
+          </Section>
+        ) : (
+          <Section title="Eliminar producto">
+            <p className="mb-3 text-sm text-muted">Nunca tuvo stock ni ventas, así que se puede eliminar del todo (no se puede deshacer).</p>
+            <DangerButton action={deleteProductAction.bind(null, product.id)} confirm={`¿Eliminar «${product.name}» definitivamente? No se puede deshacer.`}>
+              Eliminar producto
+            </DangerButton>
+          </Section>
+        )}
       </div>
     </>
   );

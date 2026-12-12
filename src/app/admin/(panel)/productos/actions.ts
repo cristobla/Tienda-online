@@ -84,6 +84,21 @@ export async function deleteProductAction(productId: string, prev: FormState, fd
   redirect("/admin/productos");
 }
 
+export async function duplicateProductAction(productId: string): Promise<void> {
+  const user = await requirePermission("catalog:write");
+  const copy = await catalog.duplicateProduct(user.id, uuid(productId));
+  refresh();
+  redirect(`/admin/productos/${copy.id}?copia=1`);
+}
+
+/** Sacar de la tienda sin borrar historial (lo que corresponde cuando no se puede eliminar). */
+export async function hideProductAction(productId: string, prev: FormState): Promise<FormState> {
+  const user = await requirePermission("catalog:write");
+  await catalog.bulkUpdateProducts(user.id, { ids: [uuid(productId)], action: "ocultar", categoryId: null, brandId: null });
+  refresh();
+  return done(prev, "Producto oculto: ya no aparece en la tienda. Lo vuelves a mostrar marcando «Visible en la tienda».");
+}
+
 // ───────────── Variantes ─────────────
 
 export async function createVariantAction(productId: string, prev: FormState, fd: FormData): Promise<FormState> {

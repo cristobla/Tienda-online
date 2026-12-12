@@ -124,6 +124,8 @@ export const productVariants = pgTable(
     name: text().notNull(),
     price: integer().notNull(),
     compareAtPrice: integer("compare_at_price"),
+    /** Fin del Relámpago: al pasar, la tarea periódica devuelve el precio anterior (`endExpiredSales`). */
+    saleEndsAt: timestamp("sale_ends_at", { withTimezone: true }),
     costPrice: integer("cost_price"),
     netContent: numeric("net_content", { precision: 12, scale: 3 }),
     contentUnit: contentUnit("content_unit").notNull().default("UNIT"),
@@ -143,6 +145,7 @@ export const productVariants = pgTable(
     uniqueIndex("variants_one_default_per_product").on(t.productId).where(sql`${t.isDefault}`),
     check("variants_price_nonneg", sql`${t.price} >= 0`),
     check("variants_compare_gt_price", sql`${t.compareAtPrice} IS NULL OR ${t.compareAtPrice} > ${t.price}`),
+    check("variants_sale_end_needs_offer", sql`${t.saleEndsAt} IS NULL OR ${t.compareAtPrice} IS NOT NULL`),
     check("variants_cost_nonneg", sql`${t.costPrice} IS NULL OR ${t.costPrice} >= 0`),
     check("variants_net_content_pos", sql`${t.netContent} IS NULL OR ${t.netContent} > 0`),
     check("variants_units_per_pack_pos", sql`${t.unitsPerPack} >= 1`),

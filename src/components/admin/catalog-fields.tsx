@@ -47,7 +47,8 @@ export function ProductFields({
         hint="Admite formato básico: **negrita**, *cursiva*, listas con «- » o «1. » y títulos con «## »."
       />
       <div className="flex flex-wrap gap-6">
-        <Check name="active" label="Visible en la tienda" initial={product?.active ?? true} />
+        {/* Nuevo = oculto: se publica después de subir su foto (no aparecer en la tienda con el envase dibujado). */}
+        <Check name="active" label="Visible en la tienda" initial={product?.active ?? false} />
         <Check name="featured" label="Destacado en el inicio" initial={product?.featured} />
       </div>
       <details className="rounded-md border border-line p-4">

@@ -11,6 +11,7 @@ import pasilloHigiene from "@/assets/portada/pasillo-higiene.webp";
 import pasilloHogar from "@/assets/portada/pasillo-hogar.webp";
 import { Icon, type IconName } from "@/components/icons";
 import { Carousel, Rail } from "@/components/store/carrusel";
+import { CuentaRegresiva } from "@/components/store/cuenta-regresiva";
 import { JsonLd } from "@/components/store/json-ld";
 import { MapaLocal } from "@/components/store/mapa-local";
 import { Coleccion, Gondola, heroButton, Letrero, Rayo, Slide, Spot, type Tone } from "@/components/store/portada";
@@ -45,7 +46,6 @@ const ESTRELLAS: { sku: string; tone: Tone; bg?: StaticImageData; kicker: string
 
 // Colecciones de la portada: subcategorías de pasillos distintos con buenas fotos (el título es su nombre real).
 const COLECCIONES = ["bebe", "cuidado-capilar", "suplementos-y-vitaminas", "limpiadores"];
-const COLLECTION_TINTS = ["bg-agua", "bg-arena", "bg-leaf-soft", "bg-mist"];
 
 function SectionTitle({ id, kicker, title, href, link }: { id: string; kicker: string; title: string; href?: string; link?: string }) {
   return (
@@ -79,7 +79,7 @@ export default async function Home() {
   const collections = COLECCIONES.map((slug) => bySlug.get(slug)).filter((n): n is CategoryNode => !!n && inAds(n).length > 0);
   const starSkus = ESTRELLAS.map((e) => e.sku);
 
-  const [featured, latest, brands, st, sale, stars, rates, aisles, cols] = await Promise.all([
+  const [featured, latest, brands, st, sale, stars, rates, aisles, cols, cheapest] = await Promise.all([
     listProducts(scope, { featured: true }, { pageSize: 14 }),
     listProducts(scope, { inStock: true }, { sort: "nuevos", pageSize: 30 }),
     listTopBrands(adIds, 18),
@@ -88,7 +88,9 @@ export default async function Home() {
     listProducts({ ...scope, skus: starSkus }, { inStock: true }, { pageSize: starSkus.length }),
     listShippingRates(),
     Promise.all(roots.map((r) => listProducts({ categoryIds: inAds(r) }, {}, { pageSize: 8 }))),
-    Promise.all(collections.map((c) => listProducts({ categoryIds: inAds(c) }, {}, { pageSize: 3 }))),
+    Promise.all(collections.map((c) => listProducts({ categoryIds: inAds(c) }, {}, { pageSize: 12 }))),
+    // «Desde»: el precio real más bajo con stock de cada colección.
+    Promise.all(collections.map((c) => listProducts({ categoryIds: inAds(c) }, { inStock: true }, { sort: "precio_asc", pageSize: 1 }))),
   ]);
 
   const place = storeAddressLine(st);
@@ -116,7 +118,18 @@ export default async function Home() {
           }
           title={`−${discountPercent(p)} %`}
           sub={p.name}
-          text="Precio rebajado mientras dure el stock."
+          text={
+            p.saleEndsAt ? (
+              <>
+                Precio rebajado hasta que termine el Relámpago o se agote el stock.
+                <span className="mt-3 block">
+                  <CuentaRegresiva end={p.saleEndsAt} className="rounded-full bg-white/10 px-3.5 py-1.5 text-base text-white ring-1 ring-white/25" />
+                </span>
+              </>
+            ) : (
+              "Precio rebajado mientras dure el stock."
+            )
+          }
           actions={
             <Link href={`/producto/${p.slug}`} className={heroButton("ink")}>
               Ver la oferta {arrow}
@@ -354,7 +367,8 @@ export default async function Home() {
                     title={c.name}
                     total={cols[i]!.total}
                     products={cols[i]!.items}
-                    tint={COLLECTION_TINTS[i % COLLECTION_TINTS.length]!}
+                    from={cheapest[i]!.items[0]?.price ?? null}
+                    tone={i}
                   />
                 ),
             )}

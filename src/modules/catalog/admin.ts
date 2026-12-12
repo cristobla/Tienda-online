@@ -213,7 +213,11 @@ export async function getAdminProduct(id: string) {
     db.select().from(s.productVariants).where(eq(s.productVariants.productId, id)).orderBy(asc(s.productVariants.sortOrder), asc(s.productVariants.price)),
     db.select().from(s.productImages).where(eq(s.productImages.productId, id)).orderBy(asc(s.productImages.sortOrder), asc(s.productImages.createdAt)),
   ]);
-  return { product, variants, images };
+  // Con movimientos de stock o ventas no se puede eliminar (se perdería el historial): la ficha ofrece ocultarlo.
+  const locked = await db.execute<{ x: boolean }>(sql`
+    SELECT EXISTS (SELECT 1 FROM inventory_movements m JOIN product_variants v ON v.id = m.variant_id WHERE v.product_id = ${id})
+        OR EXISTS (SELECT 1 FROM order_items o JOIN product_variants v ON v.id = o.variant_id WHERE v.product_id = ${id}) AS x`);
+  return { product, variants, images, locked: locked.rows[0]!.x };
 }
 
 export async function getVariant(id: string) {
@@ -375,6 +379,33 @@ export async function deleteProduct(userId: string, id: string) {
   await Promise.all(images.map((i) => deleteImageFile(i.url)));
 }
 
+/**
+ * Copia un producto como BORRADOR (oculto) con su variante por defecto: mismo texto, marca, categoría y precio;
+ * sin stock, sin oferta, sin fotos (un archivo compartido se borraría al eliminar la foto de uno) y SKU «-COPIA».
+ */
+export async function duplicateProduct(userId: string, id: string) {
+  return db.transaction(async (tx) => {
+    const [p] = await tx.select().from(s.products).where(eq(s.products.id, id));
+    if (!p) throw new UserError("El producto no existe.");
+    const [v] = await tx.select().from(s.productVariants).where(eq(s.productVariants.productId, id)).orderBy(sql`${s.productVariants.isDefault} DESC`, asc(s.productVariants.sortOrder)).limit(1);
+    const free = async (base: string, taken: (x: string) => Promise<unknown>) => {
+      for (let n = 1; ; n++) if (!(await taken(n === 1 ? base : `${base}-${n}`))) return n === 1 ? base : `${base}-${n}`;
+    };
+    const slug = await free(`${p.slug}-copia`, async (x) => (await tx.select({ id: s.products.id }).from(s.products).where(eq(s.products.slug, x)))[0]);
+    const { id: _id, createdAt: _c, updatedAt: _u, ...rest } = p;
+    const [copy] = await tx.insert(s.products).values({ ...rest, slug, name: `${p.name} (copia)`, active: false, featured: false }).returning();
+    if (v) {
+      const sku = await free(`${v.sku}-COPIA`, async (x) => (await tx.select({ id: s.productVariants.id }).from(s.productVariants).where(eq(s.productVariants.sku, x)))[0]);
+      const { id: _vid, createdAt: _vc, updatedAt: _vu, ...vr } = v;
+      await tx.insert(s.productVariants).values({
+        ...vr, productId: copy!.id, sku, barcode: null, stockOnHand: 0, stockReserved: 0, compareAtPrice: null, saleEndsAt: null, isDefault: true,
+      });
+    }
+    await audit(tx, { userId, action: "product.duplicate", entityType: "product", entityId: copy!.id, before: { from: id }, after: copy });
+    return copy!;
+  });
+}
+
 // ───────────── Variantes ─────────────
 
 export async function createVariant(userId: string, productId: string, data: VariantInput, attributes: s.Attributes, initialStock: number) {
@@ -400,7 +431,9 @@ export async function updateVariant(userId: string, id: string, data: VariantInp
   return db.transaction(async (tx) => {
     const [before] = await tx.select().from(s.productVariants).where(eq(s.productVariants.id, id)).for("update");
     if (!before) throw new UserError("La variante no existe.");
-    const [row] = await tx.update(s.productVariants).set({ ...data, attributes }).where(eq(s.productVariants.id, id)).returning();
+    // Sin precio anterior no hay Relámpago: su término se borra con él (CHECK variants_sale_end_needs_offer).
+    const set = { ...data, attributes, ...(data.compareAtPrice == null ? { saleEndsAt: null } : {}) };
+    const [row] = await tx.update(s.productVariants).set(set).where(eq(s.productVariants.id, id)).returning();
     await audit(tx, { userId, action: "variant.update", entityType: "variant", entityId: id, before, after: row });
     return row!;
   });

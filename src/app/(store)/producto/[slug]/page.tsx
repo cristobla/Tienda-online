@@ -5,6 +5,7 @@ import { Icon } from "@/components/icons";
 import { Breadcrumbs, hrefWith, type SP } from "@/components/store/catalog-view";
 import { AddToCartForm } from "@/components/store/cart-forms";
 import { JsonLd } from "@/components/store/json-ld";
+import { CuentaRegresiva } from "@/components/store/cuenta-regresiva";
 import { Fleje, ProductGrid, ProductImage, SoldOutButton, StockBadge } from "@/components/store/product-card";
 import { env } from "@/lib/env";
 import { Markdown, MARKDOWN_CLASS } from "@/lib/markdown";
@@ -173,6 +174,9 @@ export default async function ProductPage({ params, searchParams }: Props) {
               </div>
               {off && selected.compareAtPrice && (
                 <p className="mt-4 rounded-full bg-oferta/10 px-3 py-1 text-sm font-semibold text-oferta">Ahorras {formatCLP(selected.compareAtPrice - selected.price)}</p>
+              )}
+              {off && selected.saleEndsAt && (
+                <CuentaRegresiva end={selected.saleEndsAt} label="El Relámpago termina en" className="mt-2 px-3 text-sm text-oferta" />
               )}
             </div>
             <div className="px-5 pb-5 sm:px-6 sm:pb-6">
